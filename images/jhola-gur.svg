@@ -30,7 +30,7 @@
   <!-- label -->
   <rect x="250" y="420" width="260" height="150" rx="18" fill="#fbf3e4"/>
   <rect x="262" y="432" width="236" height="126" rx="12" fill="none" stroke="#2f6b1e" stroke-width="3"/>
-  <text x="380" y="485" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="40" font-weight="700" fill="#5c2f10">ঝোলা গুড়</text>
+  <text x="380" y="485" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="40" font-weight="700" fill="#5c2f10">লালি গুড়</text>
   <text x="380" y="530" text-anchor="middle" font-family="Hind Siliguri, sans-serif" font-size="24" fill="#2f6b1e">খাঁটি খেজুরের</text>
   <!-- bowl + spoon -->
   <path d="M560 640h230c0 70-50 115-115 115s-115-45-115-115z" fill="url(#bowl)"/>

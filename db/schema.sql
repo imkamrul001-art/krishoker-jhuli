@@ -30,7 +30,11 @@ CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at);
 CREATE INDEX IF NOT EXISTS idx_orders_status  ON orders(status);
 
 INSERT OR IGNORE INTO products (id, name, price, old_price, available, sort) VALUES
-  ('gol',   'গোল পাটালি',  550, 650, 1, 1),
-  ('beej',  'বীজ গুড়',     500, 580, 1, 2),
-  ('foil',  'ফয়েল পাটালি', 520, 600, 1, 3),
-  ('jhola', 'ঝোলা গুড়',    480, 550, 1, 4);
+  ('gol',     'গোল পাটালি',   350, NULL, 1, 1),
+  ('beej',    'বীজ গুড়',      450, NULL, 1, 2),
+  ('foil',    'ফয়েল পাটালি',  390, NULL, 1, 3),
+  ('jhola',   'লালি গুড়',     320, NULL, 1, 4),
+  ('danadar', 'দানাদার গুড়',  320, NULL, 1, 5);
+
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+INSERT OR IGNORE INTO meta (key, value) VALUES ('catalog', '2026-12-20');

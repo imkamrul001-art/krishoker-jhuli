@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6b2c">
 <title>কৃষকের ঝুলি — খাঁটি খেজুর গুড়</title>
-<meta name="description" content="কৃষকের ঝুলি — গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গোল পাটালি, বীজ গুড়, ফয়েল পাটালি ও ঝোলা গুড়। ক্যাশ অন ডেলিভারি, সারাদেশে হোম ডেলিভারি।">
+<meta name="description" content="কৃষকের ঝুলি — গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গোল পাটালি, বীজ গুড়, ফয়েল পাটালি, লালি গুড় ও দানাদার গুড়। ক্যাশ অন ডেলিভারি, সারাদেশে হোম ডেলিভারি।">
 <meta property="og:title" content="কৃষকের ঝুলি — খাঁটি খেজুরের গুড়">
 <meta property="og:description" content="চিনি-কেমিক্যাল ছাড়া, কৃষকের হাতে তৈরি খাঁটি খেজুরের গুড়। সারা দেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি।">
 <meta property="og:image" content="https://krishoker-jhuli.pages.dev/images/logo.png">
@@ -113,7 +113,8 @@
 
   /* ========= products ========= */
   .products-sec{background:var(--paper)}
-  .products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .products{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .products > .prod{flex:0 0 calc(50% - 7px);min-width:0}
   .prod{background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
   .prod-img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--cream)}
   .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
@@ -285,7 +286,8 @@
     .hero-grid{grid-template-columns:1.1fr .9fr;gap:50px}
     .hero p.lead{font-size:19px}
     .f1{left:-50px}.f2{right:-40px}
-    .products{grid-template-columns:repeat(4,1fr);gap:22px}
+    .products{gap:22px}
+    .products > .prod{flex-basis:calc((100% - 44px) / 3)}
     .prod:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
     .prod:hover .prod-img img{transform:scale(1.07)}
     .story-grid{grid-template-columns:.8fr 1.2fr;gap:60px}
@@ -462,8 +464,7 @@
         <div><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="০১XXXXXXXXX"></div>
         <div><label for="area">ডেলিভারি এলাকা</label>
           <select id="area">
-            <option value="70">ঢাকার ভেতরে — ৳৭০</option>
-            <option value="130">ঢাকার বাইরে — ৳১৩০</option>
+            <option value="150">সারা বাংলাদেশ — ৳১৫০</option>
           </select>
         </div>
         <div><label for="addr">পূর্ণ ঠিকানা</label><textarea id="addr" rows="2" autocomplete="street-address" required placeholder="বাসা, রোড, থানা, জেলা"></textarea></div>
@@ -494,7 +495,7 @@
       <details><summary>টাকা কীভাবে দেব?</summary><p>সম্পূর্ণ ক্যাশ অন ডেলিভারি। অর্ডারের সময় কোনো টাকা দিতে হবে না — ডেলিভারিম্যানের কাছ থেকে পণ্য বুঝে নিয়ে তারপর টাকা দেবেন।</p></details>
       <details><summary>গুড় খাঁটি কিনা বুঝব কিভাবে?</summary><p>খাঁটি খেজুর গুড়ের রং গাঢ় বাদামি, ঘ্রাণ তীব্র এবং স্বাদে হালকা নোনতা ভাব থাকে। পণ্য হাতে পেয়ে দেখে-শুনে তারপর টাকা দিতে পারবেন।</p></details>
       <details><summary>ডেলিভারি কত দিনে পাব?</summary><p>ঢাকার ভেতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিনের মধ্যে কুরিয়ারে পৌঁছে যায়।</p></details>
-      <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। ঝোলা ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
+      <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। লালি ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
       <details><summary>পণ্যে সমস্যা থাকলে কী হবে?</summary><p>ডেলিভারির সময় পণ্য দেখে নিন। কোনো সমস্যা থাকলে সাথে সাথে আমাদের পেজে জানান, আমরা বদলে দেব।</p></details>
     </div>
   </div>
@@ -550,14 +551,16 @@
 <script>
   // ===== পণ্য ও দাম এখানে বদলান =====
   const PRODUCTS = [
-    { id:"gol",   name:"গোল পাটালি",   price:550, old:650, img:"images/gol-patali.webp?v=2",  badge:"বেস্ট সেলার", hot:true,
+    { id:"gol",   name:"গোল পাটালি",   price:350, old:null, img:"images/gol-patali.webp?v=2",  badge:"বেস্ট সেলার", hot:true,
       desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর। পিঠা-পায়েস আর চায়ের সাথে অসাধারণ।" },
-    { id:"beej",  name:"বীজ গুড়",      price:500, old:580, img:"images/beej-gur.webp",    badge:"নতুন",
+    { id:"beej",  name:"বীজ গুড়",      price:450, old:null, img:"images/beej-gur.webp",    badge:"নতুন",
       desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়। পায়েস, সন্দেশ আর মিষ্টির জন্য সেরা।" },
-    { id:"foil",  name:"ফয়েল পাটালি",  price:520, old:600, img:"images/foil-patali.webp?v=2",
+    { id:"foil",  name:"ফয়েল পাটালি",  price:390, old:null, img:"images/foil-patali.webp?v=2",
       desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ, সংরক্ষণে সুবিধা, উপহারেও দারুণ।" },
-    { id:"jhola", name:"ঝোলা গুড়",     price:480, old:550, img:"images/jhola-gur.svg",
-      desc:"তরল ঝোলা গুড় — রুটি, মুড়ি আর শীতের পিঠায় ঢেলে খাওয়ার আসল মজা।" },
+    { id:"jhola", name:"লালি গুড়",     price:320, old:null, img:"images/jhola-gur.svg?v=2",
+      desc:"তরল লালি গুড় — রুটি, মুড়ি আর শীতের পিঠায় ঢেলে খাওয়ার আসল মজা।" },
+    { id:"danadar", name:"দানাদার গুড়", price:320, old:null, img:"images/danadar-gur.webp",
+      desc:"ঘষে ঘষে তৈরি ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মিশে যায়।" },
   ];
   const MIN_KG = 1;
 

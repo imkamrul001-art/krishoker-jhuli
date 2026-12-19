@@ -1,5 +1,5 @@
 // POST /api/order — ওয়েবসাইট থেকে নতুন অর্ডার (ক্যাশ অন ডেলিভারি)
-import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, MAX_KG_PER_ITEM } from "../../lib/shared.js";
+import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, MAX_KG_PER_ITEM, ensureCatalog } from "../../lib/shared.js";
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -16,6 +16,7 @@ export async function onRequestPost({ request, env }) {
   if (!address) return bad("ঠিকানা লিখুন");
   if (!area) return bad("ডেলিভারি এলাকা বেছে নিন");
 
+  await ensureCatalog(env);
   // দাম সার্ভার থেকে নেওয়া হয়, ব্রাউজারের দাম বিশ্বাস করা হয় না
   const { results: products } = await env.DB.prepare("SELECT id, name, price, available FROM products").all();
   const byId = Object.fromEntries(products.map(p => [p.id, p]));

@@ -1,8 +1,9 @@
 // GET /api/admin/products — সব পণ্য
 // PUT /api/admin/products  {id, price, old_price, available} — দাম/স্টক বদলানো
-import { json, bad } from "../../../lib/shared.js";
+import { json, bad, ensureCatalog } from "../../../lib/shared.js";
 
 export async function onRequestGet({ env }) {
+  await ensureCatalog(env);
   const { results } = await env.DB.prepare("SELECT * FROM products ORDER BY sort").all();
   return json({ ok: true, products: results });
 }
