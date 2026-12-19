@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="images/hero-gachi.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Galada&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Galada&family=Noto+Serif+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   /* ========= রং (লোগোর সাথে মিলিয়ে) ========= */
   :root{
@@ -304,51 +304,199 @@
     .final{padding-bottom:90px}
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+  /* ======== নতুন ডিজাইন ======== */
+  :root{--line2:#eadfce;--cream2:#fbf4e8;--serif:"Noto Serif Bengali",serif}
+  .strip{background:var(--green-deep);padding:0}
+  .strip-in{display:flex;justify-content:center;gap:28px;padding:8px 0;font-size:13px;color:#e8f1df;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .strip-in::-webkit-scrollbar{display:none}
+  .strip-in b,.strip-in a{color:var(--gold-l);font-weight:700}
+  .strip-in span+span{position:relative}
+  header{background:rgba(255,251,243,.94)}
+  .nav{display:grid;grid-template-columns:1fr auto 1fr;height:64px}
+  .nav-l{display:none;list-style:none;gap:24px;font-weight:600;font-size:15px;color:var(--ink)}
+  .nav-l a:hover{color:var(--green)}
+  .nav .brand{justify-self:center;font-size:22px}
+  .nav .brand img{width:44px;height:44px}
+  .nav-r{justify-self:end;display:flex;align-items:center;gap:6px}
+  .ic{position:relative;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink)}
+  .ic:hover{background:var(--cream)}
+  .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ic span{display:none}
+  .ic i{position:absolute;top:2px;left:24px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold);color:var(--brown-d);font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .ic i.zero{display:none}
+  .menu-btn{justify-self:start;width:42px;height:42px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+  .menu-btn svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .mnav{display:none;border-top:1px solid var(--line2);background:var(--paper);padding:6px 18px 12px}
+  .mnav.open{display:grid}
+  .mnav a{padding:11px 2px;border-bottom:1px solid var(--line2);font-weight:600}
+  .mnav a:last-child{border:0}
+
+  .hero2{padding:34px 0 26px;background:var(--paper)}
+  .h2top{display:flex;flex-direction:column;gap:18px;margin-bottom:24px}
+  .kicker{display:inline-block;font-size:13px;font-weight:700;color:var(--green);letter-spacing:.3px;margin-bottom:6px}
+  .hero2 h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,11vw,92px);line-height:1.08;color:var(--brown-d);letter-spacing:-.5px}
+  .hero2 h1 b{font-weight:700;color:var(--brown)}
+  .hero2 p{color:var(--muted);font-size:16px;margin-top:10px}
+  .btn-dark{background:var(--brown-d);color:#fff;border-radius:10px;min-height:52px;padding:12px 26px;align-self:flex-start;box-shadow:0 10px 24px rgba(74,39,18,.25)}
+  .btn-dark:hover{background:var(--brown);transform:translateY(-2px)}
+  .journey{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+  .journey::-webkit-scrollbar{display:none}
+  .j{position:relative;flex:0 0 72%;height:300px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:var(--cream)}
+  .j img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .j:hover img{transform:scale(1.05)}
+  .j figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(0deg,rgba(30,15,5,.78),transparent);color:#fff;font-weight:700;font-size:19px;line-height:1.25}
+  .j figcaption small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-bottom:2px}
+  .j figcaption span{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:4px}
+
+  .cats{padding:18px 0 34px;background:var(--paper)}
+  .cat-grid{display:grid;gap:14px}
+  .cat{position:relative;display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--cream2);border:1px solid var(--line2);transition:transform .25s,box-shadow .25s}
+  .cat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .cat img{width:110px;height:110px;object-fit:cover;border-radius:14px}
+  .cat small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .cat h3{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--brown-d);line-height:1.3}
+  .cat span{font-size:11.5px;letter-spacing:1.2px;color:#a2896f;font-weight:600}
+  .cat i{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--brown-d);display:grid;place-items:center;font-style:normal;font-size:18px;color:var(--brown-d);transition:background .2s,color .2s}
+  .cat:hover i{background:var(--brown-d);color:#fff}
+
+  .products-sec{background:#fff;padding-top:46px}
+  .shop-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+  .shop-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,7vw,46px);color:var(--brown-d);line-height:1.15}
+  .shop-head h2 b{font-weight:700}
+  .filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+  .filters button.on{background:var(--brown-d);border-color:var(--brown-d);color:#fff}
+  .shop-head .more{font-weight:700;color:var(--brown-d);border-bottom:1.5px solid currentColor;font-size:14px}
+
+  .products{display:grid !important;grid-template-columns:1fr 1fr;gap:0 !important;border-top:1px solid var(--line2);border-left:1px solid var(--line2)}
+  .products > .prod{flex:none !important;border:0;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0;box-shadow:none;background:#fff}
+  .products > .prod.hide{display:none}
+  .prod:hover{transform:none !important;box-shadow:none !important}
+  .prod-img{background:var(--cream2);margin:10px;border-radius:12px}
+  .prod-img::after{display:none}
+  .prod-img .add{position:absolute;top:8px;right:8px;z-index:2;min-height:0}
+  .prod-img .add .btn{width:auto;min-height:32px;height:32px;padding:0 12px;font-size:12.5px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--brown-d);box-shadow:0 3px 10px rgba(0,0,0,.12);border:0}
+  .prod-img .add .btn:hover{background:#fff;transform:none}
+  .prod-img .qty{min-height:32px;padding:2px;background:#fff;border:1.5px solid var(--green);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+  .prod-img .qty button{width:28px;height:28px;font-size:16px}
+  .prod-img .qty output{font-size:12.5px;padding:0 6px;white-space:nowrap}
+  .badge{left:8px;top:8px;font-size:11px;padding:3px 9px}
+  .prod-img .add:has(.qty){top:auto;bottom:8px;left:8px;right:8px}
+  .prod-img .add .qty{width:100%}
+  @media (max-width:520px){.prod-img .add .btn .t{display:none}.prod-img .add .btn{width:36px;padding:0;font-size:15px}}
+  .off{top:auto;bottom:8px;left:8px;right:auto;font-size:11px}
+  .prod-body{text-align:center;align-items:center;padding:4px 10px 16px}
+  .prod h3{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.35}
+  .prod .en{font-size:10.5px;letter-spacing:1.4px;color:#b08a5e;font-weight:600;text-transform:uppercase;margin:2px 0 6px}
+  .prod-body p{display:none}
+  .price{justify-content:center;margin:0}
+  .price b{font-family:var(--serif);font-weight:700;font-size:19px}
+  .save{font-size:12px;font-weight:700;color:var(--green);margin-top:2px}
+
+  .story{background:var(--cream2);color:var(--ink)}
+  .story h2{color:var(--brown-d)}
+  .story p{color:var(--muted)}
+  .story .eyebrow{background:#fff}
+  .ticks{counter-reset:t}
+  .ticks li{counter-increment:t;color:var(--ink)}
+  .ticks li::before{content:counter(t,bengali);background:var(--brown-d);color:#fff}
+
+  footer.foot2{text-align:left;padding:48px 0 22px;background:#2b1a0e;color:#d9c9b4}
+  footer.foot2::before{background:linear-gradient(90deg,var(--green),var(--gold),var(--green))}
+  .fgrid{display:grid;gap:28px}
+  .fgrid .brand{justify-content:flex-start;color:#fff;font-size:24px;margin-bottom:10px}
+  .fgrid .brand img{width:52px;height:52px;border-radius:50%}
+  .fgrid p{font-size:14.5px;max-width:320px;line-height:1.7}
+  .fgrid h4{color:#fff;font-size:16px;margin-bottom:10px;font-family:var(--serif);font-weight:600}
+  .fgrid a.l{display:block;padding:4px 0;font-size:14.5px}
+  .fgrid a.l:hover{color:var(--gold-l)}
+  .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:34px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;opacity:.8}
+
+  @media (min-width:900px){
+    .strip-in{gap:60px}
+    .nav{height:76px}
+    .nav-l{display:flex}
+    .menu-btn{display:none}
+    .ic span{display:inline}
+    .ic i{left:22px}
+    .mnav{display:none !important}
+    .hero2{padding:56px 0 36px}
+    .h2top{flex-direction:row;align-items:flex-end;justify-content:space-between}
+    .btn-dark{align-self:auto}
+    .journey{display:grid;grid-template-columns:.9fr 2fr .7fr .7fr;overflow:visible}
+    .j{height:400px}
+    .cat-grid{grid-template-columns:repeat(3,1fr);gap:22px}
+    .cat{grid-template-columns:1fr auto;padding:0 22px 22px;margin-top:60px}
+    .cat img{grid-column:1/-1;width:180px;height:180px;margin:-60px auto 4px;box-shadow:0 14px 30px rgba(74,39,18,.18)}
+    .products{grid-template-columns:repeat(4,1fr)}
+    .prod h3{font-size:19px}
+    .price b{font-size:21px}
+    .fgrid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+  }
 </style>
 </head>
 <body>
 
-<div class="strip">🚚 সারা দেশে হোম ডেলিভারি · 💵 ক্যাশ অন ডেলিভারি · 📞 <b>০১৩৪৫-৯৯৮১৭৪</b></div>
+<div class="strip"><div class="wrap strip-in">
+  <span>💵 সারা দেশে <b>ক্যাশ অন ডেলিভারি</b></span>
+  <span>🚚 ডেলিভারি চার্জ মাত্র <b>৳১৫০</b></span>
+  <span>📞 অর্ডার: <a href="tel:+8801345998174">০১৩৪৫-৯৯৮১৭৪</a></span>
+</div></div>
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#" class="brand">
-      <img src="images/logo-sm.png" alt="কৃষকের ঝুলি লোগো" width="46" height="46">
-      <span><span class="g">কৃষকের</span> ঝুলি</span>
-    </a>
-    <ul>
-      <li><a href="#products">পণ্য</a></li>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="মেনু" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="nav-l">
+      <li><a href="#products" data-f="all">সব পণ্য</a></li>
+      <li><a href="#products" data-f="combo">কম্বো প্যাক</a></li>
       <li><a href="#story">আমাদের গল্প</a></li>
-      <li><a href="#process">কিভাবে তৈরি</a></li>
       <li><a href="#faq">প্রশ্নোত্তর</a></li>
     </ul>
-    <a href="#order" class="btn btn-primary">অর্ডার করুন</a>
+    <a href="#" class="brand">
+      <img src="images/logo-sm.png" alt="কৃষকের ঝুলি লোগো" width="44" height="44">
+      <span><span class="g">কৃষকের</span> ঝুলি</span>
+    </a>
+    <div class="nav-r">
+      <a class="ic" href="tel:+8801345998174" aria-label="কল করুন"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>কল</span></a>
+      <a class="ic" href="#order" aria-label="অর্ডার ব্যাগ"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>ব্যাগ</span><i id="bagCount" class="zero">০</i></a>
+    </div>
   </div>
+  <nav class="mnav" id="mnav">
+    <a href="#products" data-f="all">সব পণ্য</a>
+    <a href="#products" data-f="combo">কম্বো প্যাক</a>
+    <a href="#story">আমাদের গল্প</a>
+    <a href="#faq">প্রশ্নোত্তর</a>
+    <a href="#order">অর্ডার করুন</a>
+  </nav>
 </header>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="tag rv"><span class="dot"></span> শীতের নতুন মৌসুমের গুড় এসে গেছে</span>
-      <h1 class="rv d1">গাছের তাজা রস থেকে<br><span>খাঁটি খেজুরের গুড়</span></h1>
-      <p class="lead rv d2">ভোরের কুয়াশায় গাছির হাতে নামানো রস, চুলায় ধীরে ধীরে জ্বাল দেওয়া আসল স্বাদের গুড়। কোনো চিনি নেই, কোনো কেমিক্যাল নেই — কৃষকের ঝুলি থেকে সোজা আপনার ঘরে।</p>
-      <div class="cta rv d3">
-        <a href="#order" class="btn btn-gold">অর্ডার করুন →</a>
-        <a href="#products" class="btn btn-outline">দাম দেখুন</a>
+<section class="hero2">
+  <div class="wrap">
+    <div class="h2top">
+      <div>
+        <span class="kicker">🌴 শীতের নতুন মৌসুমের গুড় এসে গেছে</span>
+        <h1>খেজুরের<br>খাঁটি <b>গুড়</b></h1>
+        <p>শীতের ভোরের রস, মাটির চুলায় জ্বাল — চিনি বা কেমিক্যাল ছাড়া।</p>
       </div>
-      <div class="trust rv d3">
-        <span>✅ ১০০% ভেজালমুক্ত</span>
-        <span>🚚 সারাদেশে ডেলিভারি</span>
-        <span>💵 ক্যাশ অন ডেলিভারি</span>
-      </div>
+      <a href="#products" class="btn btn-dark">অর্ডার করুন →</a>
     </div>
-    <div class="hero-art rv d2">
-      <div class="arch"><img src="images/hero-gachi.webp" alt="ভোরে খেজুর রস নিয়ে গাছি" width="900" height="1125"></div>
-      <div class="seal"><img src="images/logo-sm.png" alt="" width="86" height="86"></div>
-      <div class="float f1"><span class="i">🌴</span><div>সরাসরি গাছি থেকে<small>মধ্যস্বত্বভোগী নেই</small></div></div>
-      <div class="float f2"><span class="i">🚫</span><div>চিনি-কেমিক্যাল নেই<small>শুধু খাঁটি রস</small></div></div>
+    <div class="journey">
+      <figure class="j"><img src="images/hero-gachi.webp" alt="ভোরে খেজুর গাছ থেকে রস নামানো" width="900" height="1125"><figcaption><small>ভোর ৫টা</small>রস নামানো</figcaption></figure>
+      <figure class="j"><img src="images/step-2-jhal.webp" alt="বড় কড়াইয়ে রস জ্বাল দেওয়া" width="900" height="1125" loading="lazy"><figcaption><small>সকাল ৭টা</small>জ্বাল দেওয়া<span>বড় কড়াইয়ে ঘণ্টার পর ঘণ্টা ধীরে ধীরে জ্বাল।</span></figcaption></figure>
+      <figure class="j"><img src="images/step-3-ghono.webp" alt="ঘন গুড় ঘষা" width="900" height="1125" loading="lazy"><figcaption><small>সকাল ১০টা</small>ঘন করা</figcaption></figure>
+      <figure class="j"><img src="images/step-4-pack.webp" alt="পাটালি প্যাকিং" width="900" height="1125" loading="lazy"><figcaption><small>দুপুর ১টা</small>প্যাকিং</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats">
+  <div class="wrap cat-grid">
+    <a class="cat" href="#products" data-f="combo"><img src="images/combo-3kg.webp" alt="" loading="lazy" width="900" height="900"><div><small>০১</small><h3>কম্বো প্যাক</h3><span>3 KG COMBO · ৬টি পণ্য</span></div><i>→</i></a>
+    <a class="cat" href="#products" data-f="patali"><img src="images/gol-patali.webp?v=2" alt="" loading="lazy" width="900" height="900"><div><small>০২</small><h3>পাটালি গুড়</h3><span>PATALI · ২টি পণ্য</span></div><i>→</i></a>
+    <a class="cat" href="#products" data-f="dana"><img src="images/beej-gur.webp" alt="" loading="lazy" width="900" height="900"><div><small>০৩</small><h3>দানা ও তরল গুড়</h3><span>GRANULAR & LIQUID · ৩টি পণ্য</span></div><i>→</i></a>
   </div>
 </section>
 
@@ -360,13 +508,15 @@
 <!-- PRODUCTS -->
 <section id="products" class="products-sec">
   <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">আমাদের পণ্য</span>
-      <h2>পছন্দের <em>গুড়</em> বেছে নিন</h2>
-      <span class="leafline"></span>
-      <p>প্রতিটি গুড় সর্বনিম্ন ১ কেজি — যত কেজি খুশি নিন</p>
+    <div class="shop-head">
+      <h2>আমাদের <b>গুড়</b></h2>
+      <div class="filters" id="filters">
+        <button type="button" data-f="all" class="on">সব</button>
+        <button type="button" data-f="combo">কম্বো প্যাক</button>
+        <button type="button" data-f="patali">পাটালি</button>
+        <button type="button" data-f="dana">দানা ও তরল</button>
+      </div>
     </div>
-    <!-- পণ্যের কার্ড স্ক্রিপ্ট দিয়ে তৈরি হয়। দাম/নাম বদলাতে নিচের PRODUCTS তালিকা দেখুন -->
     <div class="products" id="productGrid"></div>
   </div>
 </section>
@@ -408,28 +558,6 @@
       <div class="card rv d1"><div class="ico">🚫</div><h3>চিনি-কেমিক্যাল নেই</h3><p>হাইড্রোজ, রং বা চিনি মেশানো হয় না। শুধু খাঁটি রস।</p></div>
       <div class="card rv d2"><div class="ico">🔥</div><h3>ঐতিহ্যবাহী জ্বাল</h3><p>লাকড়ির আগুনে বড় কড়াইয়ে ধীরে ধীরে জ্বাল দেওয়া।</p></div>
       <div class="card rv d3"><div class="ico">📦</div><h3>নিরাপদ প্যাকিং</h3><p>ফুড-গ্রেড এয়ারটাইট প্যাকিং, সারাদেশে ডেলিভারি।</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">কিভাবে তৈরি</span>
-      <h2>রস থেকে <em>গুড়</em> — ৪ ধাপে</h2>
-      <span class="leafline"></span>
-      <p>ভোর রাত থেকে আপনার হাতে পৌঁছানো পর্যন্ত</p>
-    </div>
-    <div class="steps">
-      <div class="step rv"><figure><img src="images/step-1-ros.webp" alt="কুয়াশা ভোরে রস জ্বাল দেওয়ার প্রস্তুতি" loading="lazy" width="900" height="1125"></figure>
-        <div class="txt"><span class="num"></span><h3>রস সংগ্রহ</h3><p>শীতের ভোরে গাছি খেজুর গাছ থেকে টাটকা রস নামান।</p></div></div>
-      <div class="step rv d1"><figure><img src="images/step-2-jhal.webp" alt="বড় কড়াইয়ে রস জ্বাল" loading="lazy" width="900" height="1125"></figure>
-        <div class="txt"><span class="num"></span><h3>জ্বাল দেওয়া</h3><p>ছেঁকে নিয়ে বড় কড়াইয়ে ঘণ্টার পর ঘণ্টা জ্বাল।</p></div></div>
-      <div class="step rv d2"><figure><img src="images/step-3-ghono.webp" alt="ঘন গুড় নাড়া ও ঘষা" loading="lazy" width="900" height="1125"></figure>
-        <div class="txt"><span class="num"></span><h3>ঘন করা</h3><p>লোহার খুন্তিতে ঘষে ঘষে সোনালি দানাদার গুড়।</p></div></div>
-      <div class="step rv d3"><figure><img src="images/step-4-pack.webp" alt="ফয়েল বাটি ও পাটালি" loading="lazy" width="900" height="1125"></figure>
-        <div class="txt"><span class="num"></span><h3>প্যাকিং ও ডেলিভারি</h3><p>ঠান্ডা করে প্যাক করে সরাসরি আপনার ঠিকানায়।</p></div></div>
     </div>
   </div>
 </section>
@@ -515,12 +643,34 @@
   </div>
 </section>
 
-<footer>
-  <img class="foot-logo" src="images/logo.png" alt="কৃষকের ঝুলি লোগো" width="104" height="104" loading="lazy">
-  <div class="brand"><span><span class="g">কৃষকের</span> ঝুলি</span></div>
-  <p>কৃষকের হাত থেকে আপনার ঘরে — খাঁটি গুড়, খাঁটি ভালোবাসা।</p>
-  <p style="margin-top:12px">📞 <a href="tel:+8801345998174" style="color:var(--gold);font-weight:700">০১৩৪৫৯৯৮১৭৪</a> · 💵 ক্যাশ অন ডেলিভারি</p>
-  <p style="margin-top:10px;font-size:13px;opacity:.7">© ২০২৬ কৃষকের ঝুলি · <a href="privacy.html" style="color:inherit">গোপনীয়তা নীতি</a></p>
+<footer class="foot2">
+  <div class="wrap fgrid">
+    <div>
+      <a href="#" class="brand"><img src="images/logo-sm.png" alt="কৃষকের ঝুলি লোগো" width="52" height="52" loading="lazy"><span><span class="g">কৃষকের</span> ঝুলি</span></a>
+      <p>গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গুড়। চিনি, রং বা কেমিক্যাল ছাড়া — কৃষকের হাত থেকে আপনার ঘরে।</p>
+    </div>
+    <div>
+      <h4>পণ্য</h4>
+      <a class="l" href="#products" data-f="combo">কম্বো প্যাক</a>
+      <a class="l" href="#products" data-f="patali">পাটালি গুড়</a>
+      <a class="l" href="#products" data-f="dana">দানা ও তরল গুড়</a>
+    </div>
+    <div>
+      <h4>তথ্য</h4>
+      <a class="l" href="#story">আমাদের গল্প</a>
+      <a class="l" href="#faq">প্রশ্নোত্তর</a>
+      <a class="l" href="#order">অর্ডার করুন</a>
+      <a class="l" href="privacy.html">গোপনীয়তা নীতি</a>
+    </div>
+    <div>
+      <h4>যোগাযোগ</h4>
+      <a class="l" href="tel:+8801345998174">📞 ০১৩৪৫-৯৯৮১৭৪</a>
+      <a class="l" href="https://wa.me/8801345998174" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপ</a>
+      <a class="l" href="https://www.facebook.com/profile.php?id=61589148507129" target="_blank" rel="noopener">👍 ফেসবুক পেজ</a>
+      <a class="l" href="https://www.instagram.com/krishokerjhuli/" target="_blank" rel="noopener">📷 ইনস্টাগ্রাম</a>
+    </div>
+  </div>
+  <div class="wrap fbot"><span>© ২০২৬ কৃষকের ঝুলি</span><span>💵 ক্যাশ অন ডেলিভারি · 🚚 সারা দেশে ৳১৫০</span></div>
 </footer>
 
 <!-- ভাসমান অর্ডার বাটন -->
@@ -551,18 +701,23 @@
 <script>
   // ===== পণ্য ও দাম এখানে বদলান =====
   const PRODUCTS = [
-    { id:"combo3", name:"৩ কেজি কম্বো প্যাক", price:1160, old:null, img:"images/combo-3kg.webp", unit:"প্যাক", packKg:3,
-      desc:"ফয়েল পাটালি ১ কেজি + দানাদার গুড় ১ কেজি + বীজ গুড় ১ কেজি — এক প্যাকে তিন রকম খাঁটি গুড়।" },
-    { id:"gol",   name:"গোল পাটালি",   price:350, old:null, img:"images/gol-patali.webp?v=2",  badge:"বেস্ট সেলার", hot:true,
-      desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর। পিঠা-পায়েস আর চায়ের সাথে অসাধারণ।" },
-    { id:"beej",  name:"বীজ গুড়",      price:450, old:null, img:"images/beej-gur.webp",    badge:"নতুন",
-      desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়। পায়েস, সন্দেশ আর মিষ্টির জন্য সেরা।" },
-    { id:"foil",  name:"ফয়েল পাটালি",  price:390, old:null, img:"images/foil-patali.webp?v=2",
-      desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ, সংরক্ষণে সুবিধা, উপহারেও দারুণ।" },
-    { id:"jhola", name:"লালি গুড়",     price:320, old:null, img:"images/lali-gur.webp",
-      desc:"তরল লালি গুড় — রুটি, মুড়ি আর শীতের পিঠায় ঢেলে খাওয়ার আসল মজা।" },
-    { id:"danadar", name:"দানাদার গুড়", price:320, old:null, img:"images/danadar-gur.webp",
-      desc:"ঘষে ঘষে তৈরি ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মিশে যায়।" },
+    { id:"combo3", cat:"combo", name:"মিক্স কম্বো", en:"Mixed jaggery combo", price:1090, old:1160, img:"images/combo-3kg.webp", unit:"প্যাক", packKg:3,
+      desc:"ফয়েল পাটালি + দানাদার গুড় + বীজ গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo_gol", cat:"combo", name:"গোল পাটালি কম্বো", en:"Round patali · 3 kg", price:990, old:1050, img:"images/gol-patali.webp?v=2", unit:"প্যাক", packKg:3, desc:"৩ কেজি গোল পাটালি।" },
+    { id:"combo_foil", cat:"combo", name:"ফয়েল পাটালি কম্বো", en:"Foil patali · 3 kg", price:1100, old:1170, img:"images/foil-patali.webp?v=2", unit:"প্যাক", packKg:3, desc:"৩ কেজি ফয়েল পাটালি।" },
+    { id:"combo_beej", cat:"combo", name:"বীজ গুড় কম্বো", en:"Seed jaggery · 3 kg", price:1270, old:1350, img:"images/beej-gur.webp", unit:"প্যাক", packKg:3, desc:"৩ কেজি বীজ গুড়।" },
+    { id:"combo_lali", cat:"combo", name:"লালি গুড় কম্বো", en:"Liquid jaggery · 3 kg", price:900, old:960, img:"images/lali-gur.webp?v=3", unit:"প্যাক", packKg:3, desc:"৩ কেজি লালি গুড়।" },
+    { id:"combo_danadar", cat:"combo", name:"দানাদার গুড় কম্বো", en:"Granulated jaggery · 3 kg", price:900, old:960, img:"images/danadar-gur.webp?v=3", unit:"প্যাক", packKg:3, desc:"৩ কেজি দানাদার গুড়।" },
+    { id:"gol",   cat:"patali", name:"গোল পাটালি", en:"Round patali jaggery", price:350, old:null, img:"images/gol-patali.webp?v=2", badge:"বেস্ট সেলার", hot:true,
+      desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর।" },
+    { id:"foil",  cat:"patali", name:"ফয়েল পাটালি", en:"Foil-packed patali", price:390, old:null, img:"images/foil-patali.webp?v=2",
+      desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ।" },
+    { id:"beej",  cat:"dana", name:"বীজ গুড়", en:"Seed jaggery", price:450, old:null, img:"images/beej-gur.webp", badge:"নতুন",
+      desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়।" },
+    { id:"jhola", cat:"dana", name:"লালি গুড়", en:"Liquid date jaggery", price:320, old:null, img:"images/lali-gur.webp?v=3",
+      desc:"তরল লালি গুড় — রুটি, মুড়ি আর পিঠায় ঢেলে খাওয়ার মজা।" },
+    { id:"danadar", cat:"dana", name:"দানাদার গুড়", en:"Granulated jaggery", price:320, old:null, img:"images/danadar-gur.webp?v=3",
+      desc:"ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মেশে।" },
   ];
   const MIN_KG = 1;
 
@@ -576,18 +731,19 @@
   // product cards (দাম ও স্টক অ্যাডমিন ড্যাশবোর্ড থেকে /api/products দিয়ে আসে)
   function renderProducts(){
   $("productGrid").innerHTML = PRODUCTS.map(p => `
-    <article class="prod">
+    <article class="prod" data-cat="${p.cat}">
       <div class="prod-img">
-        ${p.badge ? `<span class="badge${p.hot ? " hot" : ""}">${p.badge}</span>` : ""}
+        ${p.packKg ? `<span class="badge">৩ কেজি</span>` : p.badge ? `<span class="badge${p.hot ? " hot" : ""}">${p.badge}</span>` : ""}
         ${p.old && p.old > p.price ? `<span class="off">−${bn(Math.round((1 - p.price / p.old) * 100))}%</span>` : ""}
         <img src="${p.img}" alt="খেজুরের ${p.name}" loading="lazy" width="600" height="600">
+        <div class="add" data-id="${p.id}"></div>
       </div>
       <div class="prod-body">
         <h3>${p.name}</h3>
+        <div class="en">${p.en || ""}</div>
         <p>${p.desc}</p>
-        <div class="min">${p.packKg ? `📦 ১ প্যাক = ${bn(p.packKg)} কেজি গুড়` : "⚖️ সর্বনিম্ন ১ কেজি"}</div>
-        <div class="price"><b>৳${bn(p.price)}</b>${p.old ? `<s>৳${bn(p.old)}</s>` : ""}<small>/ ${unit(p)}</small></div>
-        <div class="add" data-id="${p.id}"></div>
+        <div class="price"><b>৳${bn(p.price)}</b>${p.old ? `<s>৳${bn(p.old)}</s>` : ""}<small>${p.packKg ? bn(p.packKg) + " কেজি" : "১ কেজি"}</small></div>
+        ${p.old && p.old > p.price ? `<div class="save">সাশ্রয় ৳${bn(p.old - p.price)}</div>` : ""}
       </div>
     </article>`).join("");
 
@@ -603,7 +759,24 @@
       </div>
     </div>`).join("");
   PRODUCTS.forEach(p => { if (p.available === false) qty[p.id] = 0; setQty(p.id, qty[p.id]); });
+  applyFilter();
   }
+
+  // ক্যাটাগরি ফিল্টার
+  let FILTER = "all";
+  function applyFilter(){
+    document.querySelectorAll("#productGrid .prod").forEach(el => el.classList.toggle("hide", FILTER !== "all" && el.dataset.cat !== FILTER));
+    document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("on", b.dataset.f === FILTER));
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-f]"); if (!a) return;
+    FILTER = a.dataset.f; applyFilter();
+    $("mnav").classList.remove("open");
+  });
+  $("menuBtn").addEventListener("click", () => {
+    const open = $("mnav").classList.toggle("open");
+    $("menuBtn").setAttribute("aria-expanded", open);
+  });
 
   function renderCard(id){
     const box = document.querySelector(`.add[data-id="${id}"]`);
@@ -613,7 +786,7 @@
     }
     box.innerHTML = qty[id]
       ? `<div class="qty"><button type="button" data-d="-1" aria-label="কমান">−</button><output>${bn(qty[id])} ${unitOf(id)}</output><button type="button" data-d="1" aria-label="বাড়ান">+</button></div>`
-      : `<button type="button" class="btn btn-primary" data-d="1">🛒 যোগ করুন</button>`;
+      : `<button type="button" class="btn btn-primary" data-d="1">🛒<span class="t"> যোগ করুন</span></button>`;
   }
 
   function setQty(id, v){
@@ -642,6 +815,8 @@
     $("sub").textContent = "৳" + bn(sub);
     $("ship").textContent = "৳" + bn(ship);
     $("total").textContent = "৳" + bn(sub + ship);
+    const items = PRODUCTS.reduce((s,p) => s + qty[p.id], 0);
+    $("bagCount").textContent = bn(items); $("bagCount").classList.toggle("zero", !items);
     $("barInfo").textContent = kg ? `${bn(kg)} কেজি গুড় বাছাই করা হয়েছে` : "কোনো গুড় বাছাই হয়নি";
     $("barTotal").textContent = kg ? "৳" + bn(sub + ship) : "→";
     if (sub) $("err").style.display = "none";

@@ -345,7 +345,7 @@
     delivered: "ডেলিভারি সম্পন্ন",
     cancelled: "বাতিল",
   };
-  const IMG = { combo3: "/images/combo-3kg.webp", gol: "/images/gol-patali.webp", beej: "/images/beej-gur.webp", foil: "/images/foil-patali.webp", jhola: "/images/lali-gur.webp", danadar: "/images/danadar-gur.webp" };
+  const IMG = { combo3: "/images/combo-3kg.webp", combo_gol: "/images/gol-patali.webp", combo_foil: "/images/foil-patali.webp", combo_beej: "/images/beej-gur.webp", combo_lali: "/images/lali-gur.webp", combo_danadar: "/images/danadar-gur.webp", gol: "/images/gol-patali.webp", beej: "/images/beej-gur.webp", foil: "/images/foil-patali.webp", jhola: "/images/lali-gur.webp", danadar: "/images/danadar-gur.webp" };
   const qtyText = i => i.packs ? `${bn(i.packs)} প্যাক (${bn(i.kg)} কেজি)` : `${bn(i.kg)} কেজি`;
   const $ = id => document.getElementById(id);
   const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
@@ -578,7 +578,7 @@
           <img src="${IMG[p.id] || "/images/logo-sm.png"}" alt="">
           <div>
             <h3>${esc(p.name)} <span class="stock ${p.available ? "in" : "out"}">${p.available ? "স্টকে আছে" : "স্টক শেষ"}</span></h3>
-            <div class="meta">${p.id === "combo3" ? "প্রতি প্যাক (৩ কেজি)" : "প্রতি কেজি · সর্বনিম্ন অর্ডার ১ কেজি"}</div>
+            <div class="meta">${p.id.startsWith("combo") ? "প্রতি প্যাক (৩ কেজি)" : "প্রতি কেজি · সর্বনিম্ন অর্ডার ১ কেজি"}</div>
             <div class="fields">
               <div class="field"><label>দাম</label><div class="money"><span>৳</span><input type="number" inputmode="numeric" min="1" data-price value="${p.price}"></div></div>
               <div class="field"><label>কাটা দাম (ঐচ্ছিক)</label><div class="money"><span>৳</span><input type="number" inputmode="numeric" min="0" data-old value="${p.old_price ?? ""}" placeholder="—"></div></div>
