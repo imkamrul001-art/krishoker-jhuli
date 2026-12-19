@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f6b2c">
+<meta name="theme-color" content="#ffffff">
 <title>কৃষকের ঝুলি — খাঁটি খেজুর গুড়</title>
-<meta name="description" content="কৃষকের ঝুলি — গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গোল পাটালি, বীজ গুড়, ফয়েল পাটালি, লালি গুড় ও দানাদার গুড়। ক্যাশ অন ডেলিভারি, সারাদেশে হোম ডেলিভারি।">
+<meta name="description" content="কৃষকের ঝুলি — গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গোল পাটালি, বীজ গুড়, ফয়েল পাটালি, ঝোলা গুড় ও দানাদার গুড়। ক্যাশ অন ডেলিভারি, সারাদেশে হোম ডেলিভারি।">
 <meta property="og:title" content="কৃষকের ঝুলি — খাঁটি খেজুরের গুড়">
 <meta property="og:description" content="চিনি-কেমিক্যাল ছাড়া, কৃষকের হাতে তৈরি খাঁটি খেজুরের গুড়। সারা দেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি।">
 <meta property="og:image" content="https://krishoker-jhuli.pages.dev/images/logo.png">
@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="images/hero-gachi.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Galada&family=Noto+Serif+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700;800&family=Galada&family=Geist:wght@300..700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
   /* ========= রং (লোগোর সাথে মিলিয়ে) ========= */
   :root{
@@ -434,6 +434,63 @@
     .price b{font-size:21px}
     .fgrid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
   }
+  /* ======== সাদা থিম (সেরা খাবারের মতো) ======== */
+  :root{--ink:#4a2212;--brown-d:#4a2212;--muted:#9a6a52;--line:#ecd6c8;--line2:#ecd6c8;--cream2:#fbf6f1;--paper:#fff;--sans:Geist,"Noto Sans Bengali",system-ui,sans-serif}
+  body{font-family:var(--sans);background:#fff;color:var(--ink);font-size:15.5px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400}
+  .head h2,.final-box h2{font-family:var(--serif);font-weight:300;color:var(--brown-d)}
+  .head h2 em,.shop-head h2 b{font-style:normal;font-weight:700;color:var(--brown-d)}
+  .eyebrow{background:none;padding:0;color:var(--muted);font-weight:500;letter-spacing:1px}
+  .leafline{display:none}
+  .strip{background:#fff;border-bottom:1px solid var(--line)}
+  .strip-in{color:var(--muted);font-size:12.5px;padding:10px 0}
+  .strip-in b,.strip-in a{color:var(--brown-d);font-weight:600}
+  header{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+  header.scrolled{box-shadow:none;border-color:var(--line)}
+  .nav-l{font-weight:400;font-size:14px}
+  .ic{font-weight:400;font-size:13.5px}
+  .mnav{background:#fff}
+  .hero2,.cats,.products-sec,.story,.why,.order-sec,#faq{background:#fff}
+  .hero2 h1{font-weight:300}
+  .kicker{color:var(--muted);font-weight:500}
+  .marquee{background:#fff;color:var(--brown-d);border-block:1px solid var(--line);font-family:var(--serif);font-weight:400;font-size:clamp(17px,3vw,24px);padding:16px 0}
+  .marquee span::after{content:"❦";color:#c79a55}
+  .cat{background:var(--cream2);border-color:var(--line)}
+  .cat h3{font-weight:400}
+  .shop-head h2{font-weight:300}
+  .prod-img{background:var(--cream2)}
+  .prod h3{font-weight:400}
+  .prod .en{color:#b98f6f}
+  .price b{font-weight:600;color:var(--brown-d)}
+  .save{color:#2f7d32;font-weight:600}
+  .btn-primary{background:var(--brown-d);box-shadow:0 8px 20px rgba(74,34,18,.22)}
+  .btn-primary:hover{background:#6b3a1e}
+  .prod-img .qty{border-color:var(--brown-d)}
+  .qty button{background:var(--brown-d)}
+  .qty output{color:var(--brown-d)}
+  .story .eyebrow{background:none}
+  .ticks li::before{background:var(--brown-d)}
+  .card{box-shadow:none;border-color:var(--line)}
+  .card h3{font-weight:600}
+  .form-card{box-shadow:0 20px 50px rgba(74,34,18,.08);border-color:var(--line)}
+  .form-card::before{background:var(--brown-d);height:3px}
+  details{border-color:var(--line)}
+  details[open]{border-color:#d9b9a3;box-shadow:none}
+  .final-box{background:linear-gradient(rgba(74,34,18,.78),rgba(74,34,18,.86)),url("images/pour-wide.webp") center/cover;box-shadow:none}
+  .final-box h2,.final-box h2 em{color:#fff}
+  .final-box p{color:#f1e2d6}
+  .bar .go{background:var(--brown-d)}
+  footer.foot2{background:#fff;color:var(--brown-d);border-top:1px solid var(--line);padding-bottom:0}
+  footer.foot2::before{display:none}
+  .fgrid .brand{color:var(--brown-d)}
+  .fgrid .brand .g{color:var(--green)}
+  .fgrid p{color:var(--muted)}
+  .fgrid h4{color:var(--brown-d);font-weight:600}
+  .fgrid a.l{color:var(--brown-d);font-size:14px}
+  .fgrid a.l:hover{color:#b07a45}
+  .fword{font-family:"Galada",cursive;line-height:1;text-align:center;white-space:nowrap;font-size:clamp(64px,17vw,230px);color:var(--brown-d);padding:40px 0 10px;letter-spacing:-1px;user-select:none}
+  .fword .g{color:var(--green)}
+  .fbot{border-top:1px solid var(--line);color:var(--muted);opacity:1;margin-top:0;padding:16px 0 22px}
 </style>
 </head>
 <body>
@@ -623,7 +680,7 @@
       <details><summary>টাকা কীভাবে দেব?</summary><p>সম্পূর্ণ ক্যাশ অন ডেলিভারি। অর্ডারের সময় কোনো টাকা দিতে হবে না — ডেলিভারিম্যানের কাছ থেকে পণ্য বুঝে নিয়ে তারপর টাকা দেবেন।</p></details>
       <details><summary>গুড় খাঁটি কিনা বুঝব কিভাবে?</summary><p>খাঁটি খেজুর গুড়ের রং গাঢ় বাদামি, ঘ্রাণ তীব্র এবং স্বাদে হালকা নোনতা ভাব থাকে। পণ্য হাতে পেয়ে দেখে-শুনে তারপর টাকা দিতে পারবেন।</p></details>
       <details><summary>ডেলিভারি কত দিনে পাব?</summary><p>ঢাকার ভেতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিনের মধ্যে কুরিয়ারে পৌঁছে যায়।</p></details>
-      <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। লালি ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
+      <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। ঝোলা ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
       <details><summary>পণ্যে সমস্যা থাকলে কী হবে?</summary><p>ডেলিভারির সময় পণ্য দেখে নিন। কোনো সমস্যা থাকলে সাথে সাথে আমাদের পেজে জানান, আমরা বদলে দেব।</p></details>
     </div>
   </div>
@@ -670,6 +727,7 @@
       <a class="l" href="https://www.instagram.com/krishokerjhuli/" target="_blank" rel="noopener">📷 ইনস্টাগ্রাম</a>
     </div>
   </div>
+  <div class="wrap fword" aria-hidden="true"><span class="g">কৃষকের</span> ঝুলি</div>
   <div class="wrap fbot"><span>© ২০২৬ কৃষকের ঝুলি</span><span>💵 ক্যাশ অন ডেলিভারি · 🚚 সারা দেশে ৳১৫০</span></div>
 </footer>
 
@@ -706,7 +764,7 @@
     { id:"combo_gol", cat:"combo", name:"গোল পাটালি কম্বো", en:"Round patali · 3 kg", price:990, old:1050, img:"images/gol-patali.webp?v=2", unit:"প্যাক", packKg:3, desc:"৩ কেজি গোল পাটালি।" },
     { id:"combo_foil", cat:"combo", name:"ফয়েল পাটালি কম্বো", en:"Foil patali · 3 kg", price:1100, old:1170, img:"images/foil-patali.webp?v=2", unit:"প্যাক", packKg:3, desc:"৩ কেজি ফয়েল পাটালি।" },
     { id:"combo_beej", cat:"combo", name:"বীজ গুড় কম্বো", en:"Seed jaggery · 3 kg", price:1270, old:1350, img:"images/beej-gur.webp", unit:"প্যাক", packKg:3, desc:"৩ কেজি বীজ গুড়।" },
-    { id:"combo_lali", cat:"combo", name:"লালি গুড় কম্বো", en:"Liquid jaggery · 3 kg", price:900, old:960, img:"images/lali-gur.webp?v=3", unit:"প্যাক", packKg:3, desc:"৩ কেজি লালি গুড়।" },
+    { id:"combo_lali", cat:"combo", name:"ঝোলা গুড় কম্বো", en:"Liquid jaggery · 3 kg", price:900, old:960, img:"images/lali-gur.webp?v=3", unit:"প্যাক", packKg:3, desc:"৩ কেজি ঝোলা গুড়।" },
     { id:"combo_danadar", cat:"combo", name:"দানাদার গুড় কম্বো", en:"Granulated jaggery · 3 kg", price:900, old:960, img:"images/danadar-gur.webp?v=3", unit:"প্যাক", packKg:3, desc:"৩ কেজি দানাদার গুড়।" },
     { id:"gol",   cat:"patali", name:"গোল পাটালি", en:"Round patali jaggery", price:350, old:null, img:"images/gol-patali.webp?v=2", badge:"বেস্ট সেলার", hot:true,
       desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর।" },
@@ -714,8 +772,8 @@
       desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ।" },
     { id:"beej",  cat:"dana", name:"বীজ গুড়", en:"Seed jaggery", price:450, old:null, img:"images/beej-gur.webp", badge:"নতুন",
       desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়।" },
-    { id:"jhola", cat:"dana", name:"লালি গুড়", en:"Liquid date jaggery", price:320, old:null, img:"images/lali-gur.webp?v=3",
-      desc:"তরল লালি গুড় — রুটি, মুড়ি আর পিঠায় ঢেলে খাওয়ার মজা।" },
+    { id:"jhola", cat:"dana", name:"ঝোলা গুড়", en:"Liquid date jaggery", price:320, old:null, img:"images/lali-gur.webp?v=3",
+      desc:"তরল ঝোলা গুড় — রুটি, মুড়ি আর পিঠায় ঢেলে খাওয়ার মজা।" },
     { id:"danadar", cat:"dana", name:"দানাদার গুড়", en:"Granulated jaggery", price:320, old:null, img:"images/danadar-gur.webp?v=3",
       desc:"ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মেশে।" },
   ];
