@@ -1,5 +1,5 @@
 // POST /api/order — ওয়েবসাইট থেকে নতুন অর্ডার (ক্যাশ অন ডেলিভারি)
-import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, MAX_KG_PER_ITEM, ensureCatalog } from "../../lib/shared.js";
+import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, MAX_KG_PER_ITEM, PACK_KG, ensureCatalog } from "../../lib/shared.js";
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -24,12 +24,15 @@ export async function onRequestPost({ request, env }) {
   const items = [];
   for (const it of Array.isArray(body.items) ? body.items : []) {
     const p = byId[it?.id];
-    const kg = Number(it?.kg);
-    if (!p || !Number.isFinite(kg) || kg <= 0) continue;
-    if (kg < 1) return bad(`${p.name} সর্বনিম্ন ১ কেজি`);
+    const qty = Number(it?.kg);              // কেজি, কম্বোর বেলায় প্যাকের সংখ্যা
+    if (!p || !Number.isFinite(qty) || qty <= 0) continue;
+    const pack = PACK_KG[p.id];
+    if (qty < 1) return bad(`${p.name} সর্বনিম্ন ১ ${pack ? "প্যাক" : "কেজি"}`);
+    const kg = pack ? Math.round(qty) * pack : qty;
     if (kg > MAX_KG_PER_ITEM) return bad(`${p.name} একবারে সর্বোচ্চ ${MAX_KG_PER_ITEM} কেজি`);
     if (!p.available) return bad(`${p.name} এখন স্টকে নেই`);
-    items.push({ id: p.id, name: p.name, kg, price: p.price, amount: Math.round(p.price * kg) });
+    const n = pack ? Math.round(qty) : qty;
+    items.push({ id: p.id, name: p.name, kg, ...(pack ? { packs: n } : {}), price: p.price, amount: Math.round(p.price * n) });
   }
   if (!items.length) return bad("অন্তত একটি গুড় বেছে নিন");
 

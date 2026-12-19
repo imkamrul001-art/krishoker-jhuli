@@ -345,7 +345,8 @@
     delivered: "ডেলিভারি সম্পন্ন",
     cancelled: "বাতিল",
   };
-  const IMG = { gol: "/images/gol-patali.webp", beej: "/images/beej-gur.webp", foil: "/images/foil-patali.webp", jhola: "/images/jhola-gur.svg" };
+  const IMG = { combo3: "/images/combo-3kg.webp", gol: "/images/gol-patali.webp", beej: "/images/beej-gur.webp", foil: "/images/foil-patali.webp", jhola: "/images/lali-gur.webp", danadar: "/images/danadar-gur.webp" };
+  const qtyText = i => i.packs ? `${bn(i.packs)} প্যাক (${bn(i.kg)} কেজি)` : `${bn(i.kg)} কেজি`;
   const $ = id => document.getElementById(id);
   const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
   const tk = n => "৳" + bn(Math.round(n || 0).toLocaleString("en-IN"));
@@ -424,7 +425,7 @@
       <div class="orow ${o.status === "new" ? "is-new" : ""} ${openNotes.has(o.id) ? "note-open" : ""}" data-id="${esc(o.id)}">
         <div class="c-id"><b>${esc(o.id)}</b><small>${fmtDate(o.created_at)} · ${fmtTime(o.created_at)}</small></div>
         <div class="c-who"><b>${esc(o.name)}</b><br><small>${esc(o.phone)} · ${esc(o.area)}</small><br><small>${esc(o.address)}</small></div>
-        <div class="c-items">${o.items.map(i => `<span>${esc(i.name)} × ${bn(i.kg)} কেজি</span>`).join("")}</div>
+        <div class="c-items">${o.items.map(i => `<span>${esc(i.name)} × ${qtyText(i)}</span>`).join("")}</div>
         <div class="c-total">${tk(o.total)}<small>ডেলিভারি ${tk(o.delivery)} সহ</small></div>
         <div class="c-status">
           <select class="pill st-${o.status}" data-status aria-label="স্ট্যাটাস">
@@ -484,7 +485,7 @@
   $("csv").onclick = () => {
     const head = ["অর্ডার নং", "তারিখ", "সময়", "নাম", "মোবাইল", "এলাকা", "ঠিকানা", "পণ্য", "মোট কেজি", "পণ্যের দাম", "ডেলিভারি", "মোট", "স্ট্যাটাস", "নোট"];
     const rows = orders.map(o => [o.id, fmtDate(o.created_at), fmtTime(o.created_at), o.name, o.phone, o.area, o.address,
-      o.items.map(i => `${i.name} ${i.kg}কেজি`).join("; "), o.kg, o.subtotal, o.delivery, o.total, STATUS[o.status] || o.status, o.note]);
+      o.items.map(i => `${i.name} ${i.packs ? i.packs + "প্যাক/" : ""}${i.kg}কেজি`).join("; "), o.kg, o.subtotal, o.delivery, o.total, STATUS[o.status] || o.status, o.note]);
     const csv = "﻿" + [head, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -577,7 +578,7 @@
           <img src="${IMG[p.id] || "/images/logo-sm.png"}" alt="">
           <div>
             <h3>${esc(p.name)} <span class="stock ${p.available ? "in" : "out"}">${p.available ? "স্টকে আছে" : "স্টক শেষ"}</span></h3>
-            <div class="meta">প্রতি কেজি · সর্বনিম্ন অর্ডার ১ কেজি</div>
+            <div class="meta">${p.id === "combo3" ? "প্রতি প্যাক (৩ কেজি)" : "প্রতি কেজি · সর্বনিম্ন অর্ডার ১ কেজি"}</div>
             <div class="fields">
               <div class="field"><label>দাম</label><div class="money"><span>৳</span><input type="number" inputmode="numeric" min="1" data-price value="${p.price}"></div></div>
               <div class="field"><label>কাটা দাম (ঐচ্ছিক)</label><div class="money"><span>৳</span><input type="number" inputmode="numeric" min="0" data-old value="${p.old_price ?? ""}" placeholder="—"></div></div>

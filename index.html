@@ -551,19 +551,23 @@
 <script>
   // ===== পণ্য ও দাম এখানে বদলান =====
   const PRODUCTS = [
+    { id:"combo3", name:"৩ কেজি কম্বো প্যাক", price:1160, old:null, img:"images/combo-3kg.webp", unit:"প্যাক", packKg:3,
+      desc:"ফয়েল পাটালি ১ কেজি + দানাদার গুড় ১ কেজি + বীজ গুড় ১ কেজি — এক প্যাকে তিন রকম খাঁটি গুড়।" },
     { id:"gol",   name:"গোল পাটালি",   price:350, old:null, img:"images/gol-patali.webp?v=2",  badge:"বেস্ট সেলার", hot:true,
       desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর। পিঠা-পায়েস আর চায়ের সাথে অসাধারণ।" },
     { id:"beej",  name:"বীজ গুড়",      price:450, old:null, img:"images/beej-gur.webp",    badge:"নতুন",
       desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়। পায়েস, সন্দেশ আর মিষ্টির জন্য সেরা।" },
     { id:"foil",  name:"ফয়েল পাটালি",  price:390, old:null, img:"images/foil-patali.webp?v=2",
       desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ, সংরক্ষণে সুবিধা, উপহারেও দারুণ।" },
-    { id:"jhola", name:"লালি গুড়",     price:320, old:null, img:"images/jhola-gur.svg?v=2",
+    { id:"jhola", name:"লালি গুড়",     price:320, old:null, img:"images/lali-gur.webp",
       desc:"তরল লালি গুড় — রুটি, মুড়ি আর শীতের পিঠায় ঢেলে খাওয়ার আসল মজা।" },
     { id:"danadar", name:"দানাদার গুড়", price:320, old:null, img:"images/danadar-gur.webp",
       desc:"ঘষে ঘষে তৈরি ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মিশে যায়।" },
   ];
   const MIN_KG = 1;
 
+  const unit = p => p.unit || "কেজি";
+  const unitOf = id => unit(PRODUCTS.find(p => p.id === id));
   const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
   const $ = id => document.getElementById(id);
   const area = $("area");
@@ -581,8 +585,8 @@
       <div class="prod-body">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
-        <div class="min">⚖️ সর্বনিম্ন ১ কেজি</div>
-        <div class="price"><b>৳${bn(p.price)}</b>${p.old ? `<s>৳${bn(p.old)}</s>` : ""}<small>/ কেজি</small></div>
+        <div class="min">${p.packKg ? `📦 ১ প্যাক = ${bn(p.packKg)} কেজি গুড়` : "⚖️ সর্বনিম্ন ১ কেজি"}</div>
+        <div class="price"><b>৳${bn(p.price)}</b>${p.old ? `<s>৳${bn(p.old)}</s>` : ""}<small>/ ${unit(p)}</small></div>
         <div class="add" data-id="${p.id}"></div>
       </div>
     </article>`).join("");
@@ -591,7 +595,7 @@
   $("items").innerHTML = PRODUCTS.map(p => `
     <div class="item${p.available === false ? " out" : ""}" data-id="${p.id}">
       <img src="${p.img}" alt="" loading="lazy">
-      <div class="info"><b>${p.name}</b><small>${p.available === false ? "স্টক শেষ" : `৳${bn(p.price)} / কেজি`}</small></div>
+      <div class="info"><b>${p.name}</b><small>${p.available === false ? "স্টক শেষ" : `৳${bn(p.price)} / ${unit(p)}`}</small></div>
       <div class="stepper">
         <button type="button" data-d="-1" aria-label="${p.name} কমান" ${p.available === false ? "disabled" : ""}>−</button>
         <output>—</output>
@@ -608,7 +612,7 @@
       return;
     }
     box.innerHTML = qty[id]
-      ? `<div class="qty"><button type="button" data-d="-1" aria-label="কমান">−</button><output>${bn(qty[id])} কেজি</output><button type="button" data-d="1" aria-label="বাড়ান">+</button></div>`
+      ? `<div class="qty"><button type="button" data-d="-1" aria-label="কমান">−</button><output>${bn(qty[id])} ${unitOf(id)}</output><button type="button" data-d="1" aria-label="বাড়ান">+</button></div>`
       : `<button type="button" class="btn btn-primary" data-d="1">🛒 যোগ করুন</button>`;
   }
 
@@ -616,7 +620,7 @@
     qty[id] = v < MIN_KG ? 0 : v;           // ১ কেজির কম হলে বাদ
     const row = document.querySelector(`.item[data-id="${id}"]`);
     row.classList.toggle("on", qty[id] > 0);
-    row.querySelector("output").textContent = qty[id] ? bn(qty[id]) + " কেজি" : "—";
+    row.querySelector("output").textContent = qty[id] ? bn(qty[id]) + " " + unitOf(id) : "—";
     renderCard(id);
     calc();
   }
@@ -626,13 +630,13 @@
     const id = b.closest(sel).dataset.id;
     const was = qty[id];
     setQty(id, qty[id] + (+b.dataset.d));
-    if (!was && qty[id]) toast(`🛒 ${PRODUCTS.find(p=>p.id===id).name} ১ কেজি যোগ হয়েছে`);
+    if (!was && qty[id]) toast(`🛒 ${PRODUCTS.find(p=>p.id===id).name} ১ ${unitOf(id)} যোগ হয়েছে`);
   }
   $("items").addEventListener("click", e => onStep(e, ".item"));
   $("productGrid").addEventListener("click", e => onStep(e, ".add"));
 
   function calc(){
-    const kg = PRODUCTS.reduce((s,p) => s + qty[p.id], 0);
+    const kg = PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0);
     const sub = PRODUCTS.reduce((s,p) => s + p.price * qty[p.id], 0);
     const ship = sub ? +area.value : 0;
     $("sub").textContent = "৳" + bn(sub);
@@ -732,7 +736,7 @@
     const ship = savedOrder ? res.delivery : +area.value, total = sub + ship;
     const d = new Date();
     const oid = savedOrder ? res.orderId : "KJ" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + (Math.floor(Math.random()*9000) + 1000);
-    const lines = chosen.map(p => `• ${p.name} — ${bn(qty[p.id])} কেজি × ৳${bn(p.price)} = ৳${bn(p.price*qty[p.id])}`).join("\n");
+    const lines = chosen.map(p => `• ${p.name} — ${bn(qty[p.id])} ${unit(p)} × ৳${bn(p.price)} = ৳${bn(p.price*qty[p.id])}`).join("\n");
     const text =
 `🛒 নতুন অর্ডার — কৃষকের ঝুলি
 অর্ডার নং: ${oid}
@@ -750,7 +754,7 @@ ${lines}
       : "👇 নিচের যেকোনো একটি বাটনে চাপ দিয়ে অর্ডারটি আমাদের কাছে পাঠিয়ে দিন। আমরা কল করে কনফার্ম করব।";
 
     $("mId").textContent = oid;
-    $("mSum").innerHTML = chosen.map(p => `<div class="row"><span>${p.name} × ${bn(qty[p.id])} কেজি</span><span>৳${bn(p.price*qty[p.id])}</span></div>`).join("")
+    $("mSum").innerHTML = chosen.map(p => `<div class="row"><span>${p.name} × ${bn(qty[p.id])} ${unit(p)}</span><span>৳${bn(p.price*qty[p.id])}</span></div>`).join("")
       + `<div class="row"><span>ডেলিভারি চার্জ</span><span>৳${bn(ship)}</span></div>`
       + `<div class="row tot"><span>💵 ডেলিভারিতে দেবেন</span><span>৳${bn(total)}</span></div>`;
     const enc = encodeURIComponent(text);
