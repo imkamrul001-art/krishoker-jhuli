@@ -35,12 +35,11 @@ INSERT OR IGNORE INTO products (id, name, price, old_price, available, sort) VAL
   ('foil',    'ফয়েল পাটালি',  390, NULL, 1, 1),
   ('jhola',   'ঝোলা গুড়',     320, NULL, 1, 3),
   ('danadar', 'দানাদার গুড়',  320, NULL, 1, 4),
-  ('combo3',  'মিক্স কম্বো', 1090, 1160, 1, 10),
-  ('combo_gol', 'গোল পাটালি কম্বো', 990, 1050, 1, 5),
-  ('combo_foil', 'ফয়েল পাটালি কম্বো', 1100, 1170, 1, 6),
-  ('combo_beej', 'বীজ গুড় কম্বো', 1270, 1350, 1, 7),
-  ('combo_lali', 'ঝোলা গুড় কম্বো', 900, 960, 1, 8),
-  ('combo_danadar', 'দানাদার গুড় কম্বো', 900, 960, 1, 9);
+  ('combo_gol', 'পাটালি কম্বো', 1120, 1190, 1, 5),
+  ('combo3',  'মিক্স কম্বো', 1090, 1160, 1, 6),
+  ('combo_lali', 'ঝোলা-দানাদার কম্বো', 930, 990, 1, 7),
+  ('combo_beej', 'পিঠা-পায়েস কম্বো', 1020, 1090, 1, 8),
+  ('combo_danadar', 'ফ্যামিলি কম্বো', 1720, 1830, 1, 9);
 
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
-INSERT OR IGNORE INTO meta (key, value) VALUES ('catalog', '2026-12-20e');
+INSERT OR IGNORE INTO meta (key, value) VALUES ('catalog', '2026-12-20f');
