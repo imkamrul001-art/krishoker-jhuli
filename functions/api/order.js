@@ -1,5 +1,5 @@
 // POST /api/order — ওয়েবসাইট থেকে নতুন অর্ডার (ক্যাশ অন ডেলিভারি)
-import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, MAX_KG_PER_ITEM, PACK_KG, ensureCatalog } from "../../lib/shared.js";
+import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, deliveryFee, MAX_KG_PER_ITEM, PACK_KG, ensureCatalog } from "../../lib/shared.js";
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -38,14 +38,15 @@ export async function onRequestPost({ request, env }) {
 
   const kg = items.reduce((s, i) => s + i.kg, 0);
   const subtotal = items.reduce((s, i) => s + i.amount, 0);
-  const total = subtotal + area.fee;
+  const fee = deliveryFee(String(body.area), kg);
+  const total = subtotal + fee;
   const id = newOrderId();
   const now = new Date().toISOString();
 
   await env.DB.prepare(
     `INSERT INTO orders (id, created_at, name, phone, area, address, items, kg, subtotal, delivery, total, status, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`
-  ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, area.fee, total, now).run();
+  ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, fee, total, now).run();
 
-  return json({ ok: true, orderId: id, items, subtotal, delivery: area.fee, total });
+  return json({ ok: true, orderId: id, items, subtotal, delivery: fee, total });
 }

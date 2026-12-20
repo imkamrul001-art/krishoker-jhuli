@@ -211,7 +211,7 @@
   .pay .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--green)}
   .pay b{display:block;color:var(--green);font-size:16px}
   .pay small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
-  input.bad,textarea.bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+  input.bad,textarea.bad,select.bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
 
   /* ========= faq ========= */
   .faq{max-width:780px;margin:0 auto}
@@ -531,8 +531,7 @@
 <body>
 
 <div class="strip"><div class="wrap strip-in">
-  <span>💵 সারা দেশে <b>ক্যাশ অন ডেলিভারি</b></span>
-  <span>🚚 ডেলিভারি চার্জ মাত্র <b>৳১৫০</b></span>
+  <span>🚚 সারা দেশে <b>ক্যাশ অন ডেলিভারি</b></span>
   <span>📞 অর্ডার: <a href="tel:+8801345998174">০১৩৪৫-৯৯৮১৭৪</a></span>
 </div></div>
 
@@ -685,7 +684,10 @@
         <div><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="০১XXXXXXXXX"></div>
         <div><label for="area">ডেলিভারি এলাকা</label>
           <select id="area">
-            <option value="150">সারা বাংলাদেশ — ৳১৫০</option>
+            <option value="" selected disabled>এলাকা বেছে নিন</option>
+            <option value="dhaka">ঢাকা</option>
+            <option value="other">অন্যান্য জেলা (সারা দেশ)</option>
+            <option value="raj">রাজশাহী শহর</option>
           </select>
         </div>
         <div><label for="addr">পূর্ণ ঠিকানা</label><textarea id="addr" rows="2" autocomplete="street-address" required placeholder="বাসা, রোড, থানা, জেলা"></textarea></div>
@@ -764,7 +766,7 @@
     </div>
   </div>
   <div class="wrap fword" aria-hidden="true"><span class="g">কৃষকের</span> ঝুলি</div>
-  <div class="wrap fbot"><span>© ২০২৬ কৃষকের ঝুলি</span><span>💵 ক্যাশ অন ডেলিভারি · 🚚 সারা দেশে ৳১৫০</span></div>
+  <div class="wrap fbot"><span>© ২০২৬ কৃষকের ঝুলি</span><span>🚚 সারা দেশে ক্যাশ অন ডেলিভারি</span></div>
 </footer>
 
 <!-- ভাসমান অর্ডার বাটন -->
@@ -812,6 +814,14 @@
     { id:"combo_danadar", cat:"combo", name:"ফ্যামিলি কম্বো", en:"Family combo · 5 kg", price:1720, old:1830, img:"images/c-family.webp?v=6", unit:"প্যাক", packKg:5, desc:"৫ রকমের গুড় — গোল পাটালি, ফয়েল পাটালি, বীজ, ঝোলা আর দানাদার, প্রতিটি ১ কেজি।" },
   ];
   const MIN_KG = 1;
+  // ডেলিভারি চার্জ (CarryBee, পিকআপ রাজশাহী): lib/shared.js এর সাথে মিল রাখুন
+  const AREA_FEE = { raj:{tiers:[70,80,90,100,110],extra:20}, dhaka:{tiers:[110,125,125,150,160],extra:25}, other:{tiers:[135,145,155,165,170],extra:25} };
+  function deliveryFee(key, kg){
+    const a = AREA_FEE[key]; if (!a || !(kg > 0)) return 0;
+    const steps = [1,1.5,2,2.5,3];
+    for (let i = 0; i < steps.length; i++) if (kg <= steps[i]) return a.tiers[i];
+    return a.tiers[4] + a.extra * Math.ceil(kg - 3);
+  }
 
   const unit = p => p.unit || "কেজি";
   const unitOf = id => unit(PRODUCTS.find(p => p.id === id));
@@ -914,9 +924,9 @@
   function calc(){
     const kg = PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0);
     const sub = PRODUCTS.reduce((s,p) => s + p.price * qty[p.id], 0);
-    const ship = sub ? +area.value : 0;
+    const ship = sub ? deliveryFee(area.value, kg) : 0;
     $("sub").textContent = "৳" + bn(sub);
-    $("ship").textContent = "৳" + bn(ship);
+    $("ship").textContent = sub && !area.value ? "এলাকা বেছে নিন" : "৳" + bn(ship);
     $("total").textContent = "৳" + bn(sub + ship);
     const items = PRODUCTS.reduce((s,p) => s + qty[p.id], 0);
     $("bagCount").textContent = bn(items); $("bagCount").classList.toggle("zero", !items);
@@ -925,7 +935,7 @@
     if (sub) $("err").style.display = "none";
     return sub + ship;
   }
-  area.addEventListener("change", calc);
+  area.addEventListener("change", () => { area.classList.remove("bad"); calc(); });
   renderProducts();
 
   // সর্বশেষ দাম ও স্টক সার্ভার থেকে আনো (না পেলে উপরের দামই থাকবে)
@@ -992,6 +1002,7 @@
       const el = $(id);
       if (!el.value.trim()) { el.classList.add("bad"); el.focus(); toast("⚠️ " + el.previousElementSibling.textContent + " লিখুন"); return; }
     }
+    if (!area.value) { area.classList.add("bad"); area.focus(); toast("⚠️ ডেলিভারি এলাকা বেছে নিন"); return; }
     if (!validPhone($("phone").value)) { $("phone").classList.add("bad"); $("phone").focus(); toast("⚠️ সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন"); return; }
 
     // সার্ভারে অর্ডার জমা
@@ -1011,7 +1022,7 @@
     savedOrder = !!(res && res.ok);
 
     const sub = savedOrder ? res.subtotal : chosen.reduce((s,p) => s + p.price * qty[p.id], 0);
-    const ship = savedOrder ? res.delivery : +area.value, total = sub + ship;
+    const ship = savedOrder ? res.delivery : deliveryFee(area.value, PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0)), total = sub + ship;
     const d = new Date();
     const oid = savedOrder ? res.orderId : "KJ" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + (Math.floor(Math.random()*9000) + 1000);
     const lines = chosen.map(p => `• ${p.name} — ${bn(qty[p.id])} ${unit(p)} × ৳${bn(p.price)} = ৳${bn(p.price*qty[p.id])}`).join("\n");
@@ -1021,7 +1032,7 @@
 নাম: ${$("name").value.trim()}
 মোবাইল: ${cleanPhone($("phone").value)}
 ${lines}
-ডেলিভারি চার্জ: ৳${bn(ship)} (${area.selectedOptions[0].text.split(" — ")[0]})
+ডেলিভারি চার্জ: ৳${bn(ship)} (${area.selectedOptions[0].text})
 ঠিকানা: ${$("addr").value.trim()}
 পেমেন্ট: ক্যাশ অন ডেলিভারি
 ডেলিভারিতে দেব: ৳${bn(total)}`;
