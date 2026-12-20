@@ -497,6 +497,18 @@
   .fbot{border-top:1px solid var(--line);color:var(--muted);opacity:1;margin-top:0;padding-top:16px;padding-bottom:22px}
   @media (max-width:640px){.fbot{justify-content:center;text-align:center;padding-bottom:96px}}
   .prod[data-id]{cursor:pointer}
+  /* পূর্ণ ছবি + প্রফেশনাল কার্ট বাটন */
+  .products .prod-img{margin:0;border-radius:0;background:#f6efe6}
+  .products .prod-img img{object-fit:cover}
+  .prod-body .add{width:100%;margin-top:12px;min-height:0}
+  .prod-body .add .cartbtn{width:100%;height:42px;min-height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--brown-d);background:var(--brown-d);color:#fff;font-size:14.5px;font-weight:600;gap:8px;box-shadow:none;letter-spacing:.1px}
+  .prod-body .add .cartbtn:hover{background:#fff;color:var(--brown-d);transform:none}
+  .prod-body .add .qty{height:42px;min-height:42px;border-radius:10px;background:#fff;border:1.5px solid var(--brown-d);padding:0;overflow:hidden;box-shadow:none}
+  .prod-body .add .qty button{width:42px;height:100%;border-radius:0;background:#f6efe6;color:var(--brown-d);font-size:20px;font-weight:600}
+  .prod-body .add .qty button:hover{background:var(--brown-d);color:#fff}
+  .prod-body .add .qty output{font-size:14.5px;font-weight:600;color:var(--brown-d);white-space:nowrap}
+  .prod-body .price{margin-top:auto}
+  @media (max-width:520px){.prod-body .add .cartbtn{font-size:13px;gap:6px;padding:0 8px}.prod-body .add .qty button{width:36px}}
   .si{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:6px}
   .fgrid a.l{display:flex;align-items:center}
   .contact-list .ico{background:#fff}
@@ -567,7 +579,7 @@
 <!-- CATEGORIES -->
 <section class="cats">
   <div class="wrap cat-grid">
-    <a class="cat" href="#products" data-f="combo"><img src="images/c-family.webp?v=3" alt="" loading="lazy" width="900" height="900"><div><small>০১</small><h3>কম্বো প্যাক</h3><span>MIXED COMBO · ৫টি পণ্য</span></div><i>→</i></a>
+    <a class="cat" href="#products" data-f="combo"><img src="images/c-family.webp?v=4" alt="" loading="lazy" width="900" height="900"><div><small>০১</small><h3>কম্বো প্যাক</h3><span>MIXED COMBO · ৫টি পণ্য</span></div><i>→</i></a>
     <a class="cat" href="#products" data-f="patali"><img src="images/gol-patali.webp?v=2" alt="" loading="lazy" width="900" height="900"><div><small>০২</small><h3>পাটালি গুড়</h3><span>PATALI · ২টি পণ্য</span></div><i>→</i></a>
     <a class="cat" href="#products" data-f="dana"><img src="images/beej-gur.webp" alt="" loading="lazy" width="900" height="900"><div><small>০৩</small><h3>দানা ও তরল গুড়</h3><span>GRANULAR & LIQUID · ৩টি পণ্য</span></div><i>→</i></a>
   </div>
@@ -776,21 +788,21 @@
 <script>
   // ===== পণ্য ও দাম এখানে বদলান =====
   const PRODUCTS = [
-    { id:"gol",   cat:"patali", name:"গোল পাটালি", en:"Round patali jaggery", price:350, old:null, img:"images/p-gol.webp?v=1", badge:"বেস্ট সেলার", hot:true,
+    { id:"gol",   cat:"patali", name:"গোল পাটালি", en:"Round patali jaggery", price:350, old:null, img:"images/gol-patali.webp?v=2", badge:"বেস্ট সেলার", hot:true,
       desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর।" },
-    { id:"foil",  cat:"patali", name:"ফয়েল পাটালি", en:"Foil-packed patali", price:390, old:null, img:"images/p-foil.webp?v=1",
+    { id:"foil",  cat:"patali", name:"ফয়েল পাটালি", en:"Foil-packed patali", price:390, old:null, img:"images/foil-patali.webp?v=2",
       desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ।" },
-    { id:"beej",  cat:"dana", name:"বীজ গুড়", en:"Seed jaggery", price:450, old:null, img:"images/p-beej.webp?v=1", badge:"নতুন",
+    { id:"beej",  cat:"dana", name:"বীজ গুড়", en:"Seed jaggery", price:450, old:null, img:"images/beej-gur.webp?v=2", badge:"নতুন",
       desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়।" },
-    { id:"jhola", cat:"dana", name:"ঝোলা গুড়", en:"Liquid date jaggery", price:320, old:null, img:"images/p-jhola.webp?v=1",
+    { id:"jhola", cat:"dana", name:"ঝোলা গুড়", en:"Liquid date jaggery", price:320, old:null, img:"images/jhola-gur.webp?v=2",
       desc:"তরল ঝোলা গুড় — রুটি, মুড়ি আর পিঠায় ঢেলে খাওয়ার মজা।" },
-    { id:"danadar", cat:"dana", name:"দানাদার গুড়", en:"Granulated jaggery", price:320, old:null, img:"images/p-danadar.webp?v=1",
+    { id:"danadar", cat:"dana", name:"দানাদার গুড়", en:"Granulated jaggery", price:320, old:null, img:"images/danadar-jar.webp?v=2",
       desc:"ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মেশে।" },
-    { id:"combo_gol", cat:"combo", name:"পাটালি কম্বো", en:"Patali combo · 3 kg", price:1120, old:1190, img:"images/c-patali.webp?v=3", unit:"প্যাক", packKg:3, desc:"গোল পাটালি + ফয়েল পাটালি + বীজ গুড় — প্রতিটি ১ কেজি।" },
-    { id:"combo3", cat:"combo", name:"মিক্স কম্বো", en:"Mixed jaggery combo · 3 kg", price:1090, old:1160, img:"images/c-mix2.webp?v=3", unit:"প্যাক", packKg:3, desc:"ফয়েল পাটালি + দানাদার গুড় + বীজ গুড় — প্রতিটি ১ কেজি।" },
-    { id:"combo_lali", cat:"combo", name:"ঝোলা-দানাদার কম্বো", en:"Liquid & granular combo · 3 kg", price:930, old:990, img:"images/c-jhoda.webp?v=3", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + দানাদার গুড় + গোল পাটালি — প্রতিটি ১ কেজি।" },
-    { id:"combo_beej", cat:"combo", name:"পিঠা-পায়েস কম্বো", en:"Pitha & payesh combo · 3 kg", price:1020, old:1090, img:"images/c-pitha.webp?v=3", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + বীজ গুড় + দানাদার গুড় — প্রতিটি ১ কেজি।" },
-    { id:"combo_danadar", cat:"combo", name:"ফ্যামিলি কম্বো", en:"Family combo · 5 kg", price:1720, old:1830, img:"images/c-family.webp?v=3", unit:"প্যাক", packKg:5, desc:"৫ রকমের গুড় — গোল পাটালি, ফয়েল পাটালি, বীজ, ঝোলা আর দানাদার, প্রতিটি ১ কেজি।" },
+    { id:"combo_gol", cat:"combo", name:"পাটালি কম্বো", en:"Patali combo · 3 kg", price:1120, old:1190, img:"images/c-patali.webp?v=4", unit:"প্যাক", packKg:3, desc:"গোল পাটালি + ফয়েল পাটালি + বীজ গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo3", cat:"combo", name:"মিক্স কম্বো", en:"Mixed jaggery combo · 3 kg", price:1090, old:1160, img:"images/c-mix2.webp?v=4", unit:"প্যাক", packKg:3, desc:"ফয়েল পাটালি + দানাদার গুড় + বীজ গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo_lali", cat:"combo", name:"ঝোলা-দানাদার কম্বো", en:"Liquid & granular combo · 3 kg", price:930, old:990, img:"images/c-jhoda.webp?v=4", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + দানাদার গুড় + গোল পাটালি — প্রতিটি ১ কেজি।" },
+    { id:"combo_beej", cat:"combo", name:"পিঠা-পায়েস কম্বো", en:"Pitha & payesh combo · 3 kg", price:1020, old:1090, img:"images/c-pitha.webp?v=4", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + বীজ গুড় + দানাদার গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo_danadar", cat:"combo", name:"ফ্যামিলি কম্বো", en:"Family combo · 5 kg", price:1720, old:1830, img:"images/c-family.webp?v=4", unit:"প্যাক", packKg:5, desc:"৫ রকমের গুড় — গোল পাটালি, ফয়েল পাটালি, বীজ, ঝোলা আর দানাদার, প্রতিটি ১ কেজি।" },
   ];
   const MIN_KG = 1;
 
@@ -810,7 +822,6 @@
         ${p.packKg ? `<span class="badge">${bn(p.packKg)} কেজি</span>` : p.badge ? `<span class="badge${p.hot ? " hot" : ""}">${p.badge}</span>` : ""}
         ${p.old && p.old > p.price ? `<span class="off">−${bn(Math.round((1 - p.price / p.old) * 100))}%</span>` : ""}
         <img src="${p.img}" alt="খেজুরের ${p.name}" loading="lazy" width="600" height="600">
-        <div class="add" data-id="${p.id}"></div>
       </div>
       <div class="prod-body">
         <h3>${p.name}</h3>
@@ -818,6 +829,7 @@
         <p>${p.desc}</p>
         <div class="price"><b>৳${bn(p.price)}</b>${p.old ? `<s>৳${bn(p.old)}</s>` : ""}<small>${p.packKg ? bn(p.packKg) + " কেজি" : "১ কেজি"}</small></div>
         ${p.old && p.old > p.price ? `<div class="save">সাশ্রয় ৳${bn(p.old - p.price)}</div>` : ""}
+        <div class="add" data-id="${p.id}"></div>
       </div>
     </article>`).join("");
 
@@ -860,7 +872,7 @@
     }
     box.innerHTML = qty[id]
       ? `<div class="qty"><button type="button" data-d="-1" aria-label="কমান">−</button><output>${bn(qty[id])} ${unitOf(id)}</output><button type="button" data-d="1" aria-label="বাড়ান">+</button></div>`
-      : `<button type="button" class="btn btn-primary" data-d="1">🛒<span class="t"> যোগ করুন</span></button>`;
+      : `<button type="button" class="btn btn-primary cartbtn" data-d="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h14l-1.6 8.2a2 2 0 0 1-2 1.6H9.6a2 2 0 0 1-2-1.6L5.4 4.5A1.5 1.5 0 0 0 3.9 3.3H2.5"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="t">কার্টে যোগ করুন</span></button>`;
   }
 
   function setQty(id, v){
