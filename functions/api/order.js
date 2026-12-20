@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
     const pack = PACK_KG[p.id];
     if (qty < 1) return bad(`${p.name} সর্বনিম্ন ১ ${pack ? "প্যাক" : "কেজি"}`);
     const kg = pack ? Math.round(qty) * pack : qty;
-    if (kg > MAX_KG_PER_ITEM) return bad(`${p.name} একবারে সর্বোচ্চ ${MAX_KG_PER_ITEM} কেজি`);
+    if (kg > MAX_KG_PER_ITEM) return bad(`${p.name} একবারে সর্বোচ্চ ${String(MAX_KG_PER_ITEM).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d])} কেজি`);
     if (!p.available) return bad(`${p.name} এখন স্টকে নেই`);
     const n = pack ? Math.round(qty) : qty;
     items.push({ id: p.id, name: p.name, kg, ...(pack ? { packs: n } : {}), price: p.price, amount: Math.round(p.price * n) });

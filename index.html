@@ -748,6 +748,7 @@
       <details><summary>সর্বনিম্ন কত কেজি অর্ডার করতে হবে?</summary><p>প্রতিটি গুড় সর্বনিম্ন ১ কেজি করে অর্ডার করতে হবে। চাইলে একাধিক গুড় একসাথে নিতে পারেন।</p></details>
       <details><summary>টাকা কীভাবে দেব?</summary><p>সম্পূর্ণ ক্যাশ অন ডেলিভারি। অর্ডারের সময় কোনো টাকা দিতে হবে না — ডেলিভারিম্যানের কাছ থেকে পণ্য বুঝে নিয়ে তারপর টাকা দেবেন।</p></details>
       <details><summary>গুড় খাঁটি কিনা বুঝব কিভাবে?</summary><p>খাঁটি খেজুর গুড়ের রং গাঢ় বাদামি, ঘ্রাণ তীব্র এবং স্বাদে হালকা নোনতা ভাব থাকে। পণ্য হাতে পেয়ে দেখে-শুনে তারপর টাকা দিতে পারবেন।</p></details>
+      <details><summary>ডেলিভারি চার্জ কত?</summary><p>চার্জ ওজন আর এলাকা অনুযায়ী (আমাদের গুদাম রাজশাহীতে)। ১ কেজি: ঢাকা ৳১১০, অন্যান্য জেলা ৳১৩৫, রাজশাহী শহর ৳৭০। ৩ কেজি: ঢাকা ৳১৬০, অন্যান্য জেলা ৳১৭০, রাজশাহী শহর ৳১১০। ৩ কেজির বেশি হলে প্রতি কেজিতে ঢাকা ও অন্যান্য জেলায় ৳২৫, রাজশাহী শহরে ৳২০ যোগ হয়। অর্ডার ফর্মে এলাকা বেছে নিলেই সঠিক চার্জ দেখাবে।</p></details>
       <details><summary>ডেলিভারি কত দিনে পাব?</summary><p>ঢাকার ভেতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিনের মধ্যে কুরিয়ারে পৌঁছে যায়।</p></details>
       <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। ঝোলা ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
       <details><summary>পণ্যে সমস্যা থাকলে কী হবে?</summary><p>ডেলিভারির সময় পণ্য দেখে নিন। কোনো সমস্যা থাকলে সাথে সাথে আমাদের পেজে জানান, আমরা বদলে দেব।</p></details>
@@ -1086,7 +1087,7 @@
     savedOrder = !!(res && res.ok);
 
     const sub = savedOrder ? res.subtotal : chosen.reduce((s,p) => s + p.price * qty[p.id], 0);
-    const ship = savedOrder ? res.delivery : deliveryFee(area.value, PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0)), total = sub + ship;
+    const ship = savedOrder && Number.isFinite(res.delivery) ? res.delivery : deliveryFee(area.value, PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0)), total = sub + ship;
     const d = new Date();
     const oid = savedOrder ? res.orderId : "KJ" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + (Math.floor(Math.random()*9000) + 1000);
     const lines = chosen.map(p => `• ${p.name} — ${bn(qty[p.id])} ${unit(p)} × ৳${bn(p.price)} = ৳${bn(p.price*qty[p.id])}`).join("\n");
