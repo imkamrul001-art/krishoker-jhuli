@@ -8,7 +8,12 @@
 <meta name="description" content="কৃষকের ঝুলি — গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গোল পাটালি, বীজ গুড়, ফয়েল পাটালি, ঝোলা গুড় ও দানাদার গুড়। ক্যাশ অন ডেলিভারি, সারাদেশে হোম ডেলিভারি।">
 <meta property="og:title" content="কৃষকের ঝুলি — খাঁটি খেজুরের গুড়">
 <meta property="og:description" content="চিনি-কেমিক্যাল ছাড়া, কৃষকের হাতে তৈরি খাঁটি খেজুরের গুড়। সারা দেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি।">
-<meta property="og:image" content="https://krishoker-jhuli.pages.dev/images/logo.png">
+<meta property="og:image" content="https://krishoker-jhuli.pages.dev/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krishoker-jhuli.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/logo-sm.png">
 <link rel="preload" as="image" href="images/hero-gachi.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,6 +217,30 @@
   .pay b{display:block;color:var(--green);font-size:16px}
   .pay small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
   .mtrack[hidden]{display:none}
+  .nav ul a{white-space:nowrap}
+  @media (max-width:1180px){.nav ul{gap:16px !important;font-size:14px}}
+  .prod.soldout .prod-img img{filter:grayscale(.85) brightness(.95)}
+  .soldtag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);z-index:2;padding:8px 18px;border-radius:10px;background:rgba(74,34,18,.92);color:#fff;font-weight:700;font-size:16px;letter-spacing:.3px;box-shadow:0 8px 20px rgba(0,0,0,.25);white-space:nowrap}
+  .prod.soldout .save,.prod.soldout .off{display:none}
+  /* কাস্টমার রিভিউ */
+  .reviews{padding:72px 0;background:#fff}
+  .rv-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:40px;align-items:center;max-width:980px;margin:28px auto 0}
+  .rv-video{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/16;background:#1b120b;box-shadow:0 24px 50px rgba(74,34,18,.18)}
+  .rv-video video{width:100%;height:100%;object-fit:cover;display:block}
+  .rv-video .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 45%);cursor:pointer;color:#fff}
+  .rv-video .play span{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .2s}
+  .rv-video .play:hover span{transform:scale(1.07)}
+  .rv-video .play small{position:absolute;left:16px;bottom:14px;font-size:14px;font-weight:600}
+  .rv-video.playing .play{display:none}
+  .rv-quote .stars{color:#e0a43a;font-size:22px;letter-spacing:3px}
+  .rv-quote blockquote{margin:10px 0 14px;font-family:var(--serif,serif);font-size:clamp(22px,3.2vw,32px);line-height:1.45;color:var(--brown-d)}
+  .rv-quote blockquote::before{content:"“";display:block;font-size:64px;line-height:.6;color:#e0a43a;margin-bottom:6px}
+  .rv-quote .who{color:var(--muted);font-size:15px}
+  .rv-quote .rv-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .rv-quote .rv-cta a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--brown-d)}
+  .rv-quote .rv-cta a.pri{background:var(--brown-d);color:#fff}
+  .rv-quote .rv-cta a.sec{color:var(--brown-d)}
+  @media (max-width:760px){.reviews{padding:52px 0}.rv-grid{grid-template-columns:1fr;gap:22px}.rv-video{max-width:300px;margin:0 auto;width:100%}.rv-quote{text-align:center}.rv-quote .rv-cta{justify-content:center}}
   .mtrack{display:block;margin:12px 0 4px;padding:12px;border-radius:12px;background:#e9f2e2;color:#1f6b2c;font-weight:700;text-align:center;text-decoration:none}
   input.bad,textarea.bad,select.bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
 
@@ -573,6 +602,7 @@
       <li><a href="#products" data-f="all">সব পণ্য</a></li>
       <li><a href="#products" data-f="combo">কম্বো প্যাক</a></li>
       <li><a href="#story">আমাদের গল্প</a></li>
+
       <li><a href="#faq">প্রশ্নোত্তর</a></li>
       <li><a href="track.html">অর্ডার ট্র্যাক</a></li>
     </ul>
@@ -589,6 +619,7 @@
     <a href="#products" data-f="all">সব পণ্য</a>
     <a href="#products" data-f="combo">কম্বো প্যাক</a>
     <a href="#story">আমাদের গল্প</a>
+    <a href="#reviews">কাস্টমার রিভিউ</a>
     <a href="#faq">প্রশ্নোত্তর</a>
     <a href="track.html">অর্ডার ট্র্যাক করুন</a>
     <a href="#order">অর্ডার করুন</a>
@@ -684,6 +715,32 @@
       <div class="card rv d1"><div class="ico">🚫</div><h3>চিনি-কেমিক্যাল নেই</h3><p>হাইড্রোজ, রং বা চিনি মেশানো হয় না। শুধু খাঁটি রস।</p></div>
       <div class="card rv d2"><div class="ico">🔥</div><h3>ঐতিহ্যবাহী জ্বাল</h3><p>লাকড়ির আগুনে বড় কড়াইয়ে ধীরে ধীরে জ্বাল দেওয়া।</p></div>
       <div class="card rv d3"><div class="ico">📦</div><h3>নিরাপদ প্যাকিং</h3><p>ফুড-গ্রেড এয়ারটাইট প্যাকিং, সারাদেশে ডেলিভারি।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">কাস্টমার রিভিউ</span>
+      <h2>গ্রাহকের মুখে <em>আমাদের গুড়</em></h2>
+      <span class="leafline"></span>
+    </div>
+    <div class="rv-grid">
+      <div class="rv-video" id="rvVideo">
+        <video src="images/review-c0426.mp4" poster="images/review-c0426.webp" preload="none" playsinline controls></video>
+        <button class="play" type="button" aria-label="রিভিউ ভিডিও চালান"><span><svg viewBox="0 0 24 24" width="30" height="30" fill="#4a2212"><path d="M8 5v14l11-7z"/></svg></span><small>▶ ভিডিও রিভিউ দেখুন</small></button>
+      </div>
+      <div class="rv-quote rv">
+        <div class="stars" aria-label="৫ তারা">★★★★★</div>
+        <blockquote>একদম পিওর, একদম অথেনটিক… খেয়ে মনে হচ্ছে ছোটবেলায় হারিয়ে গেছি।</blockquote>
+        <div class="who">— আমাদের একজন গ্রাহক, গুড় খেয়ে নিজের মুখে</div>
+        <div class="rv-cta">
+          <a class="pri" href="#order">আমিও অর্ডার করব →</a>
+          <a class="sec" href="https://www.facebook.com/profile.php?id=61589148507129" target="_blank" rel="noopener">ফেসবুকে আরও দেখুন</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -873,11 +930,11 @@
   function renderProducts(){
   const grp = (t, s) => `<div class="grp"><b>${t}</b><span>${s}</span></div>`;
   $("productGrid").innerHTML = PRODUCTS.map((p, i) => (i === 0 ? grp("একক গুড়", "প্রতি কেজি দাম") : (p.packKg && !PRODUCTS[i-1].packKg) ? grp("কম্বো প্যাক", "কয়েক রকম গুড় একসাথে — ছাড়ে") : "") + `
-    <article class="prod ${p.packKg ? "combo" : "single"}" data-cat="${p.cat}" data-id="${p.id}" role="link" tabindex="0" aria-label="${p.name} অর্ডার করুন">
+    <article class="prod ${p.packKg ? "combo" : "single"}${p.available === false ? " soldout" : ""}" data-cat="${p.cat}" data-id="${p.id}" role="link" tabindex="0" aria-label="${p.name} অর্ডার করুন">
       <div class="prod-img">
         ${p.packKg ? `<span class="badge">${bn(p.packKg)} কেজি</span>` : p.badge ? `<span class="badge${p.hot ? " hot" : ""}">${p.badge}</span>` : ""}
         ${p.old && p.old > p.price ? `<span class="off">−${bn(Math.round((1 - p.price / p.old) * 100))}%</span>` : ""}
-        <img src="${p.img}" alt="খেজুরের ${p.name}" loading="lazy" width="600" height="600">
+        <img src="${p.img}" alt="খেজুরের ${p.name}" loading="lazy" width="600" height="600">${p.available === false ? `<span class="soldtag">স্টক শেষ</span>` : ""}
       </div>
       <div class="prod-body">
         <h3>${p.name}</h3>
@@ -985,7 +1042,7 @@
     bars.innerHTML = J.map(() => "<i><b></b></i>").join("");
     const B = [...bars.children];
     let cur = 0;
-    function prices(){ box.querySelectorAll("em[data-p]").forEach(e => { const p = PRODUCTS.find(x => x.id === e.dataset.p); if (p) e.textContent = "৳" + bn(p.price) + " / কেজি"; }); }
+    function prices(){ box.querySelectorAll("em[data-p]").forEach(e => { const p = PRODUCTS.find(x => x.id === e.dataset.p); if (p) e.textContent = p.available === false ? "স্টক শেষ" : "৳" + bn(p.price) + " / কেজি"; }); }
     function go(i){
       cur = i;
       J.forEach((f, k) => f.classList.toggle("on", k === i));
@@ -1009,6 +1066,11 @@
     window.heroPrices = prices;
     go(0);
   })();
+
+  // রিভিউ ভিডিও
+  (() => { const w = $("rvVideo"); if (!w) return; const v = w.querySelector("video");
+    w.querySelector(".play").addEventListener("click", () => { w.classList.add("playing"); v.play().catch(() => {}); });
+    v.addEventListener("play", () => w.classList.add("playing")); })();
 
   // সর্বশেষ দাম ও স্টক সার্ভার থেকে আনো (না পেলে উপরের দামই থাকবে)
   fetch("/api/products").then(r => r.ok ? r.json() : null).then(d => {
