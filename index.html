@@ -15,6 +15,9 @@
 <meta property="og:url" content="https://krishoker-jhuli.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/logo-sm.png">
+<link rel="apple-touch-icon" href="images/logo-sm.png">
+<link rel="canonical" href="https://krishoker-jhuli.pages.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"কৃষকের ঝুলি — Krishoker Jhuli","url":"https://krishoker-jhuli.pages.dev/","logo":"https://krishoker-jhuli.pages.dev/images/logo.png","image":"https://krishoker-jhuli.pages.dev/images/og-share.jpg","description":"গাছির হাত থেকে সরাসরি খাঁটি খেজুরের গুড় — গোল পাটালি, ফয়েল পাটালি, বীজ গুড়, ঝোলা গুড় ও দানাদার গুড়। সারা দেশে ক্যাশ অন ডেলিভারি।","telephone":"+8801345998174","address":{"@type":"PostalAddress","addressRegion":"রাজশাহী","addressCountry":"BD"},"areaServed":"BD","paymentAccepted":"Cash on delivery","sameAs":["https://www.facebook.com/61589148507129","https://www.instagram.com/krishokerjhuli/"]}</script>
 <link rel="preload" as="image" href="images/hero-gachi.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -665,9 +668,9 @@
 <!-- CATEGORIES -->
 <section class="cats">
   <div class="wrap cat-grid">
-    <a class="cat" href="#products" data-f="combo"><img src="images/c-family.webp?v=6" alt="" loading="lazy" width="900" height="900"><div><small>০১</small><h3>কম্বো প্যাক</h3><span>MIXED COMBO · ৫টি পণ্য</span></div><i>→</i></a>
-    <a class="cat" href="#products" data-f="patali"><img src="images/gol-patali.webp?v=2" alt="" loading="lazy" width="900" height="900"><div><small>০২</small><h3>পাটালি গুড়</h3><span>PATALI · ২টি পণ্য</span></div><i>→</i></a>
-    <a class="cat" href="#products" data-f="dana"><img src="images/beej-gur.webp" alt="" loading="lazy" width="900" height="900"><div><small>০৩</small><h3>দানা ও তরল গুড়</h3><span>GRANULAR & LIQUID · ৩টি পণ্য</span></div><i>→</i></a>
+    <a class="cat" href="#products" data-f="combo"><img src="images/c-family.webp?v=6" alt="খেজুর গুড়ের কম্বো প্যাক" loading="lazy" width="900" height="900"><div><small>০১</small><h3>কম্বো প্যাক</h3><span>MIXED COMBO · ৫টি পণ্য</span></div><i>→</i></a>
+    <a class="cat" href="#products" data-f="patali"><img src="images/gol-patali.webp?v=2" alt="খেজুরের পাটালি গুড়" loading="lazy" width="900" height="900"><div><small>০২</small><h3>পাটালি গুড়</h3><span>PATALI · ২টি পণ্য</span></div><i>→</i></a>
+    <a class="cat" href="#products" data-f="dana"><img src="images/beej-gur.webp" alt="খেজুরের বীজ গুড় ও ঝোলা গুড়" loading="lazy" width="900" height="900"><div><small>০৩</small><h3>দানা ও তরল গুড়</h3><span>GRANULAR & LIQUID · ৩টি পণ্য</span></div><i>→</i></a>
   </div>
 </section>
 
@@ -972,7 +975,7 @@
   // order form rows
   $("items").innerHTML = PRODUCTS.map(p => `
     <div class="item${p.available === false ? " out" : ""}" data-id="${p.id}">
-      <img src="${p.img}" alt="" loading="lazy">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
       <div class="info"><b>${p.name}</b><small>${p.available === false ? "স্টক শেষ" : `৳${bn(p.price)} / ${unit(p)}`}</small></div>
       <div class="stepper">
         <button type="button" data-d="-1" aria-label="${p.name} কমান" ${p.available === false ? "disabled" : ""}>−</button>
