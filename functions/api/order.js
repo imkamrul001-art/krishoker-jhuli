@@ -1,7 +1,7 @@
 // POST /api/order — ওয়েবসাইট থেকে নতুন অর্ডার (ক্যাশ অন ডেলিভারি)
 import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, deliveryFee, MAX_KG_PER_ITEM, PACK_KG, ensureCatalog } from "../../lib/shared.js";
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try { body = await request.json(); } catch { return bad("ভুল অনুরোধ"); }
 
@@ -47,6 +47,31 @@ export async function onRequestPost({ request, env }) {
     `INSERT INTO orders (id, created_at, name, phone, area, address, items, kg, subtotal, delivery, total, status, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`
   ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, fee, total, now).run();
+
+  // নতুন অর্ডারের খবর Telegram এ (TG_BOT_TOKEN আর TG_CHAT_ID সেট করা থাকলে)
+  if (env.TG_BOT_TOKEN && env.TG_CHAT_ID) {
+    const bn = v => String(v).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+    const lines = items.map(i => `• ${i.name} × ${bn(i.packs ?? i.kg)} ${i.packs ? "প্যাক" : "কেজি"} — ৳${bn(i.amount)}`);
+    const text = [
+      `🛒 নতুন অর্ডার ${id}`,
+      `👤 ${name}`,
+      `📞 ${phone}`,
+      `📍 ${area.name} — ${address}`,
+      ``,
+      ...lines,
+      ``,
+      `গুড় ৳${bn(subtotal)} + ডেলিভারি ৳${bn(fee)} = মোট ৳${bn(total)} (${bn(kg)} কেজি)`,
+      `অ্যাডমিন: https://krishoker-jhuli.pages.dev/admin/`,
+    ].join("\n");
+    const send = Promise.all(String(env.TG_CHAT_ID).split(",").map(c => c.trim()).filter(Boolean).map(chat_id =>
+      fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ chat_id, text, disable_web_page_preview: true }),
+      }).catch(() => {})
+    ));
+    if (waitUntil) waitUntil(send); else await send;
+  }
 
   return json({ ok: true, orderId: id, items, subtotal, delivery: fee, total });
 }
