@@ -339,14 +339,37 @@
   .hero2 p{color:var(--muted);font-size:16px;margin-top:10px}
   .btn-dark{background:var(--brown-d);color:#fff;border-radius:10px;min-height:52px;padding:12px 26px;align-self:flex-start;box-shadow:0 10px 24px rgba(74,39,18,.25)}
   .btn-dark:hover{background:var(--brown);transform:translateY(-2px)}
-  .journey{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
-  .journey::-webkit-scrollbar{display:none}
-  .j{position:relative;flex:0 0 72%;height:300px;border-radius:16px;overflow:hidden;scroll-snap-align:start;background:var(--cream)}
-  .j img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-  .j:hover img{transform:scale(1.05)}
-  .j figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(0deg,rgba(30,15,5,.78),transparent);color:#fff;font-weight:700;font-size:19px;line-height:1.25}
-  .j figcaption small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-bottom:2px}
-  .j figcaption span{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:4px}
+  /* হিরো: নিজে থেকে ঘোরা প্যানেল */
+  .journey{display:flex;gap:6px;height:400px}
+  .j{position:relative;flex:1 1 0;min-width:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#2a160b;transition:flex-grow .8s cubic-bezier(.65,0,.25,1)}
+  .j.on{flex-grow:7;cursor:default}
+  .j img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 6s ease-out,filter .6s}
+  .j.on img{transform:scale(1)}
+  .j:not(.on) img{filter:saturate(.75) brightness(.8)}
+  .j::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,14,4,.88) 0%,rgba(30,14,4,.35) 38%,transparent 62%);pointer-events:none}
+  .j figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px;color:#fff;z-index:1;white-space:nowrap}
+  .j figcaption small{display:block;font-size:12px;font-weight:600;color:#f3c77a;margin-bottom:2px}
+  .j figcaption b{display:block;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.25}
+  .j .d,.j .row{white-space:normal}
+  .j:not(.on) .d,.j:not(.on) .row{display:none}
+  @keyframes jin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .j .d{display:block;font-size:14px;color:#f1e4d4;margin-top:6px;max-width:420px}
+  .j .row{display:flex;align-items:center;gap:14px;margin-top:12px}
+  .j .row em{font-style:normal;font-weight:700;font-size:17px;white-space:nowrap}
+  .j .row{flex-wrap:wrap;row-gap:8px}
+  .j .row a{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:#fff;color:var(--brown-d);font-weight:700;font-size:14px;transition:background .2s,color .2s}
+  .j .row a:hover{background:var(--gold);color:var(--brown-d)}
+  .j.on .d{animation:jin .5s .35s both}
+  .j.on .row{animation:jin .5s .45s both}
+  .j:not(.on) figcaption{opacity:0;transition:opacity .2s}
+  .j.on figcaption{opacity:1;transition:opacity .4s .3s}
+  .jbars{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px;z-index:2}
+  .jbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+  .jbars i b{display:block;height:100%;width:0;background:#fff}
+  .jbars i.done b{width:100%}
+  .jbars i.cur b{animation:jfill 5.5s linear forwards}
+  .journey.paused .jbars i.cur b{animation-play-state:paused}
+  @keyframes jfill{to{width:100%}}
 
   .cats{padding:18px 0 34px;background:var(--paper)}
   .cat-grid{display:grid;gap:14px}
@@ -424,8 +447,14 @@
     .hero2{padding:56px 0 36px}
     .h2top{flex-direction:row;align-items:flex-end;justify-content:space-between}
     .btn-dark{align-self:auto}
-    .journey{display:grid;grid-template-columns:.9fr 2fr .7fr .7fr;overflow:visible}
-    .j{height:400px}
+    .journey{gap:10px;height:440px}
+    .j.on{flex-grow:4}
+    .j:not(.on) figcaption{opacity:1}
+    .j:not(.on) figcaption{white-space:normal;padding:16px 12px}
+    .j:not(.on) figcaption b{font-size:16px}
+    .j figcaption{padding:22px}
+    .j.on figcaption b{font-size:30px}
+    .j .row em{font-size:20px}
     .cat-grid{grid-template-columns:repeat(3,1fr);gap:22px}
     .cat{grid-template-columns:1fr auto;padding:0 22px 22px;margin-top:60px}
     .cat img{grid-column:1/-1;width:180px;height:180px;margin:-60px auto 4px;box-shadow:0 14px 30px rgba(74,39,18,.18)}
@@ -573,11 +602,13 @@
       </div>
       <a href="#products" class="btn btn-dark">অর্ডার করুন →</a>
     </div>
-    <div class="journey">
-      <figure class="j"><img src="images/hero-gachi.webp" alt="ভোরে খেজুর গাছ থেকে রস নামানো" width="900" height="1125"><figcaption><small>ভোর ৫টা</small>রস নামানো</figcaption></figure>
-      <figure class="j"><img src="images/step-2-jhal.webp" alt="বড় কড়াইয়ে রস জ্বাল দেওয়া" width="900" height="1125" loading="lazy"><figcaption><small>সকাল ৭টা</small>জ্বাল দেওয়া<span>বড় কড়াইয়ে ঘণ্টার পর ঘণ্টা ধীরে ধীরে জ্বাল।</span></figcaption></figure>
-      <figure class="j"><img src="images/step-3-ghono.webp" alt="ঘন গুড় ঘষা" width="900" height="1125" loading="lazy"><figcaption><small>সকাল ১০টা</small>ঘন করা</figcaption></figure>
-      <figure class="j"><img src="images/step-4-pack.webp" alt="পাটালি প্যাকিং" width="900" height="1125" loading="lazy"><figcaption><small>দুপুর ১টা</small>প্যাকিং</figcaption></figure>
+    <div class="journey" id="journey">
+      <figure class="j on"><img src="images/hero-gachi.webp" alt="ভোরে খেজুর গাছ থেকে রস নামানো" width="900" height="1125"><figcaption><small>ভোর ৫টা</small><b>রস নামানো</b><span class="d">কনকনে শীতের ভোরে গাছি ভাইরা গাছ থেকে টাটকা রস নামান।</span><span class="row"><a href="#story">আমাদের গল্প →</a></span></figcaption></figure>
+      <figure class="j"><img src="images/jhola-gur.webp?v=2" alt="ঝোলা গুড়" width="900" height="900" loading="lazy"><figcaption><small>তরল গুড়</small><b>ঝোলা গুড়</b><span class="d">পিঠা, পায়েস আর রুটির সাথে খেতে দারুণ।</span><span class="row"><em data-p="jhola"></em><a href="#order" data-go="jhola">অর্ডার করুন →</a></span></figcaption></figure>
+      <figure class="j"><img src="images/beej-gur.webp?v=2" alt="বীজ গুড়" width="900" height="900" loading="lazy"><figcaption><small>প্রিমিয়াম</small><b>বীজ গুড়</b><span class="d">ঘন, সুগন্ধি আর দানাদার — গুড়প্রেমীদের প্রিয়।</span><span class="row"><em data-p="beej"></em><a href="#order" data-go="beej">অর্ডার করুন →</a></span></figcaption></figure>
+      <figure class="j"><img src="images/foil-patali.webp?v=2" alt="ফয়েল পাটালি" width="900" height="900" loading="lazy"><figcaption><small>পাটালি</small><b>ফয়েল পাটালি</b><span class="d">ফয়েলে মোড়া শক্ত পাটালি, ভাঙলেই খেজুরের ঘ্রাণ।</span><span class="row"><em data-p="foil"></em><a href="#order" data-go="foil">অর্ডার করুন →</a></span></figcaption></figure>
+      <figure class="j"><img src="images/gol-patali.webp?v=2" alt="গোল পাটালি" width="900" height="900" loading="lazy"><figcaption><small>পাটালি</small><b>গোল পাটালি</b><span class="d">ঐতিহ্যবাহী গোল পাটালি — চা, মুড়ি আর পিঠায়।</span><span class="row"><em data-p="gol"></em><a href="#order" data-go="gol">অর্ডার করুন →</a></span></figcaption></figure>
+      <figure class="j"><img src="images/danadar-jar.webp?v=2" alt="দানাদার গুড়" width="900" height="900" loading="lazy"><figcaption><small>দানা গুড়</small><b>দানাদার গুড়</b><span class="d">ঝুরঝুরে দানা, মিষ্টান্ন আর চায়ে চিনির বদলে।</span><span class="row"><em data-p="danadar"></em><a href="#order" data-go="danadar">অর্ডার করুন →</a></span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -938,6 +969,39 @@
   area.addEventListener("change", () => { area.classList.remove("bad"); calc(); });
   renderProducts();
 
+  // ===== হিরো প্যানেল: নিজে থেকে ঘোরে =====
+  (function(){
+    const box = $("journey"); if (!box) return;
+    const J = [...box.querySelectorAll(".j")];
+    const bars = document.createElement("div"); bars.className = "jbars";
+    bars.innerHTML = J.map(() => "<i><b></b></i>").join("");
+    const B = [...bars.children];
+    let cur = 0;
+    function prices(){ box.querySelectorAll("em[data-p]").forEach(e => { const p = PRODUCTS.find(x => x.id === e.dataset.p); if (p) e.textContent = "৳" + bn(p.price) + " / কেজি"; }); }
+    function go(i){
+      cur = i;
+      J.forEach((f, k) => f.classList.toggle("on", k === i));
+      J[i].appendChild(bars);
+      B.forEach((b, k) => { b.className = k < i ? "done" : k === i ? "cur" : ""; const x = b.firstChild; x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; });
+      prices();
+    }
+    bars.addEventListener("animationend", () => go((cur + 1) % J.length));
+    J.forEach((f, k) => {
+      f.addEventListener("click", e => { if (k !== cur) { e.preventDefault(); go(k); } });
+      if (matchMedia("(hover:hover)").matches) f.addEventListener("mouseenter", () => { if (k !== cur) go(k); });
+    });
+    box.addEventListener("mouseenter", () => box.classList.add("paused"));
+    box.addEventListener("mouseleave", () => box.classList.remove("paused"));
+    box.addEventListener("click", e => {
+      const a = e.target.closest("a[data-go]"); if (!a || !a.closest(".j.on")) return;
+      e.preventDefault();
+      const card = document.querySelector('.prod[data-id="' + a.dataset.go + '"]');
+      if (card) card.click(); else $("order").scrollIntoView({behavior:"smooth"});
+    });
+    window.heroPrices = prices;
+    go(0);
+  })();
+
   // সর্বশেষ দাম ও স্টক সার্ভার থেকে আনো (না পেলে উপরের দামই থাকবে)
   fetch("/api/products").then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !d.products) return;
@@ -945,7 +1009,7 @@
       const p = PRODUCTS.find(x => x.id === s.id); if (!p) continue;
       p.price = s.price; p.old = s.old_price; p.available = !!s.available; p.name = s.name;
     }
-    renderProducts();
+    renderProducts(); if (window.heroPrices) heroPrices();
   }).catch(() => {});
 
   // অর্ডার সেকশনে পৌঁছালে ভাসমান বাটন লুকাও
