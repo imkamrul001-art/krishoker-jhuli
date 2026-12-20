@@ -44,9 +44,9 @@ export async function onRequestPost({ request, env }) {
   const now = new Date().toISOString();
 
   await env.DB.prepare(
-    `INSERT INTO orders (id, created_at, name, phone, area, address, items, kg, subtotal, delivery, total, status, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)`
-  ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, fee, total, now).run();
+    `INSERT INTO orders (id, created_at, name, phone, area, address, items, kg, subtotal, delivery, total, status, updated_at, history)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`
+  ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, fee, total, now, JSON.stringify([{ s: "new", t: now }])).run();
 
   return json({ ok: true, orderId: id, items, subtotal, delivery: fee, total });
 }

@@ -211,6 +211,8 @@
   .pay .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--green)}
   .pay b{display:block;color:var(--green);font-size:16px}
   .pay small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
+  .mtrack[hidden]{display:none}
+  .mtrack{display:block;margin:12px 0 4px;padding:12px;border-radius:12px;background:#e9f2e2;color:#1f6b2c;font-weight:700;text-align:center;text-decoration:none}
   input.bad,textarea.bad,select.bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
 
   /* ========= faq ========= */
@@ -572,6 +574,7 @@
       <li><a href="#products" data-f="combo">কম্বো প্যাক</a></li>
       <li><a href="#story">আমাদের গল্প</a></li>
       <li><a href="#faq">প্রশ্নোত্তর</a></li>
+      <li><a href="track.html">অর্ডার ট্র্যাক</a></li>
     </ul>
     <a href="#" class="brand">
       <img src="images/logo-sm.png" alt="কৃষকের ঝুলি লোগো" width="44" height="44">
@@ -587,6 +590,7 @@
     <a href="#products" data-f="combo">কম্বো প্যাক</a>
     <a href="#story">আমাদের গল্প</a>
     <a href="#faq">প্রশ্নোত্তর</a>
+    <a href="track.html">অর্ডার ট্র্যাক করুন</a>
     <a href="#order">অর্ডার করুন</a>
   </nav>
 </header>
@@ -748,6 +752,7 @@
       <details><summary>সর্বনিম্ন কত কেজি অর্ডার করতে হবে?</summary><p>প্রতিটি গুড় সর্বনিম্ন ১ কেজি করে অর্ডার করতে হবে। চাইলে একাধিক গুড় একসাথে নিতে পারেন।</p></details>
       <details><summary>টাকা কীভাবে দেব?</summary><p>সম্পূর্ণ ক্যাশ অন ডেলিভারি। অর্ডারের সময় কোনো টাকা দিতে হবে না — ডেলিভারিম্যানের কাছ থেকে পণ্য বুঝে নিয়ে তারপর টাকা দেবেন।</p></details>
       <details><summary>গুড় খাঁটি কিনা বুঝব কিভাবে?</summary><p>খাঁটি খেজুর গুড়ের রং গাঢ় বাদামি, ঘ্রাণ তীব্র এবং স্বাদে হালকা নোনতা ভাব থাকে। পণ্য হাতে পেয়ে দেখে-শুনে তারপর টাকা দিতে পারবেন।</p></details>
+      <details><summary>আমার অর্ডার এখন কোথায় আছে?</summary><p>অর্ডার করার পর যে অর্ডার নং পান, সেটা আর আপনার মোবাইল নম্বর দিয়ে <a href="track.html">অর্ডার ট্র্যাক করুন</a> পেজে দেখতে পারবেন — কনফার্ম হয়েছে কি না, কুরিয়ারে গেছে কি না, আর কুরিয়ারের ট্র্যাকিং নম্বর।</p></details>
       <details><summary>ডেলিভারি চার্জ কত?</summary><p>চার্জ ওজন আর এলাকা অনুযায়ী (আমাদের গুদাম রাজশাহীতে)। ১ কেজি: ঢাকা ৳১১০, অন্যান্য জেলা ৳১৩৫, রাজশাহী শহর ৳৭০। ৩ কেজি: ঢাকা ৳১৬০, অন্যান্য জেলা ৳১৭০, রাজশাহী শহর ৳১১০। ৩ কেজির বেশি হলে প্রতি কেজিতে ঢাকা ও অন্যান্য জেলায় ৳২৫, রাজশাহী শহরে ৳২০ যোগ হয়। অর্ডার ফর্মে এলাকা বেছে নিলেই সঠিক চার্জ দেখাবে।</p></details>
       <details><summary>ডেলিভারি কত দিনে পাব?</summary><p>ঢাকার ভেতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিনের মধ্যে কুরিয়ারে পৌঁছে যায়।</p></details>
       <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। ঝোলা ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
@@ -786,6 +791,7 @@
       <h4>তথ্য</h4>
       <a class="l" href="#story">আমাদের গল্প</a>
       <a class="l" href="#faq">প্রশ্নোত্তর</a>
+      <a class="l" href="track.html">অর্ডার ট্র্যাক করুন</a>
       <a class="l" href="#order">অর্ডার করুন</a>
       <a class="l" href="privacy.html">গোপনীয়তা নীতি</a>
     </div>
@@ -821,6 +827,7 @@
       <a class="btn sms" id="sendSms">SMS এ পাঠান</a>
       <button class="btn msg" id="sendMsg" type="button">মেসেঞ্জারে পাঠান</button>
     </div>
+    <a class="mtrack" id="mTrack" href="track.html" hidden>📦 অর্ডার ট্র্যাক করুন →</a>
     <a class="mcall" href="tel:+8801345998174">📞 অথবা সরাসরি কল করুন: ০১৩৪৫৯৯৮১৭৪</a>
     <button class="mclose" id="mClose" type="button" aria-label="বন্ধ করুন">✕</button>
   </div>
@@ -1085,6 +1092,7 @@
     btn.disabled = false; btn.innerHTML = btnText;
     if (res && res.ok === false) { toast("⚠️ " + res.error); return; }
     savedOrder = !!(res && res.ok);
+    if (savedOrder && res.orderId !== "KJ-0") { try { localStorage.setItem("kj_last", JSON.stringify({ id: res.orderId, phone: cleanPhone($("phone").value) })); } catch(_) {} }
 
     const sub = savedOrder ? res.subtotal : chosen.reduce((s,p) => s + p.price * qty[p.id], 0);
     const ship = savedOrder && Number.isFinite(res.delivery) ? res.delivery : deliveryFee(area.value, PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0)), total = sub + ship;
@@ -1108,6 +1116,7 @@ ${lines}
       : "👇 নিচের যেকোনো একটি বাটনে চাপ দিয়ে অর্ডারটি আমাদের কাছে পাঠিয়ে দিন। আমরা কল করে কনফার্ম করব।";
 
     $("mId").textContent = oid;
+    $("mTrack").hidden = !savedOrder; $("mTrack").href = "track.html?id=" + encodeURIComponent(oid);
     $("mSum").innerHTML = chosen.map(p => `<div class="row"><span>${p.name} × ${bn(qty[p.id])} ${unit(p)}</span><span>৳${bn(p.price*qty[p.id])}</span></div>`).join("")
       + `<div class="row"><span>ডেলিভারি চার্জ</span><span>৳${bn(ship)}</span></div>`
       + `<div class="row tot"><span>💵 ডেলিভারিতে দেবেন</span><span>৳${bn(total)}</span></div>`;

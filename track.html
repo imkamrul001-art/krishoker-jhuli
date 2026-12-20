@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অর্ডার ট্র্যাক করুন — কৃষকের ঝুলি</title>
+<meta name="description" content="অর্ডার নং আর মোবাইল নম্বর দিয়ে আপনার কৃষকের ঝুলি অর্ডারের অবস্থা দেখুন।">
+<meta name="robots" content="noindex">
+<link rel="icon" href="images/logo-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#4a2212;--muted:#9a6a52;--line:#ecd6c8;--soft:#fbf6f1;--green:#1f6b2c;--green-soft:#e9f2e2;--gold:#e0a43a;--red:#b3261e;--sans:Geist,"Noto Sans Bengali",system-ui,sans-serif;--serif:"Noto Serif Bengali",serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:20px}
+  .brand img{width:40px;height:40px;border-radius:50%}
+  .top .home{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:10px}
+  main{max-width:640px;margin:0 auto;padding:28px 16px 80px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,7vw,44px);line-height:1.2;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 22px}
+  form{display:grid;gap:12px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+  label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+  input{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+  input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(74,34,18,.08)}
+  button.go{height:52px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  button.go:disabled{opacity:.6}
+  .err{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#fdecea;color:var(--red);font-weight:600}
+  .card{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;animation:up .45s ease}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px;background:var(--soft);border-bottom:1px solid var(--line)}
+  .head small{display:block;color:var(--muted);font-size:13px}
+  .head b{font-size:20px;letter-spacing:.3px}
+  .pill{flex:none;padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px;background:#fff4dc;color:#8a5a00}
+  .pill.confirmed{background:#e7f0fb;color:#1d4f91}.pill.shipped{background:#efe7fb;color:#5b2d91}
+  .pill.delivered{background:var(--green-soft);color:var(--green)}.pill.cancelled{background:#fdecea;color:var(--red)}
+  .tl{list-style:none;margin:0;padding:20px 18px 8px}
+  .tl li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:12px;padding-bottom:20px}
+  .tl li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
+  .tl li.done:not(:last-child)::before{background:var(--green)}
+  .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:#fff;font-size:15px;color:var(--muted)}
+  .done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .now .dot{box-shadow:0 0 0 6px rgba(31,107,44,.15);animation:pulse 1.8s ease-in-out infinite}
+  .x .dot{background:var(--red);border-color:var(--red);color:#fff}
+  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(31,107,44,0)}}
+  .tl b{display:block;font-size:16px}
+  .tl small{color:var(--muted);font-size:13px}
+  .tl li:not(.done):not(.x) b{color:var(--muted);font-weight:500}
+  .courier{margin:0 18px 16px;padding:14px;border-radius:12px;background:#efe7fb;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .courier small{display:block;font-size:12px;color:#5b2d91;font-weight:600}
+  .courier b{font-size:18px;letter-spacing:.5px}
+  .courier button{border:1px solid #cdb8ec;background:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#5b2d91}
+  .sum{padding:4px 18px 16px;border-top:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .row.tot{border:0;font-weight:700;font-size:17px}
+  .help{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 18px}
+  .help a{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--line)}
+  .help a.wa{background:#25D366;border-color:#25D366;color:#fff}
+  .note{margin-top:18px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="images/logo-sm.png" alt="">কৃষকের ঝুলি</a>
+  <a class="home" href="./">← হোম</a>
+</header>
+
+<main>
+  <h1>অর্ডার ট্র্যাক করুন</h1>
+  <p class="lead">অর্ডার নং আর যে মোবাইল নম্বর দিয়ে অর্ডার করেছেন, সেটা দিন।</p>
+
+  <form id="f" novalidate>
+    <div><label for="oid">অর্ডার নং</label><input id="oid" placeholder="যেমন: KJ1220-1234" autocomplete="off" autocapitalize="characters" required></div>
+    <div><label for="ph">মোবাইল নম্বর</label><input id="ph" type="tel" inputmode="tel" placeholder="০১XXXXXXXXX" autocomplete="tel" required></div>
+    <button class="go" type="submit" id="go">অর্ডারের অবস্থা দেখুন</button>
+  </form>
+  <div class="err" id="err"></div>
+  <div id="out"></div>
+  <p class="note">অর্ডার নং মনে নেই? <a href="tel:+8801345998174">০১৩৪৫-৯৯৮১৭৪</a> নম্বরে কল করুন।</p>
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const when = iso => new Date(iso).toLocaleString("bn-BD", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+  const STEPS = [
+    ["new", "অর্ডার গ্রহণ করা হয়েছে", "📝", "আমরা শীঘ্রই কল করে কনফার্ম করব"],
+    ["confirmed", "অর্ডার কনফার্ম হয়েছে", "✓", "গুড় প্যাক করা হচ্ছে"],
+    ["shipped", "কুরিয়ারে পাঠানো হয়েছে", "🚚", "শীঘ্রই আপনার কাছে পৌঁছাবে"],
+    ["delivered", "ডেলিভারি সম্পন্ন", "🏠", "কৃষকের ঝুলির সাথে থাকার জন্য ধন্যবাদ!"],
+  ];
+  const LABEL = { new: "নতুন", confirmed: "কনফার্ম", shipped: "পথে আছে", delivered: "ডেলিভারি হয়েছে", cancelled: "বাতিল" };
+
+  function render(o){
+    const at = {}; for (const h of o.history || []) at[h.s] = h.t;
+    const idx = STEPS.findIndex(s => s[0] === o.status);
+    let steps;
+    if (o.status === "cancelled") {
+      steps = `<li class="done"><span class="dot">📝</span><div><b>অর্ডার গ্রহণ করা হয়েছে</b><small>${when(o.created_at)}</small></div></li>
+               <li class="x"><span class="dot">✕</span><div><b>অর্ডার বাতিল হয়েছে</b><small>${at.cancelled ? when(at.cancelled) : ""} · প্রশ্ন থাকলে আমাদের কল করুন</small></div></li>`;
+    } else {
+      steps = STEPS.map(([k, name, ic, hint], i) => {
+        const cls = i < idx ? "done" : i === idx ? "done now" : "";
+        const t = at[k] ? when(at[k]) : (i === 0 ? when(o.created_at) : "");
+        return `<li class="${cls}"><span class="dot">${i <= idx ? (i === idx ? ic : "✓") : bn(i + 1)}</span><div><b>${name}</b><small>${i <= idx ? (t || "") + (i === idx ? (t ? " · " : "") + hint : "") : ""}</small></div></li>`;
+      }).join("");
+    }
+    const items = o.items.map(i => `<div class="row"><span>${esc(i.name)} × ${i.packs ? bn(i.packs) + " প্যাক" : bn(i.kg) + " কেজি"}</span><span>৳${bn(i.amount)}</span></div>`).join("");
+    const courier = o.courier && o.status !== "cancelled"
+      ? `<div class="courier"><div><small>CarryBee কুরিয়ার ট্র্যাকিং নং</small><b id="cno">${esc(o.courier)}</b></div><button type="button" id="copy">কপি</button></div>` : "";
+    const msg = encodeURIComponent(`আসসালামু আলাইকুম, আমার অর্ডার ${o.id} সম্পর্কে জানতে চাই।`);
+    $("out").innerHTML = `<div class="card">
+      <div class="head"><div><small>অর্ডার নং</small><b>${esc(o.id)}</b><small>${when(o.created_at)} · ${esc(o.area)}</small></div><span class="pill ${o.status}">${LABEL[o.status] || o.status}</span></div>
+      <ol class="tl">${steps}</ol>
+      ${courier}
+      <div class="sum">${items}<div class="row"><span>ডেলিভারি চার্জ</span><span>৳${bn(o.delivery)}</span></div><div class="row tot"><span>💵 ডেলিভারিতে দেবেন</span><span>৳${bn(o.total)}</span></div></div>
+      <div class="help"><a href="tel:+8801345998174">📞 কল করুন</a><a class="wa" href="https://wa.me/8801345998174?text=${msg}" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a></div>
+    </div>`;
+    const c = $("copy"); if (c) c.onclick = () => navigator.clipboard.writeText(o.courier).then(() => c.textContent = "কপি হয়েছে ✓").catch(() => {});
+  }
+
+  async function check(){
+    const id = $("oid").value.trim(), ph = $("ph").value.trim();
+    $("err").style.display = "none";
+    if (!id || !ph) { $("err").textContent = "অর্ডার নং আর মোবাইল নম্বর দুটোই দিন"; $("err").style.display = "block"; return; }
+    $("go").disabled = true; $("go").textContent = "খোঁজা হচ্ছে…";
+    try {
+      const r = await fetch("/api/track?" + new URLSearchParams({ id, phone: ph }));
+      const j = await r.json().catch(() => null);
+      if (!j || !j.ok) throw new Error(j && j.error || "এখন দেখা যাচ্ছে না, একটু পরে আবার চেষ্টা করুন");
+      render(j.order);
+      try { localStorage.setItem("kj_last", JSON.stringify({ id: j.order.id, phone: ph })); } catch(_) {}
+      history.replaceState(null, "", "?id=" + encodeURIComponent(j.order.id));
+    } catch (e) { $("out").innerHTML = ""; $("err").textContent = "⚠️ " + e.message; $("err").style.display = "block"; }
+    $("go").disabled = false; $("go").textContent = "অর্ডারের অবস্থা দেখুন";
+  }
+  $("f").addEventListener("submit", e => { e.preventDefault(); check(); });
+
+  // আগের অর্ডারের তথ্য বা লিংকের অর্ডার নং দিয়ে আগে থেকেই পূরণ
+  const qid = new URLSearchParams(location.search).get("id") || "";
+  let last = {}; try { last = JSON.parse(localStorage.getItem("kj_last") || "{}"); } catch(_) {}
+  $("oid").value = qid || last.id || "";
+  if (last.phone && (!qid || qid.toUpperCase() === String(last.id).toUpperCase())) $("ph").value = last.phone;
+  if ($("oid").value && $("ph").value) check(); else ($("oid").value ? $("ph") : $("oid")).focus();
+</script>
+</body>
+</html>
