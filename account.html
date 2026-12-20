@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার অ্যাকাউন্ট — কৃষকের ঝুলি</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="images/logo-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#4a2212;--muted:#9a6a52;--line:#ecd6c8;--soft:#fbf6f1;--green:#1f6b2c;--green-soft:#e9f2e2;--red:#b3261e;--sans:Geist,"Noto Sans Bengali",system-ui,sans-serif;--serif:"Noto Serif Bengali",serif}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:20px}
+  .brand img{width:40px;height:40px;border-radius:50%}
+  .top .home{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
+  main{max-width:720px;margin:0 auto;padding:26px 16px 90px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,6.5vw,40px);line-height:1.2;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-bottom:1px solid var(--line)}
+  .tabs button{height:52px;border:0;background:none;font:inherit;font-weight:700;font-size:16px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--ink);background:#fff}
+  form{display:grid;gap:12px;padding:18px}
+  label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+  label small{font-weight:400;color:var(--muted)}
+  input,select,textarea{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff}
+  textarea{height:auto;padding:12px 14px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px rgba(74,34,18,.08)}
+  .pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:8px;cursor:pointer}
+  .btn{height:52px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 18px}
+  .btn:disabled{opacity:.6}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.sm{height:40px;font-size:14px;border-radius:10px;padding:0 14px}
+  .msg{display:none;margin:0 18px 16px;padding:12px 14px;border-radius:12px;background:#fdecea;color:var(--red);font-weight:600;font-size:15px}
+  .msg.ok{background:var(--green-soft);color:var(--green)}
+  .hint{margin:0;font-size:13.5px;color:var(--muted)}
+  .hint a{color:var(--green);font-weight:700}
+  /* লগইন করার পর */
+  .hello{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .hello h1{margin:0}
+  .hello small{display:block;color:var(--muted);font-size:14px}
+  .seg{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto}
+  .seg button{flex:none;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .claim{margin-bottom:14px;padding:14px;border-radius:14px;background:#fff4dc;font-size:14.5px}
+  .claim form{padding:10px 0 0;grid-template-columns:1fr auto;gap:8px}
+  .claim input{height:44px}
+  .claim .btn{height:44px}
+  .ord{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;background:#fff}
+  .ord.upd{border-color:#9cc98a;box-shadow:0 0 0 3px rgba(31,107,44,.12)}
+  .oh{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 16px;cursor:pointer;align-items:start}
+  .oh b{font-size:17px;letter-spacing:.3px}
+  .oh small{display:block;color:var(--muted);font-size:13px}
+  .pill{justify-self:end;padding:5px 12px;border-radius:99px;font-weight:700;font-size:13.5px;background:#fff4dc;color:#8a5a00;white-space:nowrap}
+  .pill.confirmed{background:#e7f0fb;color:#1d4f91}.pill.shipped{background:#efe7fb;color:#5b2d91}
+  .pill.delivered{background:var(--green-soft);color:var(--green)}.pill.cancelled{background:#fdecea;color:var(--red)}
+  .new{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--green);color:#fff;font-size:12px;font-weight:700;vertical-align:middle}
+  .bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+  .bar i{height:6px;border-radius:9px;background:var(--line)}
+  .bar i.on{background:var(--green)}
+  .ord.x .bar i{background:#f3c6c2}
+  .ol{grid-column:1/-1;font-size:14px;color:var(--ink)}
+  .od{display:none;border-top:1px solid var(--line);padding:4px 16px 16px}
+  .ord.open .od{display:block}
+  .tl{list-style:none;margin:0;padding:14px 0 4px}
+  .tl li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:10px;padding-bottom:16px}
+  .tl li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+  .tl li.done:not(:last-child)::before{background:var(--green)}
+  .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:#fff;font-size:13px;color:var(--muted)}
+  .done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .now .dot{box-shadow:0 0 0 6px rgba(31,107,44,.15)}
+  .xx .dot{background:var(--red);border-color:var(--red);color:#fff}
+  .tl b{display:block;font-size:15px}.tl small{color:var(--muted);font-size:12.5px}
+  .tl li:not(.done):not(.xx) b{color:var(--muted);font-weight:500}
+  .cour{margin:4px 0 12px;padding:12px;border-radius:12px;background:#efe7fb;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cour small{display:block;font-size:12px;color:#5b2d91;font-weight:600}.cour b{font-size:17px;letter-spacing:.5px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .row.tot{border:0;font-weight:700;font-size:16px}
+  .addr{font-size:13.5px;color:var(--muted);margin:8px 0}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .empty{text-align:center;padding:34px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+  .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+  details.prof{margin-top:22px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  details.prof summary{padding:14px 16px;font-weight:700;cursor:pointer;background:var(--soft);list-style:none}
+  details.prof summary::-webkit-details-marker{display:none}
+  details.prof summary::after{content:"▾";float:right;color:var(--muted)}
+  .foot{margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:20;max-width:calc(100% - 32px)}
+  .toast.show{transform:translate(-50%,0)}
+  .skel{height:84px;border-radius:16px;background:linear-gradient(90deg,#f6eee6,#fbf6f1,#f6eee6);background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:12px}
+  @keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="images/logo-sm.png" alt="">কৃষকের ঝুলি</a>
+  <a class="home" href="./">← হোম</a>
+</header>
+
+<main>
+  <div id="loading"><div class="skel"></div><div class="skel"></div></div>
+
+  <!-- লগইন / নতুন অ্যাকাউন্ট -->
+  <section id="guest" hidden>
+    <h1>আমার অ্যাকাউন্ট</h1>
+    <p class="lead">লগইন করলে আপনার সব অর্ডার, কনফার্মেশন আর কুরিয়ারের খবর এক জায়গায় দেখতে পাবেন।</p>
+    <div class="card">
+      <div class="tabs"><button type="button" data-tab="login" class="on">লগইন</button><button type="button" data-tab="reg">নতুন অ্যাকাউন্ট</button></div>
+      <form id="fLogin" novalidate>
+        <div><label for="lPhone">মোবাইল নম্বর</label><input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="০১XXXXXXXXX"></div>
+        <div><label for="lPass">পাসওয়ার্ড</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড"><button type="button" data-eye="lPass">দেখুন</button></div></div>
+        <button class="btn" type="submit">লগইন করুন</button>
+        <p class="hint">পাসওয়ার্ড ভুলে গেছেন? <a id="forgot" href="#" target="_blank" rel="noopener">হোয়াটসঅ্যাপে জানান</a> — আমরা নতুন পিন পাঠিয়ে দেব।</p>
+      </form>
+      <form id="fReg" novalidate hidden>
+        <div><label for="rName">আপনার নাম</label><input id="rName" autocomplete="name" placeholder="যেমন: রহিম উদ্দিন"></div>
+        <div><label for="rPhone">মোবাইল নম্বর</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="০১XXXXXXXXX"></div>
+        <div><label for="rPass">পাসওয়ার্ড <small>(কমপক্ষে ৬ অক্ষর)</small></label><div class="pw"><input id="rPass" type="password" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড"><button type="button" data-eye="rPass">দেখুন</button></div></div>
+        <div><label for="rOid">আগে অর্ডার করে থাকলে একটি অর্ডার নং <small>(ঐচ্ছিক — আগের অর্ডারগুলো দেখাতে)</small></label><input id="rOid" autocomplete="off" autocapitalize="characters" placeholder="যেমন: KJ1220-1234"></div>
+        <button class="btn" type="submit">অ্যাকাউন্ট খুলুন</button>
+      </form>
+      <div class="msg" id="gMsg"></div>
+    </div>
+    <p class="hint" style="margin-top:14px">অ্যাকাউন্ট ছাড়াই অর্ডারের অবস্থা দেখতে চান? <a href="track.html">অর্ডার নং দিয়ে ট্র্যাক করুন</a></p>
+  </section>
+
+  <!-- লগইন করার পর -->
+  <section id="me" hidden>
+    <div class="hello">
+      <div><small>আসসালামু আলাইকুম,</small><h1 id="meName"></h1><small id="mePhone"></small></div>
+      <a class="btn sm" href="./#products">+ নতুন অর্ডার</a>
+    </div>
+
+    <div class="claim" id="claim" hidden>
+      <b>আগের অর্ডারগুলো এখানে দেখতে চান?</b> এই নম্বরে আগে অর্ডার করা হয়েছে। নিরাপত্তার জন্য সেগুলোর যেকোনো একটির অর্ডার নং দিন।
+      <form id="fClaim" novalidate><input id="cOid" placeholder="যেমন: KJ1220-1234" autocapitalize="characters" autocomplete="off"><button class="btn" type="submit">যোগ করুন</button></form>
+    </div>
+
+    <div class="seg" id="seg">
+      <button type="button" data-f="all" class="on">সব অর্ডার</button>
+      <button type="button" data-f="active">চলমান</button>
+      <button type="button" data-f="delivered">ডেলিভারি হয়েছে</button>
+    </div>
+    <div id="orders"></div>
+
+    <details class="prof" id="prof">
+      <summary>প্রোফাইল ও ঠিকানা</summary>
+      <form id="fProf" novalidate>
+        <div><label for="pName">নাম</label><input id="pName" autocomplete="name"></div>
+        <div><label for="pArea">ডেলিভারি এলাকা</label><select id="pArea"><option value="">— বেছে নিন —</option><option value="dhaka">ঢাকা</option><option value="other">অন্যান্য জেলা (সারা দেশ)</option><option value="raj">রাজশাহী শহর</option></select></div>
+        <div><label for="pAddr">পূর্ণ ঠিকানা</label><textarea id="pAddr" rows="2" autocomplete="street-address" placeholder="বাসা, রোড, থানা, জেলা"></textarea></div>
+        <button class="btn" type="submit">সেভ করুন</button>
+        <p class="hint">এই ঠিকানা পরের অর্ডারে নিজে থেকেই বসে যাবে।</p>
+      </form>
+    </details>
+    <details class="prof">
+      <summary>পাসওয়ার্ড বদলান</summary>
+      <form id="fPass" novalidate>
+        <div><label for="oPass">বর্তমান পাসওয়ার্ড বা পিন</label><input id="oPass" type="password" autocomplete="current-password"></div>
+        <div><label for="nPass">নতুন পাসওয়ার্ড <small>(কমপক্ষে ৬ অক্ষর)</small></label><input id="nPass" type="password" autocomplete="new-password"></div>
+        <button class="btn" type="submit">পাসওয়ার্ড বদলান</button>
+      </form>
+    </details>
+    <div class="foot">
+      <span class="hint">প্রশ্ন থাকলে কল করুন: <a href="tel:+8801345998174">০১৩৪৫-৯৯৮১৭৪</a></span>
+      <button class="btn ghost sm" id="logout" type="button">লগআউট</button>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const bn = n => String(n ?? 0).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const when = iso => new Date(iso).toLocaleString("bn-BD", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+  const day = iso => new Date(iso).toLocaleDateString("bn-BD", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
+  const AREA_KEY = { "ঢাকা": "dhaka", "অন্যান্য জেলা": "other", "রাজশাহী শহর": "raj" };
+  const STEPS = [
+    ["new", "অর্ডার গ্রহণ করা হয়েছে", "আমরা শীঘ্রই কল করে কনফার্ম করব"],
+    ["confirmed", "অর্ডার কনফার্ম হয়েছে", "গুড় প্যাক করা হচ্ছে"],
+    ["shipped", "কুরিয়ারে পাঠানো হয়েছে", "শীঘ্রই আপনার কাছে পৌঁছাবে"],
+    ["delivered", "ডেলিভারি সম্পন্ন", "কৃষকের ঝুলির সাথে থাকার জন্য ধন্যবাদ!"],
+  ];
+  const LABEL = { new: "অপেক্ষমাণ", confirmed: "কনফার্ম হয়েছে", shipped: "পথে আছে", delivered: "ডেলিভারি হয়েছে", cancelled: "বাতিল" };
+  const NOW_TXT = { new: "অর্ডার পেয়েছি — শীঘ্রই কল করে কনফার্ম করব", confirmed: "✓ কনফার্ম হয়েছে — গুড় প্যাক করা হচ্ছে", shipped: "🚚 কুরিয়ারে পাঠানো হয়েছে", delivered: "🏠 ডেলিভারি সম্পন্ন", cancelled: "✕ অর্ডারটি বাতিল করা হয়েছে" };
+  let tt; const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2800); };
+  $("forgot").href = "https://wa.me/8801345998174?text=" + encodeURIComponent("আসসালামু আলাইকুম, আমার কৃষকের ঝুলি অ্যাকাউন্টের পাসওয়ার্ড ভুলে গেছি। নতুন পিন দরকার।");
+
+  async function api(method, body){
+    const r = await fetch("/api/account", { method, credentials: "same-origin", headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => null);
+    if (!j) throw new Error("এখন সংযোগ পাওয়া যাচ্ছে না, একটু পরে চেষ্টা করুন");
+    if (!j.ok) throw new Error(j.error || "সমস্যা হয়েছে");
+    return j;
+  }
+
+  // ---------- দেখা হয়েছে কি না (নতুন আপডেট চিহ্ন) ----------
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem("kj_seen") || "{}"); } catch(_) {}
+  const isNew = o => o.status !== "new" && (!seen[o.id] || seen[o.id] < o.updated_at) && Date.now() - Date.parse(o.updated_at) < 7 * 864e5;
+  function markSeen(o){ seen[o.id] = o.updated_at; try { localStorage.setItem("kj_seen", JSON.stringify(seen)); } catch(_) {} }
+
+  let ORDERS = [], FILTER = "all", OPEN = new Set();
+  function steps(o){
+    const at = {}; for (const h of o.history || []) at[h.s] = h.t;
+    if (o.status === "cancelled")
+      return `<li class="done"><span class="dot">✓</span><div><b>অর্ডার গ্রহণ করা হয়েছে</b><small>${when(o.created_at)}</small></div></li>
+              <li class="xx"><span class="dot">✕</span><div><b>অর্ডার বাতিল হয়েছে</b><small>${at.cancelled ? when(at.cancelled) : ""} · প্রশ্ন থাকলে কল করুন</small></div></li>`;
+    const idx = STEPS.findIndex(s => s[0] === o.status);
+    return STEPS.map(([k, name, hint], i) => {
+      const cls = i < idx ? "done" : i === idx ? "done now" : "";
+      const t = at[k] ? when(at[k]) : (i === 0 ? when(o.created_at) : "");
+      return `<li class="${cls}"><span class="dot">${i <= idx ? "✓" : bn(i + 1)}</span><div><b>${name}</b><small>${i <= idx ? (t || "") + (i === idx ? (t ? " · " : "") + hint : "") : ""}</small></div></li>`;
+    }).join("");
+  }
+  function render(){
+    const list = ORDERS.filter(o => FILTER === "all" || (FILTER === "delivered" ? o.status === "delivered" : !["delivered", "cancelled"].includes(o.status)));
+    if (!ORDERS.length) { $("orders").innerHTML = `<div class="empty"><b>এখনো কোনো অর্ডার নেই</b>অর্ডার করলে এখানে কনফার্মেশন আর কুরিয়ারের খবর দেখতে পাবেন।<br><br><a class="btn sm" href="./#products">গুড় দেখুন →</a></div>`; return; }
+    if (!list.length) { $("orders").innerHTML = `<div class="empty"><b>এই তালিকায় কোনো অর্ডার নেই</b></div>`; return; }
+    $("orders").innerHTML = list.map(o => {
+      const idx = STEPS.findIndex(s => s[0] === o.status);
+      const bar = [0,1,2,3].map(i => `<i class="${o.status !== "cancelled" && i <= idx ? "on" : ""}"></i>`).join("");
+      const items = o.items.map(i => `<div class="row"><span>${esc(i.name)} × ${i.packs ? bn(i.packs) + " প্যাক" : bn(i.kg) + " কেজি"}</span><span>৳${bn(i.amount)}</span></div>`).join("");
+      const short = o.items.map(i => esc(i.name)).join(", ");
+      return `<article class="ord ${OPEN.has(o.id) ? "open" : ""} ${isNew(o) ? "upd" : ""} ${o.status === "cancelled" ? "x" : ""}" data-id="${esc(o.id)}">
+        <div class="oh" data-toggle>
+          <div><b>${esc(o.id)}</b>${isNew(o) ? `<span class="new">নতুন আপডেট</span>` : ""}<small>${day(o.created_at)} · ${short}</small></div>
+          <span class="pill ${o.status}">${LABEL[o.status] || o.status}</span>
+          <div class="bar">${bar}</div>
+          <div class="ol">${NOW_TXT[o.status] || ""}${o.courier && o.status === "shipped" ? ` · CarryBee: <b>${esc(o.courier)}</b>` : ""} · <b>৳${bn(o.total)}</b></div>
+        </div>
+        <div class="od">
+          <ol class="tl">${steps(o)}</ol>
+          ${o.courier && o.status !== "cancelled" ? `<div class="cour"><div><small>CarryBee কুরিয়ার ট্র্যাকিং নং</small><b>${esc(o.courier)}</b></div><button class="btn ghost sm" type="button" data-copy="${esc(o.courier)}">কপি</button></div>` : ""}
+          ${items}
+          <div class="row"><span>ডেলিভারি চার্জ (${esc(o.area)})</span><span>৳${bn(o.delivery)}</span></div>
+          <div class="row tot"><span>💵 ${o.status === "delivered" ? "পরিশোধিত" : "ডেলিভারিতে দেবেন"}</span><span>৳${bn(o.total)}</span></div>
+          <div class="addr">📍 ${esc(o.name)} · ${esc(o.address)}</div>
+          <div class="acts">
+            <button class="btn sm" type="button" data-again>🔁 আবার অর্ডার করুন</button>
+            <a class="btn ghost sm" href="https://wa.me/8801345998174?text=${encodeURIComponent("আসসালামু আলাইকুম, আমার অর্ডার " + o.id + " সম্পর্কে জানতে চাই।")}" target="_blank" rel="noopener">হোয়াটসঅ্যাপে জিজ্ঞাসা</a>
+          </div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  $("orders").addEventListener("click", e => {
+    const card = e.target.closest(".ord"); if (!card) return;
+    const o = ORDERS.find(x => x.id === card.dataset.id);
+    const cp = e.target.closest("[data-copy]");
+    if (cp) { navigator.clipboard.writeText(cp.dataset.copy).then(() => toast("ট্র্যাকিং নং কপি হয়েছে")).catch(() => {}); return; }
+    if (e.target.closest("[data-again]")) {
+      try { localStorage.setItem("kj_reorder", JSON.stringify(o.items.map(i => ({ id: i.id, n: i.packs || i.kg })))); } catch(_) {}
+      location.href = "./#order"; return;
+    }
+    if (e.target.closest("[data-toggle]")) {
+      OPEN.has(o.id) ? OPEN.delete(o.id) : OPEN.add(o.id);
+      markSeen(o); render();
+    }
+  });
+  $("seg").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+
+  function showMe(d){
+    $("loading").hidden = true; $("guest").hidden = true; $("me").hidden = false;
+    try { localStorage.setItem("kj_acct", "1"); } catch(_) {}
+    const c = d.customer;
+    $("meName").textContent = c.name; $("mePhone").textContent = "📞 " + bn(c.phone);
+    $("pName").value = c.name; $("pAddr").value = c.address || ""; $("pArea").value = AREA_KEY[c.area] || "";
+    ORDERS = d.orders || [];
+    // প্রথমবার: নতুন আপডেট থাকা অর্ডার খোলা রাখো
+    if (!OPEN.size) ORDERS.filter(isNew).slice(0, 3).forEach(o => OPEN.add(o.id));
+    if (!OPEN.size && ORDERS[0] && !["delivered","cancelled"].includes(ORDERS[0].status)) OPEN.add(ORDERS[0].id);
+    render();
+    ORDERS.filter(o => OPEN.has(o.id)).forEach(markSeen);
+  }
+  function showGuest(){
+    $("loading").hidden = true; $("me").hidden = true; $("guest").hidden = false;
+    try { localStorage.removeItem("kj_acct"); } catch(_) {}
+    let last = {}; try { last = JSON.parse(localStorage.getItem("kj_last") || "{}"); } catch(_) {}
+    if (last.phone) { $("lPhone").value ||= last.phone; $("rPhone").value ||= last.phone; }
+    if (last.id) $("rOid").value ||= last.id;
+  }
+
+  // ---------- লগইন / রেজিস্টার ----------
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+    $("fLogin").hidden = b.dataset.tab !== "login"; $("fReg").hidden = b.dataset.tab !== "reg"; $("gMsg").style.display = "none";
+  }));
+  document.querySelectorAll("[data-eye]").forEach(b => b.addEventListener("click", () => { const i = $(b.dataset.eye); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "দেখুন" : "লুকান"; }));
+  const gErr = m => { $("gMsg").className = "msg"; $("gMsg").textContent = "⚠️ " + m; $("gMsg").style.display = "block"; };
+  async function busy(form, fn){ const b = form.querySelector('button[type="submit"]'); const t = b.textContent; b.disabled = true; b.textContent = "অপেক্ষা করুন…"; try { await fn(); } finally { b.disabled = false; b.textContent = t; } }
+  const after = () => { const n = new URLSearchParams(location.search).get("next"); if (n === "order") location.href = "./#order"; };
+
+  $("fLogin").addEventListener("submit", e => { e.preventDefault(); busy(e.target, async () => {
+    try { const d = await api("POST", { action: "login", phone: $("lPhone").value, password: $("lPass").value }); showMe(d); toast("✓ লগইন হয়েছে"); after(); }
+    catch (err) { gErr(err.message); }
+  }); });
+  $("fReg").addEventListener("submit", e => { e.preventDefault(); busy(e.target, async () => {
+    if ($("rPass").value.length < 6) return gErr("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন");
+    try {
+      const d = await api("POST", { action: "register", name: $("rName").value, phone: $("rPhone").value, password: $("rPass").value, orderId: $("rOid").value });
+      showMe(d); $("claim").hidden = !d.needsClaim; toast("✓ অ্যাকাউন্ট খোলা হয়েছে"); after();
+    } catch (err) { gErr(err.message); }
+  }); });
+  $("fClaim").addEventListener("submit", e => { e.preventDefault(); busy(e.target, async () => {
+    try { const d = await api("POST", { action: "claim", orderId: $("cOid").value }); ORDERS = d.orders; $("claim").hidden = true; render(); toast("✓ আগের অর্ডারগুলো যোগ হয়েছে"); }
+    catch (err) { toast("⚠️ " + err.message); }
+  }); });
+  $("fProf").addEventListener("submit", e => { e.preventDefault(); busy(e.target, async () => {
+    try { await api("PATCH", { name: $("pName").value, address: $("pAddr").value, area: $("pArea").value }); $("meName").textContent = $("pName").value; toast("✓ সেভ হয়েছে"); }
+    catch (err) { toast("⚠️ " + err.message); }
+  }); });
+  $("fPass").addEventListener("submit", e => { e.preventDefault(); busy(e.target, async () => {
+    try { await api("PATCH", { oldPassword: $("oPass").value, newPassword: $("nPass").value }); $("oPass").value = $("nPass").value = ""; toast("✓ পাসওয়ার্ড বদলানো হয়েছে"); }
+    catch (err) { toast("⚠️ " + err.message); }
+  }); });
+  $("logout").addEventListener("click", async () => { try { await api("POST", { action: "logout" }); } catch(_) {} ORDERS = []; OPEN.clear(); showGuest(); toast("লগআউট হয়েছে"); });
+
+  // ---------- শুরু ----------
+  async function load(silent){
+    try {
+      const d = await api("GET");
+      if (d.customer) {
+        if (silent && !$("me").hidden) {
+          const before = Object.fromEntries(ORDERS.map(o => [o.id, o.status]));
+          ORDERS = d.orders; render();
+          const ch = ORDERS.find(o => before[o.id] && before[o.id] !== o.status);
+          if (ch) toast(`🔔 ${ch.id}: ${LABEL[ch.status]}`);
+        } else showMe(d);
+      } else if (!silent) showGuest();
+    } catch (err) { if (!silent) { showGuest(); gErr(err.message); } }
+  }
+  load();
+  setInterval(() => { if (!document.hidden) load(true); }, 45000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("me").hidden) load(true); });
+</script>
+</body>
+</html>

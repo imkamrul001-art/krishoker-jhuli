@@ -40,7 +40,7 @@
   .icon-btn.spin svg{animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 9px;border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;position:relative}
   .bnav button svg.i{width:22px;height:22px}
   .bnav button.on{color:var(--brand)}
@@ -198,6 +198,16 @@
   @keyframes ring{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-16deg)}45%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}}
   .orow.just{animation:justin 2.4s ease 2}
   @keyframes justin{0%,100%{box-shadow:inset 4px 0 0 transparent}40%{box-shadow:inset 6px 0 0 #e0a43a;background:#fff4dc}}
+  .crow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px;border-bottom:1px solid var(--line);align-items:center}
+  .crow:last-child{border-bottom:0}
+  .crow b{font-size:15.5px}
+  .crow small{display:block;color:var(--muted);font-size:12.5px}
+  .crow .cst{text-align:right;font-weight:700}
+  .crow .cact{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+  .crow .cact a,.crow .cact button{height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink);text-decoration:none}
+  .pinbox{grid-column:1/-1;padding:10px 12px;border-radius:10px;background:#fff4dc;font-size:14px}
+  .pinbox b{font-size:20px;letter-spacing:3px}
+  .acctag{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:700;color:#1d4f91;background:#e7f0fb;border-radius:6px;padding:0 6px;vertical-align:middle}
   .alertbtn.on{background:#e8f4e1;border-color:#9cc98a;color:#245c1a}
   .toasts{position:fixed;left:16px;right:16px;bottom:78px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
   .toast{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:tin .2s ease}
@@ -273,6 +283,7 @@
     <button data-view="orders" class="on"><svg class="i"><use href="#i-box"/></svg>অর্ডার<span class="badge" data-newbadge hidden></span></button>
     <button data-view="stats"><svg class="i"><use href="#i-chart"/></svg>হিসাব ও রিপোর্ট</button>
     <button data-view="products"><svg class="i"><use href="#i-tag"/></svg>দাম ও স্টক</button>
+    <button data-view="customers"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/></svg>কাস্টমার</button>
   </nav>
   <div class="foot">
     <a href="/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>ওয়েবসাইট দেখুন</a>
@@ -345,12 +356,21 @@
     <div class="hint"><svg class="i"><use href="#i-info"/></svg><span>স্টক বন্ধ করলে ওয়েবসাইটে "স্টক শেষ" দেখাবে আর অর্ডার নেওয়া হবে না। আগের অর্ডারের দাম বদলাবে না — শুধু নতুন অর্ডার নতুন দামে হবে।</span></div>
     <div class="pgrid" id="prodList"></div>
   </section>
+
+  <!-- ================= CUSTOMERS ================= -->
+  <section class="view" id="v-customers">
+    <div class="phead"><div><h1>কাস্টমার অ্যাকাউন্ট</h1><p id="cusInfo">যারা ওয়েবসাইটে অ্যাকাউন্ট খুলেছেন</p></div></div>
+    <div class="hint"><svg class="i"><use href="#i-info"/></svg><span>কাস্টমার পাসওয়ার্ড ভুলে গেলে "নতুন পিন" চাপুন — একটা ৬ অঙ্কের পিন তৈরি হবে, সেটা হোয়াটসঅ্যাপে পাঠিয়ে দিন। কাস্টমার পিন দিয়ে লগইন করে নিজের পাসওয়ার্ড বদলে নিতে পারবে।</span></div>
+    <div class="card" style="padding:12px;margin-bottom:12px"><label class="search"><svg class="i"><use href="#i-search"/></svg><input id="cq" type="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন"></label></div>
+    <div id="cusList"></div>
+  </section>
 </main>
 
 <nav class="bnav" aria-label="মেনু">
   <button data-view="orders" class="on"><svg class="i"><use href="#i-box"/></svg>অর্ডার<span class="badge" data-newbadge hidden></span></button>
   <button data-view="stats"><svg class="i"><use href="#i-chart"/></svg>হিসাব</button>
   <button data-view="products"><svg class="i"><use href="#i-tag"/></svg>দাম ও স্টক</button>
+  <button data-view="customers"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/></svg>কাস্টমার</button>
 </nav>
 
 <div class="toasts" id="toasts" role="status"></div>
@@ -370,7 +390,7 @@
   const trackUrl = o => `${SITE}/track.html?id=${encodeURIComponent(o.id)}`;
   function customerMsg(o){
     const hi = `আসসালামু আলাইকুম ${o.name}, কৃষকের ঝুলি থেকে বলছি।`;
-    const tr = `\nঅর্ডারের অবস্থা দেখুন: ${trackUrl(o)}`;
+    const tr = o.customer_id ? `\nআপনার অ্যাকাউন্টে অর্ডারের আপডেট দেখুন: ${SITE}/account.html` : `\nঅর্ডারের অবস্থা দেখুন: ${trackUrl(o)}`;
     if (o.status === "confirmed") return `${hi} আপনার অর্ডার (${o.id}) কনফার্ম হয়েছে — মোট ${tk(o.total)}, ক্যাশ অন ডেলিভারি। শীঘ্রই কুরিয়ারে পাঠাব।${tr}`;
     if (o.status === "shipped") return `${hi} আপনার অর্ডার (${o.id}) CarryBee কুরিয়ারে পাঠানো হয়েছে${o.courier ? `, ট্র্যাকিং নং: ${o.courier}` : ""}। গুড় হাতে পেয়ে ${tk(o.total)} দেবেন।${tr}`;
     if (o.status === "delivered") return `${hi} আশা করি গুড় পেয়েছেন ও ভালো লেগেছে। কৃষকের ঝুলির সাথে থাকার জন্য ধন্যবাদ! কেমন লাগল জানালে খুশি হব। 🌴`;
@@ -425,6 +445,7 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + view));
     if (view === "stats") loadStats();
     if (view === "products") loadProducts();
+    if (view === "customers") loadCustomers();
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
@@ -534,7 +555,7 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
       return `
       <div class="orow ${o.status === "new" ? "is-new" : ""} ${openNotes.has(o.id) ? "note-open" : ""}" data-id="${esc(o.id)}">
         <div class="c-id"><b>${esc(o.id)}</b><small>${fmtDate(o.created_at)} · ${fmtTime(o.created_at)}</small></div>
-        <div class="c-who"><b>${esc(o.name)}</b><br><small>${esc(o.phone)} · ${esc(o.area)}</small><br><small>${esc(o.address)}</small></div>
+        <div class="c-who"><b>${esc(o.name)}</b>${o.customer_id ? `<span class="acctag" title="কাস্টমারের অ্যাকাউন্ট আছে — আপডেট অ্যাকাউন্টে দেখতে পাবে">👤 অ্যাকাউন্ট</span>` : ""}<br><small>${esc(o.phone)} · ${esc(o.area)}</small><br><small>${esc(o.address)}</small></div>
         <div class="c-items">${o.items.map(i => `<span>${esc(i.name)} × ${qtyText(i)}</span>`).join("")}</div>
         <div class="c-total">${tk(o.total)}<small>ডেলিভারি ${tk(o.delivery)} সহ</small></div>
         <div class="c-status">
@@ -697,6 +718,46 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
   }
 
   // ---------- products ----------
+  // ---------- কাস্টমার ----------
+  let customers = [];
+  async function loadCustomers() {
+    $("cusList").innerHTML = `<div class="card"><div class="empty">লোড হচ্ছে…</div></div>`;
+    try { customers = (await api("customers")).customers; renderCustomers(); }
+    catch (e) { $("cusList").innerHTML = `<div class="card"><div class="empty">${esc(e.message)}</div></div>`; }
+  }
+  function renderCustomers() {
+    const q = $("cq").value.trim().toLowerCase();
+    const list = customers.filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d))));
+    $("cusInfo").textContent = `মোট ${bn(customers.length)} জন কাস্টমারের অ্যাকাউন্ট`;
+    if (!list.length) { $("cusList").innerHTML = `<div class="card"><div class="empty">${customers.length ? "কিছু পাওয়া যায়নি" : "এখনো কেউ অ্যাকাউন্ট খোলেনি"}</div></div>`; return; }
+    $("cusList").innerHTML = `<div class="card">${list.map(c => `
+      <div class="crow" data-cid="${c.id}">
+        <div><b>${esc(c.name)}</b><small>${esc(c.phone)}${c.area ? " · " + esc(c.area) : ""}</small><small>অ্যাকাউন্ট: ${fmtDate(c.created_at)}${c.last_order ? " · শেষ অর্ডার: " + fmtDate(c.last_order) : ""}</small></div>
+        <div class="cst">${tk(c.spent)}<small>${bn(c.orders)}টি অর্ডার</small></div>
+        <div class="cact">
+          <a href="tel:${esc(c.phone)}">📞 কল</a>
+          <button type="button" data-showorders>📦 অর্ডারগুলো</button>
+          <button type="button" data-pin>🔑 নতুন পিন</button>
+        </div>
+      </div>`).join("")}</div>`;
+  }
+  $("cq").addEventListener("input", renderCustomers);
+  $("cusList").addEventListener("click", async e => {
+    const row = e.target.closest(".crow"); if (!row) return;
+    const c = customers.find(x => String(x.id) === row.dataset.cid);
+    if (e.target.closest("[data-showorders]")) { show("orders"); $("q").value = c.phone; renderOrders(); return; }
+    const b = e.target.closest("[data-pin]"); if (!b) return;
+    if (!confirm(`${c.name} (${c.phone}) এর জন্য নতুন পিন তৈরি করবেন? পুরোনো পাসওয়ার্ড আর কাজ করবে না।`)) return;
+    b.disabled = true;
+    try {
+      const { pin } = await api("customers", { method: "POST", body: JSON.stringify({ id: c.id }) });
+      row.querySelector(".pinbox")?.remove();
+      const msg = encodeURIComponent(`আসসালামু আলাইকুম ${c.name}, কৃষকের ঝুলি অ্যাকাউন্টের নতুন পিন: ${pin}\nএই পিন দিয়ে লগইন করে পাসওয়ার্ড বদলে নিন: ${SITE}/account.html`);
+      row.insertAdjacentHTML("beforeend", `<div class="pinbox">নতুন পিন: <b>${pin}</b> — <a href="https://wa.me/88${esc(c.phone)}?text=${msg}" target="_blank" rel="noopener" style="color:#15803d;font-weight:700">হোয়াটসঅ্যাপে পাঠান →</a></div>`);
+    } catch (err) { toast(err.message, true); }
+    b.disabled = false;
+  });
+
   async function loadProducts() {
     try {
       const { products } = await api("products");

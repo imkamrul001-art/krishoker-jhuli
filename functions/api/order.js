@@ -1,5 +1,6 @@
 // POST /api/order — ওয়েবসাইট থেকে নতুন অর্ডার (ক্যাশ অন ডেলিভারি)
 import { json, bad, cleanPhone, validPhone, clip, newOrderId, AREAS, deliveryFee, MAX_KG_PER_ITEM, PACK_KG, ensureCatalog } from "../../lib/shared.js";
+import { currentCustomer, hashPass, startSession, sessionCookie, withCookie, publicCustomer } from "../../lib/customer.js";
 
 export async function onRequestPost({ request, env }) {
   let body;
@@ -43,10 +44,36 @@ export async function onRequestPost({ request, env }) {
   const id = newOrderId();
   const now = new Date().toISOString();
 
-  await env.DB.prepare(
-    `INSERT INTO orders (id, created_at, name, phone, area, address, items, kg, subtotal, delivery, total, status, updated_at, history)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`
-  ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, fee, total, now, JSON.stringify([{ s: "new", t: now }])).run();
+  // অ্যাকাউন্টের সাথে অর্ডার যুক্ত করা
+  let customerId = null, accountState = null, newToken = null, customer = null;
+  const me = await currentCustomer(request, env);
+  if (me) {
+    customerId = me.id; accountState = "linked"; customer = me;
+    if (me.phone === phone) {   // শেষ ঠিকানা মনে রাখা, পরের বার নিজে থেকে বসবে
+      await env.DB.prepare("UPDATE customers SET name = ?, address = ?, area = ? WHERE id = ?").bind(name, address, area.name, me.id).run();
+      customer = { ...me, name, address, area: area.name };
+    }
+  } else {
+    const owner = await env.DB.prepare("SELECT * FROM customers WHERE phone = ?").bind(phone).first();
+    if (owner) { customerId = owner.id; accountState = "exists"; }
+    else if (body.account && String(body.account.password || "").length >= 6) {
+      const { salt, hash } = await hashPass(String(body.account.password));
+      const r = await env.DB.prepare(
+        "INSERT INTO customers (phone, name, address, area, pass_salt, pass_hash, created_at, last_login) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(phone, name, address, area.name, salt, hash, now, now).run();
+      customerId = r.meta.last_row_id; accountState = "created";
+      newToken = await startSession(env, customerId);
+      customer = { id: customerId, name, phone, address, area: area.name };
+    } else if (body.account) {
+      return bad("অ্যাকাউন্টের পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন");
+    }
+  }
 
-  return json({ ok: true, orderId: id, items, subtotal, delivery: fee, total });
+  await env.DB.prepare(
+    `INSERT INTO orders (id, created_at, name, phone, area, address, items, kg, subtotal, delivery, total, status, updated_at, history, customer_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?)`
+  ).bind(id, now, name, phone, area.name, address, JSON.stringify(items), kg, subtotal, fee, total, now, JSON.stringify([{ s: "new", t: now }]), customerId).run();
+
+  const res = json({ ok: true, orderId: id, items, subtotal, delivery: fee, total, account: accountState, customer: publicCustomer(customer) });
+  return newToken ? withCookie(res, sessionCookie(newToken)) : res;
 }

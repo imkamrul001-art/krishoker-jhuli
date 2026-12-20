@@ -217,6 +217,17 @@
   .pay b{display:block;color:var(--green);font-size:16px}
   .pay small{color:var(--muted);font-size:13px;line-height:1.4;display:block}
   .mtrack[hidden]{display:none}
+  .macct[hidden]{display:none}
+  .macct{display:block;margin:12px 0 0;padding:12px;border-radius:12px;background:#4a2212;color:#fff;font-weight:700;text-align:center;text-decoration:none}
+  .acctbox{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;background:#fffaf3;font-size:14.5px}
+  .acctbox [hidden]{display:none}
+  .acctbox a{color:var(--green);font-weight:700}
+  .acctbox .chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:400;margin:0}
+  .acctbox .chk input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:#4a2212}
+  .acctbox #mkPassWrap{margin-top:10px}
+  .acctbox .acct-login{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+  .ic.acc .adot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#d93025;box-shadow:0 0 0 2px #fff}
+  .ic.acc .adot[hidden]{display:none}
   .nav ul a{white-space:nowrap}
   @media (max-width:1180px){.nav ul{gap:16px !important;font-size:14px}}
   .prod.soldout .prod-img img{filter:grayscale(.85) brightness(.95)}
@@ -612,6 +623,7 @@
       <span><span class="g">কৃষকের</span> ঝুলি</span>
     </a>
     <div class="nav-r">
+      <a class="ic acc" href="account.html" id="hdrAcc" aria-label="আমার অ্যাকাউন্ট"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="hdrAccTxt">অ্যাকাউন্ট</span><i class="adot" id="hdrDot" hidden></i></a>
       <a class="ic" href="tel:+8801345998174" aria-label="কল করুন"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>কল</span></a>
       <a class="ic" href="#order" aria-label="অর্ডার ব্যাগ"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span>ব্যাগ</span><i id="bagCount" class="zero">০</i></a>
     </div>
@@ -622,6 +634,7 @@
     <a href="#story">আমাদের গল্প</a>
     <a href="#reviews">কাস্টমার রিভিউ</a>
     <a href="#faq">প্রশ্নোত্তর</a>
+    <a href="account.html">👤 আমার অ্যাকাউন্ট ও অর্ডার</a>
     <a href="track.html">অর্ডার ট্র্যাক করুন</a>
     <a href="#order">অর্ডার করুন</a>
   </nav>
@@ -784,6 +797,14 @@
           </select>
         </div>
         <div><label for="addr">পূর্ণ ঠিকানা</label><textarea id="addr" rows="2" autocomplete="street-address" required placeholder="বাসা, রোড, থানা, জেলা"></textarea></div>
+        <div class="acctbox" id="acctBox">
+          <div id="acctIn" hidden>👤 <b id="acctName"></b> হিসেবে লগইন আছেন — অর্ডারটি আপনার অ্যাকাউন্টে জমা হবে, সেখানেই কনফার্মেশন দেখবেন। <a href="account.html">আমার অ্যাকাউন্ট</a></div>
+          <div id="acctOut">
+            <label class="chk"><input type="checkbox" id="mkAcct"><span><b>অ্যাকাউন্ট খুলুন</b> (ঐচ্ছিক) — অর্ডার কনফার্ম হলো কি না, কুরিয়ারে গেল কি না, পরে নিজেই দেখতে পারবেন</span></label>
+            <div id="mkPassWrap" hidden><label for="mkPass">একটা পাসওয়ার্ড দিন <span style="font-weight:400;color:var(--muted)">(কমপক্ষে ৬ অক্ষর)</span></label><input id="mkPass" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড"></div>
+            <p class="acct-login">আগে অ্যাকাউন্ট খুলেছেন? <a href="account.html?next=order">লগইন করুন</a></p>
+          </div>
+        </div>
         <div><label>পেমেন্ট পদ্ধতি</label>
           <div class="pay">
             <span class="radio" aria-hidden="true"></span>
@@ -810,7 +831,7 @@
       <details><summary>সর্বনিম্ন কত কেজি অর্ডার করতে হবে?</summary><p>প্রতিটি গুড় সর্বনিম্ন ১ কেজি করে অর্ডার করতে হবে। চাইলে একাধিক গুড় একসাথে নিতে পারেন।</p></details>
       <details><summary>টাকা কীভাবে দেব?</summary><p>সম্পূর্ণ ক্যাশ অন ডেলিভারি। অর্ডারের সময় কোনো টাকা দিতে হবে না — ডেলিভারিম্যানের কাছ থেকে পণ্য বুঝে নিয়ে তারপর টাকা দেবেন।</p></details>
       <details><summary>গুড় খাঁটি কিনা বুঝব কিভাবে?</summary><p>খাঁটি খেজুর গুড়ের রং গাঢ় বাদামি, ঘ্রাণ তীব্র এবং স্বাদে হালকা নোনতা ভাব থাকে। পণ্য হাতে পেয়ে দেখে-শুনে তারপর টাকা দিতে পারবেন।</p></details>
-      <details><summary>আমার অর্ডার এখন কোথায় আছে?</summary><p>অর্ডার করার পর যে অর্ডার নং পান, সেটা আর আপনার মোবাইল নম্বর দিয়ে <a href="track.html">অর্ডার ট্র্যাক করুন</a> পেজে দেখতে পারবেন — কনফার্ম হয়েছে কি না, কুরিয়ারে গেছে কি না, আর কুরিয়ারের ট্র্যাকিং নম্বর।</p></details>
+      <details><summary>আমার অর্ডার এখন কোথায় আছে?</summary><p>অর্ডার করার পর যে অর্ডার নং পান, অ্যাকাউন্ট খুলে থাকলে <a href="account.html">আমার অ্যাকাউন্ট</a> পেজে সব অর্ডার এক জায়গায় দেখবেন। অ্যাকাউন্ট ছাড়া অর্ডার নং আর মোবাইল নম্বর দিয়ে <a href="track.html">অর্ডার ট্র্যাক করুন</a> পেজে দেখতে পারবেন — কনফার্ম হয়েছে কি না, কুরিয়ারে গেছে কি না, আর কুরিয়ারের ট্র্যাকিং নম্বর।</p></details>
       <details><summary>ডেলিভারি চার্জ কত?</summary><p>চার্জ ওজন আর এলাকা অনুযায়ী (আমাদের গুদাম রাজশাহীতে)। ১ কেজি: ঢাকা ৳১১০, অন্যান্য জেলা ৳১৩৫, রাজশাহী শহর ৳৭০। ৩ কেজি: ঢাকা ৳১৬০, অন্যান্য জেলা ৳১৭০, রাজশাহী শহর ৳১১০। ৩ কেজির বেশি হলে প্রতি কেজিতে ঢাকা ও অন্যান্য জেলায় ৳২৫, রাজশাহী শহরে ৳২০ যোগ হয়। অর্ডার ফর্মে এলাকা বেছে নিলেই সঠিক চার্জ দেখাবে।</p></details>
       <details><summary>ডেলিভারি কত দিনে পাব?</summary><p>ঢাকার ভেতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিনের মধ্যে কুরিয়ারে পৌঁছে যায়।</p></details>
       <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। ঝোলা ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
@@ -885,6 +906,7 @@
       <a class="btn sms" id="sendSms">SMS এ পাঠান</a>
       <button class="btn msg" id="sendMsg" type="button">মেসেঞ্জারে পাঠান</button>
     </div>
+    <a class="macct" id="mAcct" href="account.html" hidden></a>
     <a class="mtrack" id="mTrack" href="track.html" hidden>📦 অর্ডার ট্র্যাক করুন →</a>
     <a class="mcall" href="tel:+8801345998174">📞 অথবা সরাসরি কল করুন: ০১৩৪৫৯৯৮১৭৪</a>
     <button class="mclose" id="mClose" type="button" aria-label="বন্ধ করুন">✕</button>
@@ -1068,6 +1090,38 @@
     go(0);
   })();
 
+  // ===== কাস্টমার অ্যাকাউন্ট =====
+  let ME = null;
+  const AREA_KEY = { "ঢাকা": "dhaka", "অন্যান্য জেলা": "other", "রাজশাহী শহর": "raj" };
+  function setMe(c){
+    ME = c; if (!c) return;
+    $("hdrAccTxt").textContent = c.name.split(/\s+/)[0];
+    $("acctIn").hidden = false; $("acctOut").hidden = true; $("acctName").textContent = c.name;
+    if (!$("name").value) $("name").value = c.name;
+    if (!$("phone").value) $("phone").value = c.phone;
+    if (!$("addr").value && c.address) $("addr").value = c.address;
+    if (!area.value && AREA_KEY[c.area]) { area.value = AREA_KEY[c.area]; calc(); }
+  }
+  $("mkAcct").addEventListener("change", () => { $("mkPassWrap").hidden = !$("mkAcct").checked; if ($("mkAcct").checked) $("mkPass").focus(); });
+  $("mkPass").addEventListener("input", () => $("mkPass").classList.remove("bad"));
+  if (localStorage.getItem("kj_acct") === "1") {
+    fetch("/api/account", { credentials: "same-origin" }).then(r => r.json()).then(d => {
+      if (!d || !d.customer) { localStorage.removeItem("kj_acct"); return; }
+      setMe(d.customer);
+      let seen = {}; try { seen = JSON.parse(localStorage.getItem("kj_seen") || "{}"); } catch(_) {}
+      $("hdrDot").hidden = !d.orders.some(o => o.status !== "new" && (!seen[o.id] || seen[o.id] < o.updated_at) && Date.now() - Date.parse(o.updated_at) < 7 * 864e5);
+    }).catch(() => {});
+  }
+  // অ্যাকাউন্ট পেজ থেকে "আবার অর্ডার করুন"
+  try {
+    const ro = JSON.parse(localStorage.getItem("kj_reorder") || "null");
+    if (ro && Array.isArray(ro)) {
+      localStorage.removeItem("kj_reorder");
+      ro.forEach(i => { const p = PRODUCTS.find(x => x.id === i.id); if (p && p.available !== false) setQty(p.id, i.n); });
+      setTimeout(() => $("order").scrollIntoView({ behavior: "smooth" }), 400);
+    }
+  } catch(_) {}
+
   // রিভিউ ভিডিও
   (() => { const w = $("rvVideo"); if (!w) return; const v = w.querySelector("video");
     w.querySelector(".play").addEventListener("click", () => { w.classList.add("playing"); v.play().catch(() => {}); });
@@ -1139,6 +1193,8 @@
     }
     if (!area.value) { area.classList.add("bad"); area.focus(); toast("⚠️ ডেলিভারি এলাকা বেছে নিন"); return; }
     if (!validPhone($("phone").value)) { $("phone").classList.add("bad"); $("phone").focus(); toast("⚠️ সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন"); return; }
+    const wantAcct = !ME && $("mkAcct").checked;
+    if (wantAcct && $("mkPass").value.length < 6) { $("mkPass").classList.add("bad"); $("mkPass").focus(); toast("⚠️ অ্যাকাউন্টের পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন"); return; }
 
     // সার্ভারে অর্ডার জমা
     const btn = $("orderForm").querySelector('button[type="submit"]');
@@ -1150,7 +1206,8 @@
       area: area.value,
       address: $("addr").value.trim(),
       items: chosen.map(p => ({ id: p.id, kg: qty[p.id] })),
-      website: $("website").value
+      website: $("website").value,
+      ...(wantAcct ? { account: { password: $("mkPass").value } } : {})
     });
     btn.disabled = false; btn.innerHTML = btnText;
     if (res && res.ok === false) { toast("⚠️ " + res.error); return; }
@@ -1179,6 +1236,11 @@ ${lines}
       : "👇 নিচের যেকোনো একটি বাটনে চাপ দিয়ে অর্ডারটি আমাদের কাছে পাঠিয়ে দিন। আমরা কল করে কনফার্ম করব।";
 
     $("mId").textContent = oid;
+    const ma = $("mAcct"); ma.hidden = !(savedOrder && res.account);
+    if (savedOrder && res.account) {
+      ma.textContent = res.account === "exists" ? "👤 এই নম্বরে আপনার অ্যাকাউন্ট আছে — লগইন করে অর্ডারের আপডেট দেখুন →" : "👤 আমার অ্যাকাউন্টে অর্ডারের আপডেট দেখুন →";
+      if (res.customer) { try { localStorage.setItem("kj_acct", "1"); } catch(_) {} setMe(res.customer); }
+    }
     $("mTrack").hidden = !savedOrder; $("mTrack").href = "track.html?id=" + encodeURIComponent(oid);
     $("mSum").innerHTML = chosen.map(p => `<div class="row"><span>${p.name} × ${bn(qty[p.id])} ${unit(p)}</span><span>৳${bn(p.price*qty[p.id])}</span></div>`).join("")
       + `<div class="row"><span>ডেলিভারি চার্জ</span><span>৳${bn(ship)}</span></div>`

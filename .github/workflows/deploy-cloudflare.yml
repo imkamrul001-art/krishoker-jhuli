@@ -24,7 +24,7 @@ jobs:
       - name: Build site folder
         run: |
           mkdir dist
-          cp index.html privacy.html track.html dist/
+          cp index.html privacy.html track.html account.html dist/
           cp -r images admin dist/
 
       - name: Token missing
