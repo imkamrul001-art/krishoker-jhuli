@@ -606,6 +606,16 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WB3FWF2G');</script>
 <!-- End Google Tag Manager -->
+<!-- Meta Pixel: শুধু আসল সাইটে চলে; ফর্মের লেখা (নাম, নম্বর, ঠিকানা) পড়ে না -->
+<script>
+if (/(^|\.)krishokerjhuli\.com$/.test(location.hostname)) {
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1496847386853066');
+fbq('init','1496847386853066');
+fbq('track','PageView');
+}
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB3FWF2G" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1029,11 +1039,16 @@
     calc();
   }
 
+  // Meta Pixel এ বিজ্ঞাপনের হিসাব — নাম, নম্বর বা ঠিকানা কখনো পাঠানো হয় না
+  function meta(ev, data, opt){ try { if (window.fbq) fbq("track", ev, { currency: "BDT", content_type: "product", ...data }, opt); } catch(_) {} }
+  function metaCart(id){ const p = PRODUCTS.find(x => x.id === id); meta("AddToCart", { value: p.price, content_ids: [id], content_name: p.name }); }
+
   function onStep(e, sel){
     const b = e.target.closest("button[data-d]"); if (!b) return;
     const id = b.closest(sel).dataset.id;
     const was = qty[id];
     setQty(id, qty[id] + (+b.dataset.d));
+    if (!was && qty[id]) metaCart(id);
     if (!was && qty[id]) toast(`🛒 ${PRODUCTS.find(p=>p.id===id).name} ১ ${unitOf(id)} যোগ হয়েছে`);
   }
   $("items").addEventListener("click", e => onStep(e, ".item"));
@@ -1043,7 +1058,7 @@
     if (e.target.closest(".add")) return;
     const card = e.target.closest(".prod[data-id]"); if (!card) return;
     const id = card.dataset.id, p = PRODUCTS.find(x => x.id === id);
-    if (p.available !== false && !qty[id]) setQty(id, 1);
+    if (p.available !== false && !qty[id]) { setQty(id, 1); metaCart(id); }
     const row = document.querySelector(`.item[data-id="${id}"]`);
     (row || $("order")).scrollIntoView({behavior:"smooth", block:"center"});
     if (row) { row.classList.add("flash"); setTimeout(() => row.classList.remove("flash"), 1600); }
@@ -1202,6 +1217,15 @@
   const validPhone = v => /^01[3-9]\d{8}$/.test(cleanPhone(v));
   ["name","phone","addr"].forEach(id => $(id).addEventListener("input", () => $(id).classList.remove("bad")));
 
+  // অর্ডার ফর্ম পূরণ শুরু করলে একবার (InitiateCheckout)
+  let checkoutSent = false;
+  $("orderForm").addEventListener("input", e => {
+    if (checkoutSent || !["name","phone","addr"].includes(e.target.id)) return;
+    const c = PRODUCTS.filter(p => qty[p.id]); if (!c.length) return;
+    checkoutSent = true;
+    meta("InitiateCheckout", { value: c.reduce((s,p) => s + p.price * qty[p.id], 0), content_ids: c.map(p => p.id), num_items: c.length });
+  });
+
   // Google Analytics এ অর্ডারের হিসাব — নাম, নম্বর বা ঠিকানা কখনো পাঠানো হয় না
   function trackPurchase(res){
     try {
@@ -1246,7 +1270,10 @@
     savedOrder = !!(res && res.ok);
     if (savedOrder && res.orderId !== "KJ-0") { try { localStorage.setItem("kj_last", JSON.stringify({ id: res.orderId, phone: cleanPhone($("phone").value) })); } catch(_) {} }
 
-    if (savedOrder && res.orderId !== "KJ-0") trackPurchase(res);
+    if (savedOrder && res.orderId !== "KJ-0") {
+      trackPurchase(res);
+      meta("Purchase", { value: res.subtotal, content_ids: (res.items || []).map(i => i.id), num_items: (res.items || []).length }, { eventID: res.orderId });
+    }
 
     const sub = savedOrder ? res.subtotal : chosen.reduce((s,p) => s + p.price * qty[p.id], 0);
     const ship = savedOrder && Number.isFinite(res.delivery) ? res.delivery : deliveryFee(area.value, PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0)), total = sub + ship;
