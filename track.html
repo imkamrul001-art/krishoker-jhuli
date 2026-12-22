@@ -61,6 +61,15 @@
   .help a.wa{background:#25D366;border-color:#25D366;color:#fff}
   .note{margin-top:18px;color:var(--muted);font-size:14px;text-align:center}
 </style>
+<script>
+  // অর্ডার নম্বর লিংক থেকে সরিয়ে রাখা, যাতে Google Analytics এ না যায় (রিফ্রেশ করলেও থাকে)
+  (function(){
+    var u = new URL(location.href), id = u.searchParams.get("id");
+    if (id === null) return;
+    u.searchParams.delete("id");
+    history.replaceState({ id: id }, "", u.pathname + u.search + u.hash);
+  })();
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WB3FWF2G');</script>
 <!-- End Google Tag Manager -->
@@ -139,14 +148,14 @@
       if (!j || !j.ok) throw new Error(j && j.error || "এখন দেখা যাচ্ছে না, একটু পরে আবার চেষ্টা করুন");
       render(j.order);
       try { localStorage.setItem("kj_last", JSON.stringify({ id: j.order.id, phone: ph })); } catch(_) {}
-      history.replaceState(null, "", "?id=" + encodeURIComponent(j.order.id));
+      history.replaceState({ id: j.order.id }, "", location.href);
     } catch (e) { $("out").innerHTML = ""; $("err").textContent = "⚠️ " + e.message; $("err").style.display = "block"; }
     $("go").disabled = false; $("go").textContent = "অর্ডারের অবস্থা দেখুন";
   }
   $("f").addEventListener("submit", e => { e.preventDefault(); check(); });
 
   // আগের অর্ডারের তথ্য বা লিংকের অর্ডার নং দিয়ে আগে থেকেই পূরণ
-  const qid = new URLSearchParams(location.search).get("id") || "";
+  const qid = (history.state && history.state.id) || "";
   let last = {}; try { last = JSON.parse(localStorage.getItem("kj_last") || "{}"); } catch(_) {}
   $("oid").value = qid || last.id || "";
   if (last.phone && (!qid || qid.toUpperCase() === String(last.id).toUpperCase())) $("ph").value = last.phone;
