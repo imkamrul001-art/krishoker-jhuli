@@ -26,8 +26,8 @@ jobs:
           mkdir dist
           cp index.html privacy.html track.html account.html 404.html _headers dist/
           # ডোমেইন: SITE_URL ভেরিয়েবল থাকলে শেয়ার ছবি/লিংকে সেই ঠিকানা বসে
-          SITE="${{ vars.SITE_URL }}"; SITE="${SITE:-https://krishoker-jhuli.pages.dev}"; SITE="${SITE%/}"
-          sed -i "s#https://krishoker-jhuli.pages.dev#$SITE#g" dist/index.html
+          SITE="${{ vars.SITE_URL }}"; SITE="${SITE:-https://krishokerjhuli.com}"; SITE="${SITE%/}"
+          sed -i "s#https://krishokerjhuli.com#$SITE#g" dist/index.html
           cp -r images admin dist/
 
       - name: Token missing
