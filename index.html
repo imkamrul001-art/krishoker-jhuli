@@ -602,8 +602,12 @@
   .item.flash{animation:flash 1.6s ease}
   @keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--green);background:#eef6e8}100%{box-shadow:none}}
 </style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WB3FWF2G');</script>
+<!-- End Google Tag Manager -->
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB3FWF2G" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div class="strip"><div class="wrap strip-in">
   <span>🚚 সারা দেশে <b>ক্যাশ অন ডেলিভারি</b></span>
@@ -1186,6 +1190,19 @@
   const validPhone = v => /^01[3-9]\d{8}$/.test(cleanPhone(v));
   ["name","phone","addr"].forEach(id => $(id).addEventListener("input", () => $(id).classList.remove("bad")));
 
+  // Google Analytics এ অর্ডারের হিসাব — নাম, নম্বর বা ঠিকানা কখনো পাঠানো হয় না
+  function trackPurchase(res){
+    try {
+      const items = (res.items || []).map(i => {
+        const n = i.packs || i.kg, whole = Number.isInteger(n);   // Analytics ভাঙা সংখ্যা নেয় না
+        return { item_id: i.id, item_name: i.name, item_variant: i.kg + " kg", price: whole ? i.price : i.amount, quantity: whole ? n : 1 };
+      });
+      window.dataLayer = window.dataLayer || [];
+      dataLayer.push({ ecommerce: null });
+      dataLayer.push({ event: "purchase", ecommerce: { transaction_id: res.orderId, currency: "BDT", value: res.subtotal, shipping: res.delivery, items } });
+    } catch(_) {}
+  }
+
   $("orderForm").addEventListener("submit", async e => {
     e.preventDefault();
     const chosen = PRODUCTS.filter(p => qty[p.id] >= MIN_KG);
@@ -1216,6 +1233,8 @@
     if (res && res.ok === false) { toast("⚠️ " + res.error); return; }
     savedOrder = !!(res && res.ok);
     if (savedOrder && res.orderId !== "KJ-0") { try { localStorage.setItem("kj_last", JSON.stringify({ id: res.orderId, phone: cleanPhone($("phone").value) })); } catch(_) {} }
+
+    if (savedOrder && res.orderId !== "KJ-0") trackPurchase(res);
 
     const sub = savedOrder ? res.subtotal : chosen.reduce((s,p) => s + p.price * qty[p.id], 0);
     const ship = savedOrder && Number.isFinite(res.delivery) ? res.delivery : deliveryFee(area.value, PRODUCTS.reduce((s,p) => s + qty[p.id] * (p.packKg || 1), 0)), total = sub + ship;
