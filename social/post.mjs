@@ -2,7 +2,8 @@
 // GitHub Actions থেকে চলে। দরকার: FB_PAGE_TOKEN (secret) আর FB_PAGE_ID (variable)।
 import fs from "node:fs";
 
-const SITE = "https://krishoker-jhuli.pages.dev";
+const SITE = "https://krishokerjhuli.com";
+const IMAGE_HOST = "https://krishoker-jhuli.pages.dev"; // ছবি এখান থেকে নেয়, সবসময় চালু থাকে
 const START = Date.UTC(2026, 10, 26);           // প্রথম পোস্টের দিন (২৬ নভেম্বর ২০২৬)
 const FOOTER = `🛒 অর্ডার করুন: ${SITE}\n📞 ০১৩৪৫৯৯৮১৭৪ (কল / হোয়াটসঅ্যাপ)\n💵 ক্যাশ অন ডেলিভারি — সারাদেশে হোম ডেলিভারি`;
 const TAGS = "#কৃষকের_ঝুলি #খেজুরের_গুড় #খাঁটি_গুড় #পাটালি_গুড় #KrishokerJhuli";
@@ -18,7 +19,7 @@ const post = posts[i];
 if (!post) { console.error(`পোস্ট নং ${i + 1} নেই`); process.exit(1); }
 
 const message = `${post.text}\n\n${FOOTER}\n\n${TAGS}`;
-const imageUrl = `${SITE}/images/social/${post.image}.jpg`;
+const imageUrl = `${IMAGE_HOST}/images/social/${post.image}.jpg`;
 
 console.log(`আজকের পোস্ট: ${i + 1}/${posts.length}`);
 console.log(`ছবি: ${imageUrl}\n---\n${message}\n---`);
