@@ -925,21 +925,21 @@
 <script>
   // ===== পণ্য ও দাম এখানে বদলান =====
   const PRODUCTS = [
-    { id:"gol",   cat:"patali", name:"গোল পাটালি", en:"Round patali jaggery", price:350, old:null, img:"images/gol-patali.webp?v=2", badge:"বেস্ট সেলার", hot:true,
+    { id:"gol",   cat:"patali", name:"গোল পাটালি", en:"Round patali jaggery", price:470, old:null, img:"images/gol-patali.webp?v=2", badge:"বেস্ট সেলার", hot:true,
       desc:"হাতে গড়া গোল পাটালি — শক্ত, দানাদার আর ঘ্রাণে ভরপুর।" },
-    { id:"foil",  cat:"patali", name:"ফয়েল পাটালি", en:"Foil-packed patali", price:390, old:null, img:"images/foil-patali.webp?v=2",
+    { id:"foil",  cat:"patali", name:"ফয়েল পাটালি", en:"Foil-packed patali", price:510, old:null, img:"images/foil-patali.webp?v=2",
       desc:"ফয়েল ট্রেতে জমানো নরম পাটালি — কাটতে সহজ।" },
-    { id:"beej",  cat:"dana", name:"বীজ গুড়", en:"Seed jaggery", price:450, old:null, img:"images/beej-gur.webp?v=2", badge:"নতুন",
+    { id:"beej",  cat:"dana", name:"বীজ গুড়", en:"Seed jaggery", price:590, old:null, img:"images/beej-gur.webp?v=2", badge:"নতুন",
       desc:"নরম দানাদার বীজ গুড় — মুখে দিলেই গলে যায়।" },
-    { id:"jhola", cat:"dana", name:"ঝোলা গুড়", en:"Liquid date jaggery", price:320, old:null, img:"images/jhola-gur.webp?v=2",
+    { id:"jhola", cat:"dana", name:"ঝোলা গুড়", en:"Liquid date jaggery", price:430, old:null, img:"images/jhola-gur.webp?v=2",
       desc:"তরল ঝোলা গুড় — রুটি, মুড়ি আর পিঠায় ঢেলে খাওয়ার মজা।" },
-    { id:"danadar", cat:"dana", name:"দানাদার গুড়", en:"Granulated jaggery", price:320, old:null, img:"images/danadar-jar.webp?v=2",
+    { id:"danadar", cat:"dana", name:"দানাদার গুড়", en:"Granulated jaggery", price:430, old:null, img:"images/danadar-jar.webp?v=2",
       desc:"ঝুরঝুরে দানাদার গুড় — চা, পায়েস আর মিষ্টিতে সহজে মেশে।" },
-    { id:"combo_gol", cat:"combo", name:"পাটালি কম্বো", en:"Patali combo · 3 kg", price:1120, old:1190, img:"images/c-patali.webp?v=4", unit:"প্যাক", packKg:3, desc:"গোল পাটালি + ফয়েল পাটালি + বীজ গুড় — প্রতিটি ১ কেজি।" },
-    { id:"combo3", cat:"combo", name:"মিক্স কম্বো", en:"Mixed jaggery combo · 3 kg", price:1090, old:1160, img:"images/c-mix2.webp?v=4", unit:"প্যাক", packKg:3, desc:"ফয়েল পাটালি + দানাদার গুড় + বীজ গুড় — প্রতিটি ১ কেজি।" },
-    { id:"combo_lali", cat:"combo", name:"ঝোলা-দানাদার কম্বো", en:"Liquid & granular combo · 3 kg", price:930, old:990, img:"images/c-jhoda.webp?v=4", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + দানাদার গুড় + গোল পাটালি — প্রতিটি ১ কেজি।" },
-    { id:"combo_beej", cat:"combo", name:"পিঠা-পায়েস কম্বো", en:"Pitha & payesh combo · 3 kg", price:1020, old:1090, img:"images/c-pitha.webp?v=4", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + বীজ গুড় + দানাদার গুড় — প্রতিটি ১ কেজি।" },
-    { id:"combo_danadar", cat:"combo", name:"ফ্যামিলি কম্বো", en:"Family combo · 5 kg", price:1720, old:1830, img:"images/c-family.webp?v=6", unit:"প্যাক", packKg:5, desc:"৫ রকমের গুড় — গোল পাটালি, ফয়েল পাটালি, বীজ, ঝোলা আর দানাদার, প্রতিটি ১ কেজি।" },
+    { id:"combo_gol", cat:"combo", name:"পাটালি কম্বো", en:"Patali combo · 3 kg", price:1190, old:1570, img:"images/c-patali.webp?v=4", unit:"প্যাক", packKg:3, desc:"গোল পাটালি + ফয়েল পাটালি + বীজ গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo3", cat:"combo", name:"মিক্স কম্বো", en:"Mixed jaggery combo · 3 kg", price:1160, old:1530, img:"images/c-mix2.webp?v=4", unit:"প্যাক", packKg:3, desc:"ফয়েল পাটালি + দানাদার গুড় + বীজ গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo_lali", cat:"combo", name:"ঝোলা-দানাদার কম্বো", en:"Liquid & granular combo · 3 kg", price:990, old:1330, img:"images/c-jhoda.webp?v=4", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + দানাদার গুড় + গোল পাটালি — প্রতিটি ১ কেজি।" },
+    { id:"combo_beej", cat:"combo", name:"পিঠা-পায়েস কম্বো", en:"Pitha & payesh combo · 3 kg", price:1090, old:1450, img:"images/c-pitha.webp?v=4", unit:"প্যাক", packKg:3, desc:"ঝোলা গুড় + বীজ গুড় + দানাদার গুড় — প্রতিটি ১ কেজি।" },
+    { id:"combo_danadar", cat:"combo", name:"ফ্যামিলি কম্বো", en:"Family combo · 5 kg", price:1830, old:2430, img:"images/c-family.webp?v=6", unit:"প্যাক", packKg:5, desc:"৫ রকমের গুড় — গোল পাটালি, ফয়েল পাটালি, বীজ, ঝোলা আর দানাদার, প্রতিটি ১ কেজি।" },
   ];
   const MIN_KG = 1;
   // ডেলিভারি চার্জ (CarryBee, পিকআপ রাজশাহী): lib/shared.js এর সাথে মিল রাখুন
