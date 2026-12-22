@@ -9,28 +9,24 @@ import {
   hashPass, checkPass, currentCustomer, startSession, endSession, withCookie, clearCookie,
   tooManyFails, noteFail, clearFails, publicCustomer, okWithSession,
 } from "../../lib/customer.js";
+import { publicHistory } from "../../lib/orders.js";
 
 const parse = (s, d) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
 const MIN_PASS = 6;
 const en = s => String(s || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 
 export function customerOrder(o) {
-  let history = parse(o.history, []);
-  if (!history.length) {
-    history = [{ s: "new", t: o.created_at }];
-    if (o.status !== "new") history.push({ s: o.status, t: o.updated_at || o.created_at });
-  }
   return {
     id: o.id, created_at: o.created_at, updated_at: o.updated_at || o.created_at, status: o.status,
     name: o.name, area: o.area, address: o.address, courier: o.courier || "",
-    kg: o.kg, subtotal: o.subtotal, delivery: o.delivery, total: o.total, history,
+    kg: o.kg, subtotal: o.subtotal, delivery: o.delivery, discount: o.discount || 0, total: o.total, history: publicHistory(o),
     items: parse(o.items, []).map(i => ({ id: i.id, name: i.name, kg: i.kg, packs: i.packs, amount: i.amount })),
   };
 }
 
 async function ordersOf(env, customerId) {
   const { results } = await env.DB.prepare(
-    "SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC LIMIT 100"
+    "SELECT * FROM orders WHERE customer_id = ? AND deleted_at IS NULL ORDER BY created_at DESC LIMIT 100"
   ).bind(customerId).all();
   return results.map(customerOrder);
 }
@@ -56,7 +52,7 @@ export async function onRequestPost({ request, env }) {
     const c = await currentCustomer(request, env);
     if (!c) return bad("আগে লগইন করুন", 401);
     const oid = clip(en(b.orderId), 30).toUpperCase().replace(/\s+/g, "");
-    const o = oid && await env.DB.prepare("SELECT phone FROM orders WHERE id = ?").bind(oid).first();
+    const o = oid && await env.DB.prepare("SELECT phone FROM orders WHERE id = ? AND deleted_at IS NULL").bind(oid).first();
     if (!o || o.phone !== c.phone) return bad("অর্ডার নং আপনার মোবাইল নম্বরের সাথে মেলেনি");
     await env.DB.prepare("UPDATE orders SET customer_id = ? WHERE phone = ? AND customer_id IS NULL").bind(c.id, c.phone).run();
     return json({ ok: true, orders: await ordersOf(env, c.id) });
@@ -85,12 +81,12 @@ export async function onRequestPost({ request, env }) {
     if (exists) return bad("এই নম্বরে আগেই অ্যাকাউন্ট আছে — লগইন করুন", 409);
 
     // এই নম্বরে আগের অর্ডার থাকলে, সেগুলো দেখাতে একটা অর্ডার নং দিয়ে প্রমাণ লাগবে
-    const prior = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE phone = ? AND customer_id IS NULL").bind(phone).first();
+    const prior = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE phone = ? AND customer_id IS NULL AND deleted_at IS NULL").bind(phone).first();
     let claim = false;
     if (prior && prior.n > 0) {
       const oid = clip(en(b.orderId), 30).toUpperCase().replace(/\s+/g, "");
       if (oid) {
-        const o = await env.DB.prepare("SELECT phone FROM orders WHERE id = ?").bind(oid).first();
+        const o = await env.DB.prepare("SELECT phone FROM orders WHERE id = ? AND deleted_at IS NULL").bind(oid).first();
         if (!o || o.phone !== phone) return bad("অর্ডার নং এই মোবাইল নম্বরের সাথে মেলেনি");
         claim = true;
       }

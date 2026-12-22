@@ -23,6 +23,7 @@
     --radius:14px; --shadow:0 1px 2px rgba(28,25,23,.05),0 4px 14px rgba(28,25,23,.05);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
   button,input,select{font-family:inherit;font-size:inherit;color:inherit}
@@ -40,7 +41,7 @@
   .icon-btn.spin svg{animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 9px;border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;position:relative}
   .bnav button svg.i{width:22px;height:22px}
   .bnav button.on{color:var(--brand)}
@@ -52,7 +53,8 @@
   .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
   .phead h1{font-size:22px;font-weight:700;letter-spacing:-.2px}
   .phead p{color:var(--muted);font-size:13.5px}
-  .phead .acts{display:flex;gap:8px}
+  .phead{flex-wrap:wrap}
+  .phead .acts{display:flex;gap:8px;flex-wrap:wrap}
   .view{display:none}.view.on{display:block}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
@@ -60,6 +62,9 @@
   .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
   .btn.primary:hover{background:var(--brand-2)}
   .btn:disabled{opacity:.55;cursor:default}
+  .btn.danger{background:#b91c1c;border-color:#b91c1c;color:#fff}
+  .btn.danger:hover{background:#991b1b}
+  .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
   /* ---------- KPI ---------- */
   .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
@@ -117,7 +122,14 @@
   .c-total{text-align:right;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;grid-row:1;grid-column:2}
   .c-total small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
   .c-status{grid-column:1}
-  .c-act{grid-column:2;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+  .c-act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .c-act button.del{color:#b91c1c}
+  .c-act a,.c-act button{flex:none}
+  .c-id{display:flex;gap:10px;align-items:flex-start}
+  .c-id input,.pickall input{width:18px;height:18px;margin-top:3px;accent-color:var(--brand);cursor:pointer;flex:none}
+  .ptag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:0 7px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+  .ptag.warn{background:#fdecec;border-color:#f5c2c2;color:#a11}
+  .srctag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--muted)}
   .c-act a,.c-act button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
   .c-act a.wa{color:#15803d}
   .c-act button.has{color:var(--brand);border-color:#e6cdb5;background:var(--brand-soft)}
@@ -189,7 +201,7 @@
 
   /* ---------- toast ---------- */
   /* নতুন অর্ডারের অ্যালার্ট */
-  .nalert{position:fixed;top:12px;left:50%;transform:translate(-50%,-140%);z-index:70;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);width:440px;padding:12px 14px;border-radius:14px;background:#4a2212;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+  .nalert{position:fixed;top:12px;left:50%;transform:translate(-50%,-260%);z-index:70;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);width:440px;padding:12px 14px;border-radius:14px;background:#4a2212;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
   .nalert.show{transform:translate(-50%,0)}
   .nalert .bell{flex:none;width:40px;height:40px;border-radius:50%;background:#f3c77a;color:#4a2212;display:grid;place-items:center;font-size:20px;animation:ring 1s ease-in-out infinite}
   .nalert b{display:block;font-size:15px}
@@ -209,6 +221,45 @@
   .pinbox b{font-size:20px;letter-spacing:3px}
   .acctag{display:inline-block;margin-left:4px;font-size:11.5px;font-weight:700;color:#1d4f91;background:#e7f0fb;border-radius:6px;padding:0 6px;vertical-align:middle}
   .alertbtn.on{background:#e8f4e1;border-color:#9cc98a;color:#245c1a}
+  .bulk{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:var(--brand-soft);border-bottom:1px solid var(--line)}
+  .bulk b{margin-right:auto}
+  dialog{border:0;border-radius:16px;padding:0;margin:auto;width:min(480px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  dialog.wide{width:min(680px,calc(100vw - 24px))}
+  dialog[open]{display:flex;flex-direction:column}
+  dialog::backdrop{background:rgba(20,14,9,.55)}
+  .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--line-2)}
+  .dh h2{font-size:18px}
+  #dlgB{padding:16px 18px;overflow-y:auto}
+  .dfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  .fm label:not(.toggle),#dlgB form>label,#dlgB .f2 label,.oi label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:10px}
+  .fm input:not([type=checkbox]),.fm select,#dlgB input:not([type=checkbox]),#dlgB select,#dlgB textarea{display:block;width:100%;height:42px;margin-top:3px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:16px;font-weight:500;color:var(--ink)}
+  #dlgB textarea{height:auto;padding:8px 10px;resize:vertical}
+  .fm input:focus,.fm select:focus,#dlgB input:focus,#dlgB select:focus,#dlgB textarea:focus{outline:2px solid var(--brand);outline-offset:-1px}
+  #dlgB input:disabled{background:var(--surface-2);color:var(--muted)}
+  .f2{display:grid;gap:0 12px}
+  .oitems{border:1px solid var(--line);border-radius:12px;margin:4px 0 14px;overflow:hidden}
+  .oi{display:grid;grid-template-columns:1fr 84px 92px;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line-2)}
+  .oi:last-child{border-bottom:0}.oi.on{background:var(--brand-soft)}
+  .oi b{font-size:14.5px;line-height:1.3}.oi small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+  #dlgB .oi label{margin:0;font-size:11.5px}#dlgB .oi input{height:36px}
+  .osum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px}
+  .osum b{font-size:20px;white-space:nowrap}
+  .ferr{color:#b91c1c;font-weight:600;font-size:14px;margin-top:8px}.ferr:empty{display:none}
+  .fh{font-weight:700;margin:6px 0 8px}
+  #dlgB form>label.perm{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer}
+  .perm input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand);flex:none}.perm small{display:block;font-weight:400;color:var(--muted)}
+  .morelist{display:grid;gap:8px}.morelist button{height:50px;text-align:left;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:16px;cursor:pointer}
+  .rtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .rtools input{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff}
+  .subh{font-size:14px;margin:16px 0 10px}
+  .exf{display:grid;gap:0 10px;margin-bottom:12px}
+  .exrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line-2)}
+  .exrow small{display:block;color:var(--muted);font-size:12.5px}
+  .logrow{display:grid;grid-template-columns:auto auto 1fr;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}.logrow:first-child{border:0}
+  .logrow small{color:var(--muted);white-space:nowrap}.logrow span{overflow-wrap:anywhere}
+  .gap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .feewrap{overflow-x:auto;margin-bottom:14px}.fee{border-collapse:collapse;font-size:13.5px;min-width:560px;width:100%}.fee th{text-align:left;font-weight:600;padding:5px 8px 5px 0;white-space:nowrap}.fee td{padding:4px}.fm .fee input{height:36px;margin:0;min-width:58px;padding:0 6px}
+  .left{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:10px}.left.low{color:#b91c1c}
   .toasts{position:fixed;left:16px;right:16px;bottom:78px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
   .toast{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);animation:tin .2s ease}
   .toast.err{background:#b91c1c}
@@ -221,6 +272,8 @@
     .toolbar .search{width:320px;flex:none}
     .pgrid{grid-template-columns:1fr 1fr}
     .grid2{grid-template-columns:1.6fr 1fr}
+    .f2{grid-template-columns:1fr 1fr}
+    .exf{grid-template-columns:150px 1fr 120px 1.4fr auto;align-items:end}.exf .btn{margin-bottom:10px;height:42px}
   }
   @media (min-width:1024px){
     body{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
@@ -236,16 +289,19 @@
     .side nav button.on{background:rgba(255,255,255,.1);color:#fff}
     .side nav button .badge{margin-left:auto}
     .side .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+    .side .foot button{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--side-ink);cursor:pointer;font-weight:600}
+    .side .foot button:hover{color:#fff}
     .side .foot a{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);color:#fff}
     .side .foot a:hover{background:rgba(255,255,255,.06)}
     main{padding:28px 32px 40px;width:100%}
     .phead h1{font-size:26px}
     .toasts{left:auto;right:24px;bottom:24px;align-items:flex-end}
 
-    .ohead{display:grid;grid-template-columns:150px 1.3fr 1.6fr 110px 190px 120px;gap:12px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--line-2);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+    .ohead{display:grid;grid-template-columns:165px 1.3fr 1.4fr 110px 185px 158px;gap:12px;padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--line-2);font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
     .ohead .r{text-align:right}
-    .orow{grid-template-columns:150px 1.3fr 1.6fr 110px 190px 120px;align-items:center;gap:12px}
+    .orow{grid-template-columns:165px 1.3fr 1.4fr 110px 185px 158px;align-items:center;gap:12px}
     .c-who,.c-items,.c-total,.c-status,.c-act{grid-column:auto;grid-row:auto}
+    .c-act{justify-content:flex-end}
     .c-note,.note-line{grid-column:2/-1}
     .orow:hover{background:var(--surface-2)}
     .orow.is-new:hover{background:linear-gradient(90deg,var(--s-new-bg),var(--surface-2) 40%)}
@@ -264,13 +320,19 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 4h14v12H1zM15 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 5H5v14h14v-7"/><path d="M18.4 3.6a2 2 0 0 1 2.8 2.8L13 14.6 9.5 15.5l.9-3.5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
 </svg>
 
@@ -281,13 +343,15 @@
   </div>
   <nav>
     <button data-view="orders" class="on"><svg class="i"><use href="#i-box"/></svg>অর্ডার<span class="badge" data-newbadge hidden></span></button>
-    <button data-view="stats"><svg class="i"><use href="#i-chart"/></svg>হিসাব ও রিপোর্ট</button>
+    <button data-view="stats" data-need="reports"><svg class="i"><use href="#i-chart"/></svg>হিসাব ও রিপোর্ট</button>
     <button data-view="products"><svg class="i"><use href="#i-tag"/></svg>দাম ও স্টক</button>
-    <button data-view="customers"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/></svg>কাস্টমার</button>
+    <button data-view="customers" data-need="customers"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/></svg>কাস্টমার</button>
+    <button data-view="team" data-need="owner"><svg class="i"><use href="#i-team"/></svg>টিম ও কাজের লগ</button>
+    <button data-view="settings"><svg class="i"><use href="#i-gear"/></svg>সেটিংস</button>
   </nav>
   <div class="foot">
     <a href="/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>ওয়েবসাইট দেখুন</a>
-    <span style="padding:0 4px;opacity:.7">💵 ক্যাশ অন ডেলিভারি</span>
+    <button data-logout><svg class="i"><use href="#i-ext"/></svg>লগআউট (<span id="whoami"></span>)</button>
   </div>
 </aside>
 
@@ -304,7 +368,9 @@
       <div><h1>অর্ডার</h1><p id="updated">লোড হচ্ছে…</p></div>
       <div class="acts">
         <button class="btn alertbtn" id="alertBtn" title="নতুন অর্ডারে শব্দ ও নোটিফিকেশন"><span id="alertTxt">🔕 অ্যালার্ট বন্ধ</span></button>
-        <button class="btn" id="csv"><svg class="i"><use href="#i-down"/></svg><span>CSV</span></button>
+        <button class="btn primary" id="newOrder" data-need="edit"><svg class="i"><use href="#i-plus"/></svg>নতুন অর্ডার</button>
+        <button class="btn" id="trashBtn" data-need="delete"><svg class="i"><use href="#i-trash"/></svg><span id="trashTxt">ট্র্যাশ</span></button>
+        <button class="btn" id="csv" data-need="reports"><svg class="i"><use href="#i-down"/></svg><span>CSV</span></button>
         <button class="icon-btn" id="refresh" aria-label="রিফ্রেশ"><svg class="i"><use href="#i-refresh"/></svg></button>
       </div>
     </div>
@@ -313,7 +379,7 @@
       <div class="kpi"><div class="top">নতুন অর্ডার<span class="ic new"><svg class="i"><use href="#i-bell"/></svg></span></div><div class="val" id="k-new">—</div><div class="sub">কল করে কনফার্ম করা বাকি</div></div>
       <div class="kpi"><div class="top">আজকের অর্ডার<span class="ic"><svg class="i"><use href="#i-cart"/></svg></span></div><div class="val" id="k-today">—</div><div class="sub" id="k-today-amt">—</div></div>
       <div class="kpi"><div class="top">কনফার্ম / পথে<span class="ic go"><svg class="i"><use href="#i-truck"/></svg></span></div><div class="val" id="k-prog">—</div><div class="sub">ডেলিভারির অপেক্ষায়</div></div>
-      <div class="kpi"><div class="top">এই মাসের বিক্রি<span class="ic ok"><svg class="i"><use href="#i-cash"/></svg></span></div><div class="val" id="k-month">—</div><div class="sub">ডেলিভারি সম্পন্ন অর্ডার</div></div>
+      <div class="kpi" data-need="reports"><div class="top">এই মাসের বিক্রি<span class="ic ok"><svg class="i"><use href="#i-cash"/></svg></span></div><div class="val" id="k-month">—</div><div class="sub">ডেলিভারি সম্পন্ন অর্ডার</div></div>
     </div>
 
     <div class="card">
@@ -321,18 +387,20 @@
         <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="নাম, মোবাইল বা অর্ডার নং খুঁজুন"></label>
         <div class="seg" id="seg"></div>
       </div>
-      <div class="ohead"><span>অর্ডার</span><span>ক্রেতা</span><span>পণ্য</span><span class="r">মোট</span><span>স্ট্যাটাস</span><span class="r">অ্যাকশন</span></div>
+      <div class="bulk" id="bulk" hidden></div>
+      <div class="ohead"><label class="pickall" style="display:flex;gap:10px;cursor:pointer"><input type="checkbox" id="pickAll" style="margin:0" aria-label="সব বাছাই">অর্ডার</label><span>ক্রেতা</span><span>পণ্য</span><span class="r">মোট</span><span>স্ট্যাটাস</span><span class="r">অ্যাকশন</span></div>
       <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     </div>
   </section>
 
   <!-- ================= STATS ================= -->
   <section class="view" id="v-stats">
-    <div class="phead"><div><h1>হিসাব ও রিপোর্ট</h1><p>বাতিল অর্ডার বাদে · বাংলাদেশ সময়</p></div></div>
+    <div class="phead"><div><h1>হিসাব ও রিপোর্ট</h1><p>বাংলাদেশ সময় · অর্ডারের তারিখ ধরে · ট্র্যাশের অর্ডার বাদে</p></div></div>
+    <div class="rtools"><div class="seg" id="rbar"></div><input type="date" id="rFrom" aria-label="শুরুর তারিখ"><span>থেকে</span><input type="date" id="rTo" aria-label="শেষ তারিখ"></div>
     <div class="kpis" id="kpis2"></div>
     <div class="grid2">
       <div class="card">
-        <div class="card-h"><h2>গত ১৪ দিনের অর্ডার</h2><span>প্রতিদিন অর্ডারের সংখ্যা</span></div>
+        <div class="card-h"><h2>অর্ডারের গ্রাফ</h2><span id="chartSub"></span></div>
         <div class="card-b"><div class="chart" id="dayChart"></div></div>
       </div>
       <div class="card">
@@ -340,12 +408,28 @@
         <div class="card-b" id="statusBox"></div>
       </div>
       <div class="card">
-        <div class="card-h"><h2>কোন গুড় কত কেজি</h2><span>মোট অর্ডার করা পরিমাণ</span></div>
+        <div class="card-h"><h2>কোন গুড় কত কেজি</h2><span>বাতিল বাদে</span></div>
         <div class="card-b" id="byProduct"></div>
       </div>
       <div class="card">
         <div class="card-h"><h2>সারাংশ</h2></div>
         <div class="card-b" id="summary"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>খরচের খাতা</h2><span>মাল কেনা, প্যাকেট, বিজ্ঞাপন…</span></div>
+        <div class="card-b">
+          <form class="fm" id="exForm" novalidate><div class="exf">
+            <label>তারিখ<input type="date" name="day"></label>
+            <label>কীসের খরচ<select name="kind"><option>গুড় কেনা</option><option>প্যাকেজিং</option><option>কুরিয়ার</option><option>বিজ্ঞাপন</option><option>বেতন</option><option>ফেরত অর্ডার</option><option>অন্যান্য</option></select></label>
+            <label>টাকা<input type="number" name="amount" min="1" inputmode="numeric"></label>
+            <label>নোট (ঐচ্ছিক)<input name="note"></label>
+            <button class="btn primary" type="submit">যোগ করুন</button></div><p class="ferr" role="alert"></p></form>
+          <div id="exList"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>এলাকা অনুযায়ী</h2></div>
+        <div class="card-b" id="byArea"></div>
       </div>
     </div>
   </section>
@@ -353,7 +437,7 @@
   <!-- ================= PRODUCTS ================= -->
   <section class="view" id="v-products">
     <div class="phead"><div><h1>দাম ও স্টক</h1><p>পরিবর্তন ওয়েবসাইটে ১ মিনিটের মধ্যে দেখাবে</p></div></div>
-    <div class="hint"><svg class="i"><use href="#i-info"/></svg><span>স্টক বন্ধ করলে ওয়েবসাইটে "স্টক শেষ" দেখাবে আর অর্ডার নেওয়া হবে না। আগের অর্ডারের দাম বদলাবে না — শুধু নতুন অর্ডার নতুন দামে হবে।</span></div>
+    <div class="hint"><svg class="i"><use href="#i-info"/></svg><span>স্টক বন্ধ করলে ওয়েবসাইটে "স্টক শেষ" দেখাবে আর অর্ডার নেওয়া হবে না। আগের অর্ডারের দাম বদলাবে না। "হাতে আছে" ঘরে কেজি লিখলে অর্ডার আসার সাথে নিজে কমবে, শেষ হলে ওয়েবসাইটে নিজে থেকে "স্টক শেষ" দেখাবে। খালি রাখলে সীমা নেই।</span></div>
     <div class="pgrid" id="prodList"></div>
   </section>
 
@@ -364,15 +448,38 @@
     <div class="card" style="padding:12px;margin-bottom:12px"><label class="search"><svg class="i"><use href="#i-search"/></svg><input id="cq" type="search" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন"></label></div>
     <div id="cusList"></div>
   </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="view" id="v-team">
+    <div class="phead"><div><h1>টিম</h1><p>মডারেটররা একই লিংকে নিজের ইউজারনেম দিয়ে লগইন করবে</p></div><div class="acts"><button class="btn primary" id="addStaff"><svg class="i"><use href="#i-plus"/></svg>মডারেটর যোগ</button></div></div>
+    <div class="gap"><div class="card" id="teamList"></div>
+    <div class="card"><div class="card-h"><h2>কাজের লগ</h2><span>কে কখন কী করেছে</span></div><div class="card-b" id="logList"></div></div></div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="view" id="v-settings">
+    <div class="phead"><div><h1>সেটিংস</h1><p>ওয়েবসাইট আর নিজের লগইন</p></div></div>
+    <div class="gap">
+      <div class="card" id="setCard"><div class="card-h"><h2>ওয়েবসাইট</h2></div><form class="card-b fm" id="setForm" novalidate>
+        <label>উপরের নোটিশ (খালি রাখলে দেখাবে না)<input name="notice" maxlength="200" placeholder="যেমন: ঈদের ছুটিতে ২ দিন ডেলিভারি বন্ধ"></label>
+        <label class="toggle" style="margin:4px 0 16px"><input type="checkbox" name="closed"><span class="tr"></span>অর্ডার নেওয়া সাময়িক বন্ধ রাখুন</label>
+        <p class="fh">ডেলিভারি চার্জ (টাকা)</p>
+        <div class="feewrap"><table class="fee"><thead><tr><th>এলাকা</th><th>১ কেজি</th><th>১.৫ কেজি</th><th>২ কেজি</th><th>২.৫ কেজি</th><th>৩ কেজি</th><th>এর পর প্রতি কেজি</th></tr></thead><tbody id="feeRows"></tbody></table></div>
+        <p class="ferr" role="alert"></p><button class="btn primary" type="submit" style="margin-top:8px">সেভ করুন</button>
+      </form></div>
+      <div class="card"><div class="card-h"><h2>আমার লগইন</h2><button class="btn" data-logout>লগআউট</button></div><div class="card-b fm" id="meBox"></div></div>
+    </div>
+  </section>
 </main>
 
 <nav class="bnav" aria-label="মেনু">
   <button data-view="orders" class="on"><svg class="i"><use href="#i-box"/></svg>অর্ডার<span class="badge" data-newbadge hidden></span></button>
-  <button data-view="stats"><svg class="i"><use href="#i-chart"/></svg>হিসাব</button>
+  <button data-view="stats" data-need="reports"><svg class="i"><use href="#i-chart"/></svg>হিসাব</button>
   <button data-view="products"><svg class="i"><use href="#i-tag"/></svg>দাম ও স্টক</button>
-  <button data-view="customers"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0"/><path d="M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/></svg>কাস্টমার</button>
+  <button id="moreBtn"><svg class="i"><use href="#i-more"/></svg>আরও</button>
 </nav>
 
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button class="icon-btn" id="dlgX" aria-label="বন্ধ">✕</button></div><div id="dlgB"></div></dialog>
 <div class="toasts" id="toasts" role="status"></div>
 <div class="nalert" id="nalert" role="alert"><span class="bell">🔔</span><div style="min-width:0"><b id="naTitle">নতুন অর্ডার এসেছে!</b><small id="naSub"></small></div><button class="x" id="naX" aria-label="বন্ধ">✕</button></div>
 
@@ -397,23 +504,25 @@
     if (o.status === "cancelled") return `${hi} আপনার অর্ডার (${o.id}) বাতিল করা হয়েছে। কোনো প্রশ্ন থাকলে জানাবেন।`;
     return `${hi} আপনার অর্ডার (${o.id}) — মোট ${tk(o.total)}, ক্যাশ অন ডেলিভারি। অর্ডারটি কনফার্ম করছি।${tr}`;
   }
-  function printLabel(o){
+  const printLabel = o => printLabels([o]);
+  function printLabels(list){
     const w = window.open("", "_blank", "width=520,height=720"); if (!w) { toast("পপআপ আটকে আছে — ব্রাউজারে পপআপ চালু করুন", true); return; }
-    const items = o.items.map(i => `<tr><td>${esc(i.name)}</td><td>${qtyText(i)}</td></tr>`).join("");
-    w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>${esc(o.id)}</title>
+    const one = o => `<div class="lb"><div class="top"><b>কৃষকের ঝুলি</b><span class="id">${esc(o.id)}</span></div>
+<h4>প্রাপক</h4><div class="to">${esc(o.name)}</div><div class="ph">${esc(o.phone)}</div><div>${esc(o.address)}</div><div><b>এলাকা:</b> ${esc(o.area)}</div>
+<h4>পণ্য (মোট ${bn(o.kg)} কেজি)</h4><table>${o.items.map(i => `<tr><td>${esc(i.name)}</td><td>${qtyText(i)}</td></tr>`).join("")}</table>
+<div class="cod">ক্যাশ অন ডেলিভারি: ${tk(o.total)}</div>
+${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
+<div class="ft">প্রেরক: কৃষকের ঝুলি, রাজশাহী · ০১৩৪৫-৯৯৮১৭৪</div></div>`;
+    w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>${list.length > 1 ? list.length + " labels" : esc(list[0].id)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
 <style>@page{size:100mm 150mm;margin:5mm}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Bengali",sans-serif;color:#000;font-size:14px}
+.lb+.lb{break-before:page;margin-top:14px}@media print{.lb+.lb{margin-top:0}}
 .lb{border:2px solid #000;border-radius:8px;padding:12px;max-width:380px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #000;padding-bottom:8px}
 .top b{font-size:18px}.id{font-size:20px;font-weight:700;letter-spacing:.5px}h4{margin:10px 0 2px;font-size:12px;text-transform:uppercase;color:#444}
 .to{font-size:17px;font-weight:700}.ph{font-size:19px;font-weight:700;letter-spacing:.5px}table{width:100%;border-collapse:collapse;margin-top:4px}td{padding:3px 0;border-bottom:1px solid #ccc}td+td{text-align:right}
 .cod{margin-top:10px;border:2px solid #000;border-radius:6px;padding:8px;text-align:center;font-size:20px;font-weight:700}.ft{margin-top:8px;font-size:12px;text-align:center}
 @media print{.np{display:none}}</style></head><body>
-<div class="lb"><div class="top"><b>কৃষকের ঝুলি</b><span class="id">${esc(o.id)}</span></div>
-<h4>প্রাপক</h4><div class="to">${esc(o.name)}</div><div class="ph">${esc(o.phone)}</div><div>${esc(o.address)}</div><div><b>এলাকা:</b> ${esc(o.area)}</div>
-<h4>পণ্য (মোট ${bn(o.kg)} কেজি)</h4><table>${items}</table>
-<div class="cod">ক্যাশ অন ডেলিভারি: ${tk(o.total)}</div>
-${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
-<div class="ft">প্রেরক: কৃষকের ঝুলি, রাজশাহী · ০১৩৪৫-৯৯৮১৭৪</div></div>
+${list.map(one).join("")}
 <p class="np"><button onclick="print()" style="margin-top:12px;padding:10px 18px;font-size:15px">🖨 প্রিন্ট করুন</button></p>
 <script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))<\/script></body></html>`);
     w.document.close();
@@ -435,6 +544,7 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
   async function api(path, opts = {}) {
     const r = await fetch("/api/admin/" + path, { ...opts, headers: { "content-type": "application/json", ...(opts.headers || {}) } });
     const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && path !== "login") { location.reload(); }
     if (!r.ok || data.ok === false) throw new Error(data.error || ("সমস্যা হয়েছে (" + r.status + ")"));
     return data;
   }
@@ -446,9 +556,11 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
     if (view === "stats") loadStats();
     if (view === "products") loadProducts();
     if (view === "customers") loadCustomers();
+    if (view === "team") loadTeam();
+    if (view === "settings") loadSettings();
     window.scrollTo(0, 0);
   }
-  document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
+  document.querySelectorAll("button[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
 
   // ---------- orders ----------
   let orders = [], stats = {}, filter = "all", openNotes = new Set(), seen = null;
@@ -511,13 +623,17 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
   });
 
   async function loadOrders(silent) {
+    const trash = trashMode;
     $("refresh").classList.add("spin");
     try {
-      const [o, s] = await Promise.all([api("orders?limit=500"), api("stats")]);
+      const [o, s] = await Promise.all([api("orders?limit=2000" + (trash ? "&trash=1" : "")), api("stats")]);
+      if (trash !== trashMode) return;
       orders = o.orders; stats = s.stats;
-      const fresh = seen ? orders.filter(x => !seen.has(x.id) && x.status === "new") : [];
-      seen = new Set(orders.map(x => x.id));
-      renderKpis(); renderOrders();
+      const fresh = seen && !trash ? orders.filter(x => !seen.has(x.id) && x.status === "new") : [];
+      if (!trash) seen = new Set([...(seen || []), ...orders.map(x => x.id)]);
+      renderKpis();
+      // নিজে থেকে রিফ্রেশের সময় কেউ লিখতে থাকলে তালিকা নতুন করে আঁকা হয় না, নাহলে লেখা মুছে যেত
+      if (!(silent && !fresh.length && $("list").contains(document.activeElement))) renderOrders();
       if (fresh.length) newOrderAlert(fresh);
       $("updated").textContent = "সর্বশেষ আপডেট: " + new Date().toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" });
     } catch (e) { if (!silent) toast(e.message, true); }
@@ -527,7 +643,7 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
   function renderKpis() {
     $("k-new").textContent = bn(stats.pending || 0);
     $("k-today").textContent = bn(stats.today_orders || 0);
-    $("k-today-amt").textContent = "মোট " + tk(stats.today_amount);
+    $("k-today-amt").textContent = stats.today_amount === undefined ? "আজ এসেছে" : "মোট " + tk(stats.today_amount);
     $("k-prog").textContent = bn(stats.in_progress || 0);
     $("k-month").textContent = tk(stats.month_sales);
     const n = stats.pending || 0;
@@ -546,29 +662,32 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
       (!q || [o.id, o.name, o.phone, o.address].join(" ").toLowerCase().includes(q)));
 
     if (!list.length) {
-      $("list").innerHTML = `<div class="empty">${icon("inbox")}<b>${orders.length ? "কিছু পাওয়া যায়নি" : "এখনো কোনো অর্ডার নেই"}</b>${orders.length ? "অন্য ফিল্টার বা শব্দ দিয়ে খুঁজুন" : "ওয়েবসাইট থেকে অর্ডার এলে এখানে দেখাবে"}</div>`;
-      return;
+      $("list").innerHTML = `<div class="empty">${icon("inbox")}<b>${orders.length ? "কিছু পাওয়া যায়নি" : trashMode ? "ট্র্যাশ খালি" : "এখনো কোনো অর্ডার নেই"}</b>${orders.length ? "অন্য ফিল্টার বা শব্দ দিয়ে খুঁজুন" : trashMode ? "ডিলিট করা অর্ডার এখানে থাকবে" : "ওয়েবসাইট থেকে অর্ডার এলে এখানে দেখাবে"}</div>`;
+      shown = []; paintBulk(); return;
     }
+    shown = list;
     $("list").innerHTML = list.map(o => {
       const msg = encodeURIComponent(customerMsg(o));
-      const hist = (o.history && o.history.length ? o.history : [{ s: "new", t: o.created_at }]).map(h => `<span>${STATUS[h.s] || h.s}: ${fmtDate(h.t)} ${fmtTime(h.t)}</span>`).join("<span>→</span>");
+      const hist = (o.history && o.history.length ? o.history : [{ s: "new", t: o.created_at }]).map(h => `<span>${STATUS[h.s] || h.s}: ${fmtDate(h.t)} ${fmtTime(h.t)}${h.by ? ` (${esc(h.by)})` : ""}</span>`).join("<span>→</span>");
       return `
       <div class="orow ${o.status === "new" ? "is-new" : ""} ${openNotes.has(o.id) ? "note-open" : ""}" data-id="${esc(o.id)}">
-        <div class="c-id"><b>${esc(o.id)}</b><small>${fmtDate(o.created_at)} · ${fmtTime(o.created_at)}</small></div>
-        <div class="c-who"><b>${esc(o.name)}</b>${o.customer_id ? `<span class="acctag" title="কাস্টমারের অ্যাকাউন্ট আছে — আপডেট অ্যাকাউন্টে দেখতে পাবে">👤 অ্যাকাউন্ট</span>` : ""}<br><small>${esc(o.phone)} · ${esc(o.area)}</small><br><small>${esc(o.address)}</small></div>
+        <div class="c-id"><input type="checkbox" data-pick value="${esc(o.id)}" ${picks.has(o.id) ? "checked" : ""} aria-label="${esc(o.id)} বাছাই"><div><b>${esc(o.id)}</b><small>${fmtDate(o.created_at)} · ${fmtTime(o.created_at)}</small>${o.source && o.source !== "web" ? `<br><span class="srctag">${SRC[o.source] || ""} থেকে</span>` : ""}</div></div>
+        <div class="c-who"><b>${esc(o.name)}</b>${o.customer_id ? `<span class="acctag" title="কাস্টমারের অ্যাকাউন্ট আছে — আপডেট অ্যাকাউন্টে দেখতে পাবে">👤 অ্যাকাউন্ট</span>` : ""}<br><small>${esc(o.phone)} · ${esc(o.area)}</small><br><small>${esc(o.address)}</small> ${phoneInfo(o)}</div>
         <div class="c-items">${o.items.map(i => `<span>${esc(i.name)} × ${qtyText(i)}</span>`).join("")}</div>
-        <div class="c-total">${tk(o.total)}<small>ডেলিভারি ${tk(o.delivery)} সহ</small></div>
+        <div class="c-total">${tk(o.total)}<small>ডেলিভারি ${tk(o.delivery)} সহ${o.discount ? `, ছাড় ${tk(o.discount)}` : ""}</small></div>
         <div class="c-status">
-          <select class="pill st-${o.status}" data-status aria-label="স্ট্যাটাস">
+          <select class="pill st-${o.status}" data-status aria-label="স্ট্যাটাস" ${trashMode ? "disabled" : ""}>
             ${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === o.status ? "selected" : ""}>${v}</option>`).join("")}
           </select>${o.courier ? `<br><span class="courtag">🚚 ${esc(o.courier)}</span>` : ""}
         </div>
-        <div class="c-act">
+        <div class="c-act">${trashMode ? `<button data-restore title="ফেরত আনুন" style="width:auto;padding:0 12px;font-weight:600">↩ ফেরত আনুন</button>${ME.owner ? `<button class="del" data-purge title="চিরতরে মুছুন" aria-label="চিরতরে মুছুন">${icon("trash")}</button>` : ""}` : `
           <a href="tel:${esc(o.phone)}" title="কল করুন" aria-label="কল করুন">${icon("phone")}</a>
           <a class="wa" href="https://wa.me/88${esc(o.phone)}?text=${msg}" target="_blank" rel="noopener" title="হোয়াটসঅ্যাপ" aria-label="হোয়াটসঅ্যাপ">${icon("wa")}</a>
           <button data-print title="প্যাকেটের লেবেল প্রিন্ট" aria-label="লেবেল প্রিন্ট"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
           <button class="link" data-copy-track title="কাস্টমারের ট্র্যাকিং লিংক কপি" aria-label="ট্র্যাকিং লিংক কপি"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
           <button data-note-toggle class="${o.note || o.courier ? "has" : ""}" title="কুরিয়ার নং ও নোট" aria-label="কুরিয়ার নং ও নোট">${icon("note")}</button>
+          ${can("edit") ? `<button data-edit title="অর্ডার এডিট" aria-label="অর্ডার এডিট">${icon("edit")}</button>` : ""}
+          ${can("delete") ? `<button class="del" data-del title="অর্ডার ডিলিট" aria-label="অর্ডার ডিলিট">${icon("trash")}</button>` : ""}`}
         </div>
         ${o.note && !openNotes.has(o.id) ? `<div class="note-line">${icon("note")}${esc(o.note)}</div>` : ""}
         <div class="c-note">
@@ -579,7 +698,11 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
         </div>
       </div>`;
     }).join("");
+    paintBulk();
+    $("pickAll").checked = list.every(o => picks.has(o.id));
   }
+  let shown = [];
+  $("pickAll").onchange = e => { shown.forEach(o => e.target.checked ? picks.add(o.id) : picks.delete(o.id)); renderOrders(); };
 
   $("seg").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; renderOrders(); } };
   $("q").oninput = renderOrders;
@@ -631,10 +754,10 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
   });
 
   $("csv").onclick = () => {
-    const head = ["অর্ডার নং", "তারিখ", "সময়", "নাম", "মোবাইল", "এলাকা", "ঠিকানা", "পণ্য", "মোট কেজি", "পণ্যের দাম", "ডেলিভারি", "মোট", "স্ট্যাটাস", "নোট"];
-    const rows = orders.map(o => [o.id, fmtDate(o.created_at), fmtTime(o.created_at), o.name, o.phone, o.area, o.address,
-      o.items.map(i => `${i.name} ${i.packs ? i.packs + "প্যাক/" : ""}${i.kg}কেজি`).join("; "), o.kg, o.subtotal, o.delivery, o.total, STATUS[o.status] || o.status, o.note]);
-    const csv = "﻿" + [head, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const head = ["অর্ডার নং", "তারিখ", "সময়", "নাম", "মোবাইল", "এলাকা", "ঠিকানা", "পণ্য", "মোট কেজি", "পণ্যের দাম", "ডেলিভারি", "ছাড়", "মোট", "স্ট্যাটাস", "কুরিয়ার নং", "কোথা থেকে", "নোট"];
+    const rows = shown.map(o => [o.id, fmtDate(o.created_at), fmtTime(o.created_at), o.name, o.phone, o.area, o.address,
+      o.items.map(i => `${i.name} ${i.packs ? i.packs + "প্যাক/" : ""}${i.kg}কেজি`).join("; "), o.kg, o.subtotal, o.delivery, o.discount || 0, o.total, STATUS[o.status] || o.status, o.courier, SRC[o.source] || o.source, o.note]);
+    const csv = "﻿" + [head, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`).join(",")).join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     a.download = `krishoker-jhuli-orders-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -642,20 +765,23 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
   };
 
   // ---------- stats ----------
-  function dayChart(days) {
-    // শেষ ১৪ দিন, ফাঁকা দিনে ০
-    const map = Object.fromEntries(days.map(d => [d.day, d]));
-    const out = [];
-    const now = new Date(Date.now() + 6 * 3600e3);
-    for (let i = 13; i >= 0; i--) {
-      const d = new Date(now); d.setUTCDate(d.getUTCDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      out.push({ day: key, orders: map[key]?.orders || 0, amount: map[key]?.amount || 0 });
+  function dayChart(map, from, to) {
+    // ৪৫ দিনের বেশি হলে মাস ধরে, না হলে প্রতিদিন; ফাঁকা দিনে ০
+    const monthly = (Date.parse(to) - Date.parse(from)) / 864e5 > 45, out = [];
+    if (monthly) {
+      for (let d = new Date(from.slice(0, 7) + "-01"); d.toISOString().slice(0, 7) <= to.slice(0, 7); d.setUTCMonth(d.getUTCMonth() + 1)) {
+        const m = d.toISOString().slice(0, 7), x = Object.entries(map).filter(([k]) => k.startsWith(m)).map(e => e[1]);
+        out.push({ day: m + "-01", orders: x.reduce((s, v) => s + v.orders, 0), amount: x.reduce((s, v) => s + v.amount, 0) });
+      }
+    } else for (let t = Date.parse(from); t <= Date.parse(to); t += 864e5) {
+      const day = new Date(t).toISOString().slice(0, 10); out.push({ day, orders: map[day]?.orders || 0, amount: map[day]?.amount || 0 });
     }
+    const lab = d => monthly ? new Date(d).toLocaleDateString("bn-BD", { month: "short", timeZone: "UTC" }) : fmtDate(d + "T06:00:00Z");
+    $("chartSub").textContent = monthly ? "মাস ধরে" : "প্রতিদিন"; const every = Math.ceil(out.length / 10);
     const W = 640, H = 220, L = 30, R = 8, T = 10, B = 26;
     const max = Math.max(4, ...out.map(d => d.orders));
     const step = Math.ceil(max / 4), top = step * 4;
-    const bw = (W - L - R) / out.length, barW = Math.max(6, bw - 8);
+    const bw = (W - L - R) / out.length, barW = Math.min(48, Math.max(6, bw - 8));
     const y = v => T + (H - T - B) * (1 - v / top);
     let g = "";
     for (let v = 0; v <= top; v += step) g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${bn(v)}</text>`;
@@ -663,16 +789,16 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
       const x = L + i * bw + (bw - barW) / 2, h = (H - T - B) - (y(d.orders) - T);
       const r = Math.min(4, barW / 2), yy = y(d.orders), base = H - B;
       const path = d.orders ? `M${x},${base} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + barW - r} Q${x + barW},${yy} ${x + barW},${yy + r} V${base} Z` : "";
-      const lbl = (i % 2 === (out.length - 1) % 2) ? `<text class="ax" x="${x + barW / 2}" y="${H - 8}" text-anchor="middle">${bn(new Date(d.day).getUTCDate())}</text>` : "";
+      const lbl = ((out.length - 1 - i) % every === 0) ? `<text class="ax" x="${x + barW / 2}" y="${H - 8}" text-anchor="middle">${monthly ? lab(d.day) : bn(new Date(d.day).getUTCDate())}</text>` : "";
       return `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" data-i="${i}"/>${path ? `<path class="bar" d="${path}" data-b="${i}"/>` : ""}${lbl}`;
     }).join("");
     const el = $("dayChart");
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="গত ১৪ দিনের অর্ডার">${g}${bars}</svg><div class="tip" id="tip"></div>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="অর্ডারের গ্রাফ">${g}${bars}</svg><div class="tip" id="tip"></div>`;
     const tip = el.querySelector("#tip");
     el.querySelectorAll(".hit").forEach(h => {
       const on = () => {
         const d = out[+h.dataset.i], box = el.getBoundingClientRect(), hb = h.getBoundingClientRect();
-        tip.innerHTML = `<b>${fmtDate(d.day + "T06:00:00Z")}</b> · ${bn(d.orders)}টি অর্ডার · ${tk(d.amount)}`;
+        tip.innerHTML = `<b>${lab(d.day)}</b> · ${bn(d.orders)}টি অর্ডার · ${tk(d.amount)}`;
         tip.style.left = (hb.left - box.left + hb.width / 2) + "px";
         tip.style.top = (y(d.orders) / H * box.height) + "px";
         tip.classList.add("on");
@@ -681,40 +807,6 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
       h.addEventListener("mouseenter", on); h.addEventListener("click", on);
       h.addEventListener("mouseleave", () => { tip.classList.remove("on"); el.querySelectorAll(".bar").forEach(b => b.classList.remove("hl")); });
     });
-  }
-
-  async function loadStats() {
-    try {
-      const [{ stats: st, byProduct, days }, { orders: all }] = await Promise.all([api("stats"), api("orders?limit=1000")]);
-      $("kpis2").innerHTML = `
-        <div class="kpi"><div class="top">মোট অর্ডার<span class="ic"><svg class="i"><use href="#i-cart"/></svg></span></div><div class="val">${bn(st.all_orders || 0)}</div><div class="sub">শুরু থেকে এ পর্যন্ত</div></div>
-        <div class="kpi"><div class="top">এই মাসে<span class="ic go"><svg class="i"><use href="#i-box"/></svg></span></div><div class="val">${bn(st.month_orders || 0)}</div><div class="sub">বাতিল বাদে</div></div>
-        <div class="kpi"><div class="top">এই মাসের বিক্রি<span class="ic ok"><svg class="i"><use href="#i-cash"/></svg></span></div><div class="val">${tk(st.month_sales)}</div><div class="sub">ডেলিভারি সম্পন্ন</div></div>
-        <div class="kpi"><div class="top">সর্বমোট বিক্রি<span class="ic ok"><svg class="i"><use href="#i-cash"/></svg></span></div><div class="val">${tk(st.total_sales)}</div><div class="sub">ডেলিভারি সম্পন্ন</div></div>`;
-      dayChart(days);
-
-      const counts = {}; for (const o of all) counts[o.status] = (counts[o.status] || 0) + 1;
-      const total = all.length || 1;
-      $("allCount").textContent = `মোট ${bn(all.length)}টি`;
-      $("statusBox").innerHTML = all.length ? `
-        <div class="stack">${Object.keys(STATUS).filter(k => counts[k]).map(k => `<i class="st-${k}" style="flex:${counts[k]};--c:var(--s-${k})" title="${STATUS[k]}: ${counts[k]}"></i>`).join("")}</div>
-        <div class="legend">${Object.entries(STATUS).map(([k, v]) => `<span class="pill st-${k}">${v} · ${bn(counts[k] || 0)}</span>`).join("")}</div>
-        <p class="muted" style="margin-top:12px">${bn(Math.round((counts.delivered || 0) / total * 100))}% অর্ডার ডেলিভারি সম্পন্ন, ${bn(Math.round((counts.cancelled || 0) / total * 100))}% বাতিল</p>`
-        : `<p class="muted">এখনো কোনো অর্ডার নেই</p>`;
-
-      const entries = Object.entries(byProduct).sort((a, b) => b[1] - a[1]);
-      const maxK = Math.max(1, ...entries.map(e => e[1]));
-      $("byProduct").innerHTML = entries.length ? entries.map(([n, kg]) => `
-        <div class="hbar"><span>${esc(n)}</span><div class="track"><div class="fill" style="width:${Math.max(3, kg / maxK * 100)}%"></div></div><span class="v">${bn(kg)} কেজি</span></div>`).join("")
-        : `<p class="muted">এখনো কোনো বিক্রি নেই</p>`;
-
-      const avg = all.filter(o => o.status !== "cancelled");
-      $("summary").innerHTML = `
-        <div class="sumrow"><span>আজকের অর্ডার</span><b>${bn(st.today_orders || 0)}টি · ${tk(st.today_amount)}</b></div>
-        <div class="sumrow"><span>গড় অর্ডার মূল্য</span><b>${tk(avg.length ? avg.reduce((s, o) => s + o.total, 0) / avg.length : 0)}</b></div>
-        <div class="sumrow"><span>মোট বিক্রি হওয়া গুড়</span><b>${bn(entries.reduce((s, e) => s + e[1], 0))} কেজি</b></div>
-        <div class="sumrow"><span>নতুন (কল বাকি)</span><b>${bn(st.pending || 0)}টি</b></div>`;
-    } catch (e) { toast(e.message, true); }
   }
 
   // ---------- products ----------
@@ -765,15 +857,17 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
         <div class="card pcard" data-id="${esc(p.id)}">
           <img src="${IMG[p.id] || "/images/logo-sm.png"}" alt="">
           <div>
-            <h3>${esc(p.name)} <span class="stock ${p.available ? "in" : "out"}">${p.available ? "স্টকে আছে" : "স্টক শেষ"}</span></h3>
+            <h3>${esc(p.name)} <span class="stock ${p.live ? "in" : "out"}">${p.live ? "স্টকে আছে" : "স্টক শেষ"}</span></h3>
             <div class="meta">${PACK[p.id] ? `প্রতি প্যাক (${PACK[p.id]} কেজি)` : "প্রতি কেজি · সর্বনিম্ন অর্ডার ১ কেজি"}</div>
             <div class="fields">
               <div class="field"><label>দাম</label><div class="money"><span>৳</span><input type="number" inputmode="numeric" min="1" data-price value="${p.price}"></div></div>
               <div class="field"><label>কাটা দাম (ঐচ্ছিক)</label><div class="money"><span>৳</span><input type="number" inputmode="numeric" min="0" data-old value="${p.old_price ?? ""}" placeholder="—"></div></div>
+              ${p.combo ? "" : `<div class="field"><label>হাতে আছে (কেজি)</label><div class="money"><input type="number" inputmode="decimal" min="0" step="0.5" data-stock data-was="${p.left ?? ""}" value="${p.left ?? ""}" placeholder="সীমা নেই"></div></div>`}
             </div>
+            ${p.combo ? `<p class="left">স্টক ভেতরের গুড় থেকে নিজে হিসাব হয়</p>` : p.left !== null && p.left < 5 ? `<p class="left low">⚠️ স্টক কমে গেছে: ${bn(p.left)} কেজি</p>` : ""}
             <div class="row">
-              <label class="toggle"><input type="checkbox" data-av ${p.available ? "checked" : ""}><span class="tr"></span>স্টকে আছে</label>
-              <button class="btn primary" data-save>সেভ করুন</button>
+              <label class="toggle"><input type="checkbox" data-av ${p.available ? "checked" : ""}><span class="tr"></span>বিক্রি চালু</label>
+              ${can("products") ? `<button class="btn primary" data-save>সেভ করুন</button>` : ""}
             </div>
           </div>
         </div>`).join("");
@@ -788,19 +882,17 @@ ${o.courier ? `<div class="ft">CarryBee: <b>${esc(o.courier)}</b></div>` : ""}
       old_price: card.querySelector("[data-old]").value,
       available: card.querySelector("[data-av]").checked,
     };
+    const stk = card.querySelector("[data-stock]");
+    if (stk && stk.value !== stk.dataset.was) body.stock = stk.value;   // শুধু বদলালে পাঠানো, নাহলে মাঝখানে আসা অর্ডার হিসাব থেকে বাদ যেত
     b.disabled = true; b.textContent = "সেভ হচ্ছে…";
     try {
       await api("products", { method: "PUT", body: JSON.stringify(body) });
-      const s = card.querySelector(".stock");
-      s.className = "stock " + (body.available ? "in" : "out"); s.textContent = body.available ? "স্টকে আছে" : "স্টক শেষ";
-      toast("সেভ হয়েছে ✓");
+      toast("সেভ হয়েছে ✓"); if ([...$("prodList").querySelectorAll("[data-save]")].filter(x => x.disabled).length === 1) { loadProducts(); return; }
     } catch (err) { toast(err.message, true); }
     b.disabled = false; b.textContent = "সেভ করুন";
   });
 
-  paintAlertBtn();
-  loadOrders();
-  setInterval(() => loadOrders(true), 20000);
 </script>
+<script src="/admin/more.js"></script>
 </body>
 </html>

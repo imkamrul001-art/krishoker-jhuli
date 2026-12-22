@@ -131,7 +131,7 @@
       <div class="head"><div><small>অর্ডার নং</small><b>${esc(o.id)}</b><small>${when(o.created_at)} · ${esc(o.area)}</small></div><span class="pill ${o.status}">${LABEL[o.status] || o.status}</span></div>
       <ol class="tl">${steps}</ol>
       ${courier}
-      <div class="sum">${items}<div class="row"><span>ডেলিভারি চার্জ</span><span>৳${bn(o.delivery)}</span></div><div class="row tot"><span>💵 ডেলিভারিতে দেবেন</span><span>৳${bn(o.total)}</span></div></div>
+      <div class="sum">${items}<div class="row"><span>ডেলিভারি চার্জ</span><span>৳${bn(o.delivery)}</span></div>${o.discount ? `<div class="row"><span>ছাড়</span><span>−৳${bn(o.discount)}</span></div>` : ""}<div class="row tot"><span>💵 ডেলিভারিতে দেবেন</span><span>৳${bn(o.total)}</span></div></div>
       <div class="help"><a href="tel:+8801345998174">📞 কল করুন</a><a class="wa" href="https://wa.me/8801345998174?text=${msg}" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a></div>
     </div>`;
     const c = $("copy"); if (c) c.onclick = () => navigator.clipboard.writeText(o.courier).then(() => c.textContent = "কপি হয়েছে ✓").catch(() => {});

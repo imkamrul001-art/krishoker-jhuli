@@ -241,6 +241,7 @@
           ${o.courier && o.status !== "cancelled" ? `<div class="cour"><div><small>CarryBee কুরিয়ার ট্র্যাকিং নং</small><b>${esc(o.courier)}</b></div><button class="btn ghost sm" type="button" data-copy="${esc(o.courier)}">কপি</button></div>` : ""}
           ${items}
           <div class="row"><span>ডেলিভারি চার্জ (${esc(o.area)})</span><span>৳${bn(o.delivery)}</span></div>
+          ${o.discount ? `<div class="row"><span>ছাড়</span><span>−৳${bn(o.discount)}</span></div>` : ""}
           <div class="row tot"><span>💵 ${o.status === "delivered" ? "পরিশোধিত" : "ডেলিভারিতে দেবেন"}</span><span>৳${bn(o.total)}</span></div>
           <div class="addr">📍 ${esc(o.name)} · ${esc(o.address)}</div>
           <div class="acts">

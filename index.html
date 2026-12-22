@@ -354,6 +354,7 @@
   .strip{background:var(--green-deep);padding:0}
   .strip-in{display:flex;justify-content:center;gap:28px;padding:8px 0;font-size:13px;color:#e8f1df;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
   .strip-in::-webkit-scrollbar{display:none}
+  .sitenote{background:#8a4b1c;color:#fff;text-align:center;font-weight:600;font-size:14.5px;line-height:1.5;padding:9px 16px}
   .strip-in b,.strip-in a{color:var(--gold-l);font-weight:700}
   .strip-in span+span{position:relative}
   header{background:rgba(255,251,243,.94)}
@@ -609,6 +610,7 @@
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WB3FWF2G" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
+<div class="sitenote" id="siteNote" role="status" hidden></div>
 <div class="strip"><div class="wrap strip-in">
   <span>🚚 সারা দেশে <b>ক্যাশ অন ডেলিভারি</b></span>
   <span>📞 অর্ডার: <a href="tel:+8801345998174">০১৩৪৫-৯৯৮১৭৪</a></span>
@@ -839,7 +841,7 @@
       <details><summary>টাকা কীভাবে দেব?</summary><p>সম্পূর্ণ ক্যাশ অন ডেলিভারি। অর্ডারের সময় কোনো টাকা দিতে হবে না — ডেলিভারিম্যানের কাছ থেকে পণ্য বুঝে নিয়ে তারপর টাকা দেবেন।</p></details>
       <details><summary>গুড় খাঁটি কিনা বুঝব কিভাবে?</summary><p>খাঁটি খেজুর গুড়ের রং গাঢ় বাদামি, ঘ্রাণ তীব্র এবং স্বাদে হালকা নোনতা ভাব থাকে। পণ্য হাতে পেয়ে দেখে-শুনে তারপর টাকা দিতে পারবেন।</p></details>
       <details><summary>আমার অর্ডার এখন কোথায় আছে?</summary><p>অর্ডার করার পর যে অর্ডার নং পান, অ্যাকাউন্ট খুলে থাকলে <a href="account.html">আমার অ্যাকাউন্ট</a> পেজে সব অর্ডার এক জায়গায় দেখবেন। অ্যাকাউন্ট ছাড়া অর্ডার নং আর মোবাইল নম্বর দিয়ে <a href="track.html">অর্ডার ট্র্যাক করুন</a> পেজে দেখতে পারবেন — কনফার্ম হয়েছে কি না, কুরিয়ারে গেছে কি না, আর কুরিয়ারের ট্র্যাকিং নম্বর।</p></details>
-      <details><summary>ডেলিভারি চার্জ কত?</summary><p>চার্জ ওজন আর এলাকা অনুযায়ী (আমাদের গুদাম রাজশাহীতে)। ১ কেজি: ঢাকা ৳১১০, অন্যান্য জেলা ৳১৩৫, রাজশাহী শহর ৳৭০। ৩ কেজি: ঢাকা ৳১৬০, অন্যান্য জেলা ৳১৭০, রাজশাহী শহর ৳১১০। ৩ কেজির বেশি হলে প্রতি কেজিতে ঢাকা ও অন্যান্য জেলায় ৳২৫, রাজশাহী শহরে ৳২০ যোগ হয়। অর্ডার ফর্মে এলাকা বেছে নিলেই সঠিক চার্জ দেখাবে।</p></details>
+      <details><summary>ডেলিভারি চার্জ কত?</summary><p id="feeFaq">চার্জ ওজন আর এলাকা অনুযায়ী (আমাদের গুদাম রাজশাহীতে)। ১ কেজি: ঢাকা ৳১১০, অন্যান্য জেলা ৳১৩৫, রাজশাহী শহর ৳৭০। ৩ কেজি: ঢাকা ৳১৬০, অন্যান্য জেলা ৳১৭০, রাজশাহী শহর ৳১১০। ৩ কেজির বেশি হলে প্রতি কেজিতে ঢাকা ও অন্যান্য জেলায় ৳২৫, রাজশাহী শহরে ৳২০ যোগ হয়। অর্ডার ফর্মে এলাকা বেছে নিলেই সঠিক চার্জ দেখাবে।</p></details>
       <details><summary>ডেলিভারি কত দিনে পাব?</summary><p>ঢাকার ভেতরে সাধারণত ১–২ দিন, ঢাকার বাইরে ২–৪ দিনের মধ্যে কুরিয়ারে পৌঁছে যায়।</p></details>
       <details><summary>গুড় কতদিন ভালো থাকে?</summary><p>এয়ারটাইট পাত্রে শুকনো ও ঠান্ডা জায়গায় রাখলে পাটালি কয়েক মাস ভালো থাকে। ঝোলা ও বীজ গুড় ফ্রিজে রাখা ভালো।</p></details>
       <details><summary>পণ্যে সমস্যা থাকলে কী হবে?</summary><p>ডেলিভারির সময় পণ্য দেখে নিন। কোনো সমস্যা থাকলে সাথে সাথে আমাদের পেজে জানান, আমরা বদলে দেব।</p></details>
@@ -1134,6 +1136,15 @@
     w.querySelector(".play").addEventListener("click", () => { w.classList.add("playing"); v.play().catch(() => {}); });
     v.addEventListener("play", () => w.classList.add("playing")); })();
 
+  // অ্যাডমিন থেকে বদলানো ডেলিভারি চার্জ আর নোটিশ
+  function applySettings(s){
+    for (const k in AREA_FEE) if (s.areas && s.areas[k]) AREA_FEE[k] = { tiers: s.areas[k].tiers, extra: s.areas[k].extra };
+    const line = i => `ঢাকা ৳${bn(AREA_FEE.dhaka.tiers[i])}, অন্যান্য জেলা ৳${bn(AREA_FEE.other.tiers[i])}, রাজশাহী শহর ৳${bn(AREA_FEE.raj.tiers[i])}`;
+    $("feeFaq").textContent = `চার্জ ওজন আর এলাকা অনুযায়ী (আমাদের গুদাম রাজশাহীতে)। ১ কেজি: ${line(0)}। ৩ কেজি: ${line(4)}। ৩ কেজির বেশি হলে প্রতি কেজিতে ঢাকায় ৳${bn(AREA_FEE.dhaka.extra)}, অন্যান্য জেলায় ৳${bn(AREA_FEE.other.extra)}, রাজশাহী শহরে ৳${bn(AREA_FEE.raj.extra)} যোগ হয়। অর্ডার ফর্মে এলাকা বেছে নিলেই সঠিক চার্জ দেখাবে।`;
+    const note = s.notice || (s.closed ? "এখন অর্ডার নেওয়া বন্ধ আছে" : "");
+    $("siteNote").textContent = note; $("siteNote").hidden = !note;
+  }
+
   // সর্বশেষ দাম ও স্টক সার্ভার থেকে আনো (না পেলে উপরের দামই থাকবে)
   fetch("/api/products").then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !d.products) return;
@@ -1141,6 +1152,7 @@
       const p = PRODUCTS.find(x => x.id === s.id); if (!p) continue;
       p.price = s.price; p.old = s.old_price; p.available = !!s.available; p.name = s.name;
     }
+    if (d.settings) applySettings(d.settings);
     renderProducts(); if (window.heroPrices) heroPrices();
   }).catch(() => {});
 
