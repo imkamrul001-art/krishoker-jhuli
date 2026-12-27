@@ -594,6 +594,11 @@
   .si{width:18px;height:18px;flex:none;vertical-align:-4px;margin-right:6px}
   .fgrid a.l{display:flex;align-items:center}
   .contact-list .ico{background:#fff}
+  /* মোবাইলে অর্ডার ফর্ম আগে, যোগাযোগের তালিকা পরে */
+  @media (max-width:959px){.order-grid>.rv:first-child{display:contents}.order-grid .contact-list{order:3}.order-sec .head{margin:0}}
+  /* পণ্য থেকে যোগ করে এলে শুধু বাছাই করা গুড় দেখায় */
+  .items.few .item:not(.on){display:none}
+  .more-items{width:100%;min-height:44px;margin-top:8px;border:1.5px dashed var(--line);border-radius:14px;background:none;color:var(--green);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
   .contact-list .ico .si{width:30px;height:30px;margin:0}
   @media (min-width:641px){.foot2>.fword{transform:translateY(-50%) scaleY(.6)}}
   @media (max-width:640px){.foot2>.fword{font-size:20.6vw}}
@@ -803,6 +808,7 @@ fbq('track','PageView');
         <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div><label>গুড় বেছে নিন <span style="font-weight:400;color:var(--muted)">(প্রতিটি সর্বনিম্ন ১ কেজি)</span></label>
           <div class="items" id="items"></div>
+          <button type="button" class="more-items" id="moreItems" hidden>+ আরও গুড় যোগ করুন</button>
           <p class="err" id="err">অন্তত একটি গুড় বেছে নিন (সর্বনিম্ন ১ কেজি)।</p>
         </div>
         <div><label for="name">আপনার নাম</label><input id="name" autocomplete="name" required placeholder="যেমন: রহিম উদ্দিন"></div>
@@ -1030,6 +1036,16 @@ fbq('track','PageView');
       : `<button type="button" class="btn btn-primary cartbtn" data-d="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h14l-1.6 8.2a2 2 0 0 1-2 1.6H9.6a2 2 0 0 1-2-1.6L5.4 4.5A1.5 1.5 0 0 0 3.9 3.3H2.5"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg><span class="t">কার্টে যোগ করুন</span></button>`;
   }
 
+  // পণ্যের তালিকা থেকে যোগ করলে ফর্মে শুধু বাছাই করা গুড় দেখাবে, যাতে নাম-ঠিকানার ঘর কাছে থাকে
+  let fewItems = false;
+  function foldItems(){
+    const few = fewItems && PRODUCTS.some(p => qty[p.id]);
+    $("items").classList.toggle("few", few);
+    $("moreItems").hidden = !few;
+  }
+  $("productGrid").addEventListener("click", () => { fewItems = true; }, true);
+  $("moreItems").addEventListener("click", () => { fewItems = false; foldItems(); });
+
   function setQty(id, v){
     qty[id] = v < MIN_KG ? 0 : v;           // ১ কেজির কম হলে বাদ
     const row = document.querySelector(`.item[data-id="${id}"]`);
@@ -1076,6 +1092,7 @@ fbq('track','PageView');
     $("barInfo").textContent = kg ? `${bn(kg)} কেজি গুড় বাছাই করা হয়েছে` : "কোনো গুড় বাছাই হয়নি";
     $("barTotal").textContent = kg ? "৳" + bn(sub + ship) : "→";
     if (sub) $("err").style.display = "none";
+    foldItems();
     return sub + ship;
   }
   area.addEventListener("change", () => { area.classList.remove("bad"); calc(); });
